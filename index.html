@@ -240,6 +240,7 @@ ul.ticks li::before{content:"✓";color:var(--teal);font-weight:700;margin-inlin
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A=x=>Array.isArray(x)?x:[];
+const use=n=>window.claude?.use?window.claude.use(n):Promise.resolve(null);
 const SECS=[{id:'plan',name:'Lesson plan'},{id:'ws',name:'Worksheets'},{id:'slides',name:'PowerPoint'},{id:'qid',name:'Qatar identity'}];
 const LV=['Support','Core','Challenge'];
 const GRADES=['KG1','KG2',...Array.from({length:12},(_,i)=>'Grade '+(i+1))];
@@ -493,8 +494,8 @@ Rules: stay faithful to the lesson's content; wording suits ${s.grade}; cultural
 Return ONLY valid JSON, no markdown fences, no commentary.`;
 }
 async function ask(id,extra){
-  const sample=await claude.use('sample');
-  if(!sample)throw {code:'unavailable',message:'Generating needs Claude, which isn\'t available in this view. Open the page in Claude while signed in.'};
+  const sample=await use('sample');
+  if(!sample)throw {code:'unavailable',message:window.claude?'Generating needs Claude, which isn\'t available in this view. Open the page in Claude while signed in.':'This copy of Darsi can\'t generate yet: AI generation works in the Claude version of the app. The sample pack and its downloads work here.'};
   const lim=await sample.limits?.().catch(()=>({}))||{};
   const prompt=ctx()+`\n\nMake the ${SECS.find(s=>s.id===id).name.toLowerCase()} as JSON in this shape:\n${SHAPES[id]}`+(extra||'');
   const opts={modelTier:'default'};if(images.length&&lim.images)opts.images=images;
@@ -525,12 +526,12 @@ async function generate(){
 /* ---------- actions ---------- */
 async function download(){
   const id=state.tab,d=state.pack[id];if(!d)return;
-  const dl=await claude.use('downloads');if(!dl){toast('Downloads aren\'t available in this view. Use Copy text instead.');return}
+  const dl=await use('downloads');if(!dl&&window.claude){toast('Downloads aren\'t available in this view. Use Copy text instead.');return}
   const base=(d.title||d.theme||state.title||'Lesson').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,60)||'Lesson';
   const name={plan:' - Lesson plan',ws:' - Worksheets',slides:' - Slides',qid:' - Qatar identity'}[id];
   try{toast('Preparing your file…');
     const data=id==='slides'?await pptxBlob(d):await docxBlob(blocks(id,d));
-    await dl.save({filename:base+name+(id==='slides'?'.pptx':'.docx'),data});toast('Saved.')}
+    const fn=base+name+(id==='slides'?'.pptx':'.docx');if(dl)await dl.save({filename:fn,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}toast('Saved.')}
   catch(e){toast(e?.code==='declined'?'Download cancelled.':(e?.message||'The file could not be made.'))}
 }
 async function copy(){try{await navigator.clipboard.writeText(toText(blocks(state.tab,state.pack[state.tab])));toast('Copied. Paste it into any document.')}catch{toast('Copying was blocked by the browser.')}}
@@ -538,7 +539,7 @@ async function copy(){try{await navigator.clipboard.writeText(toText(blocks(stat
 /* ---------- library (private per teacher) ---------- */
 const libPath=()=>'data/users/'+uid;
 async function initLib(){
-  try{const u=await claude.use('user');const d=await claude.use('db');if(!u||!d)return;uid=await u.id();if(!uid)return;db=d;
+  try{const u=await use('user');const d=await use('db');if(!u||!d)return;uid=await u.id();if(!uid)return;db=d;
     $('#libBtn').hidden=false;render();
     db.collection(libPath()).onSnapshot(s=>{savedList=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));$('#libBtn').textContent=`My library (${savedList.length})`;if(!$('#lib').hidden)renderLib()},()=>{})
   }catch{}
