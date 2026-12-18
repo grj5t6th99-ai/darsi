@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darsi lesson pack builder</title>
+<meta name="claude:search" content="A lesson pack builder for teachers: upload or paste a lesson and get a full lesson plan, differentiated worksheets with answer keys, a PowerPoint deck and Qatar national identity activities. Teachers review each part in tabs, ask for changes in plain words, download Word and PowerPoint files and save packs to a private library. Maroon and white design with a serrated edge, like a classroom planning tool or teacher resource generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150b10);--ink:light-dark(#1f1418,#f5eef1);--mut:light-dark(#6d5a62,#b8a6ad);--m:#8a1538;--mi:light-dark(#8a1538,#ec8aa6);--line:light-dark(#ecdfe4,#36232c);--card:light-dark(#faf5f7,#1f1218);--gold:light-dark(#a87a10,#e3b54c);--teal:light-dark(#0d7377,#4fc7c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;background:var(--m);color:#fff;min-height:132px}
+header .flag{flex:none;width:64px;background:#fff;position:relative}
+header .flag svg{position:absolute;right:-1px;top:0;height:100%;width:22px}
+header .hd{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(16px,4vw,40px)}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:700;letter-spacing:-.5px}
+header h1 span{font-weight:400;opacity:.75;font-size:.55em;display:block;letter-spacing:0;margin-top:6px}
+header .hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:10px 16px;min-height:44px}
+.hbtn:hover{background:rgba(255,255,255,.22)}
+.nd{background:#fff;color:var(--m);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+</style>
+<header>
+  <div class="flag" aria-hidden="true"><svg viewBox="0 0 22 180" preserveAspectRatio="none"><polygon fill="#8a1538" points="22,0 0,0 22,10 0,20 22,30 0,40 22,50 0,60 22,70 0,80 22,90 0,100 22,110 0,120 22,130 0,140 22,150 0,160 22,170 0,180 22,180"/></svg></div>
+  <div class="hd">
+    <h1>Darsi <span>Upload a lesson. Get the whole pack.</span></h1>
+    <div class="hr">
+      <span class="nd" id="nd" hidden>Happy Qatar National Day</span>
+      <button class="hbtn" id="libBtn" hidden>My library</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;max-width:1340px;margin:0 auto;padding:28px clamp(16px,3vw,32px) 60px}
+@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}}
+.in{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;align-self:start;position:sticky;top:16px}
+@media(max-width:960px){.in{position:static}}
+.in h2{font-size:20px;margin-bottom:4px}
+.in .sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+input[type=text],select,textarea{width:100%;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:150px;resize:vertical;line-height:1.45}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row label{margin-top:10px}
+.drop{border:2px dashed color-mix(in srgb,var(--m) 45%,transparent);border-radius:14px;padding:18px;text-align:center;background:var(--bg);transition:background .15s}
+.drop.on{background:color-mix(in srgb,var(--m) 10%,var(--bg))}
+.drop b{display:block;color:var(--mi);font-size:17px}
+.drop small{color:var(--mut);font-size:13px}
+.drop input{display:none}
+.pick{display:inline-block;margin-top:10px;background:var(--m);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.files span{font-size:13px;background:color-mix(in srgb,var(--m) 12%,var(--bg));border-radius:999px;padding:4px 10px}
+.outs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.chk{display:flex;align-items:center;gap:8px;margin:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;background:var(--bg);font-weight:400}
+.chk input{width:18px;height:18px;accent-color:var(--m)}
+.go{width:100%;margin-top:18px;background:var(--m);color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:600;min-height:52px}
+.go:disabled{opacity:.6;cursor:progress}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+</style>
+<main class="app">
+<section class="in" aria-label="Your lesson">
+  <h2>Your lesson</h2>
+  <p class="sub">Upload the lesson you were given, or paste it below.</p>
+  <div class="drop" id="drop">
+    <b>Drop lesson files here</b>
+    <small>PDF, Word, PowerPoint, text, or a photo of the textbook page</small><br>
+    <button class="pick" id="pickBtn" type="button">Choose files</button>
+    <input type="file" id="file" multiple accept=".pdf,.docx,.pptx,.txt,.md,image/*">
+    <div class="files" id="files"></div>
+  </div>
+  <label for="title">Lesson title</label>
+  <input type="text" id="title" placeholder="e.g. Fractions of amounts">
+  <label for="text">Lesson content</label>
+  <textarea id="text" placeholder="Paste the lesson, textbook pages or learning outcomes here. Uploaded files appear here so you can trim them."></textarea>
+  <div class="row">
+    <div><label for="subject">Subject</label><input type="text" id="subject" list="subjects" placeholder="Science"></div>
+    <div><label for="grade">Grade</label><select id="grade"></select></div>
+  </div>
+  <div class="row">
+    <div><label for="duration">Lesson length</label><select id="duration"><option value="40">40 min</option><option value="45">45 min</option><option value="50" selected>50 min</option><option value="60">60 min</option><option value="90">90 min</option></select></div>
+    <div><label for="lang">Language</label><select id="lang"><option value="en">English</option><option value="ar">Arabic</option><option value="bi">English + Arabic terms</option></select></div>
+  </div>
+  <label for="curr">Curriculum</label>
+  <select id="curr"><option>Qatar national curriculum (MOEHE)</option><option>British (Cambridge / National Curriculum)</option><option>American (Common Core / NGSS)</option><option>IB (PYP / MYP)</option><option>Indian (CBSE)</option><option>Other / school's own</option></select>
+  <label for="profile">Class profile <span style="color:var(--mut);font-weight:400">(optional)</span></label>
+  <input type="text" id="profile" placeholder="e.g. 26 students, 5 learning English, 2 with SEN">
+  <label>Make these</label>
+  <div class="outs">
+    <label class="chk"><input type="checkbox" id="o-plan" checked>Lesson plan</label>
+    <label class="chk"><input type="checkbox" id="o-ws" checked>Worksheets</label>
+    <label class="chk"><input type="checkbox" id="o-slides" checked>PowerPoint</label>
+    <label class="chk"><input type="checkbox" id="o-qid" checked>Qatar identity</label>
+  </div>
+  <button class="go" id="go" type="button">Generate lesson pack</button>
+  <p class="note" id="aiNote">Takes about a minute. Each part appears as soon as it's ready.</p>
+  <datalist id="subjects"><option>Science</option><option>Mathematics</option><option>English</option><option>Arabic</option><option>Islamic Studies</option><option>Social Studies</option><option>Qatar History</option><option>ICT / Computing</option><option>Art</option><option>Physical Education</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Geography</option></datalist>
+</section>
+
+<style>
+.out{min-width:0}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:12px 16px;font-size:16px;font-weight:500;color:var(--mut);display:flex;align-items:center;gap:8px;min-height:48px}
+.tab[aria-selected=true]{color:var(--mi);border-color:var(--m)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dot.done{background:var(--teal)}.dot.work{background:var(--gold);animation:p 1s infinite alternate}.dot.err{background:#d23}
+@keyframes p{to{opacity:.25}}
+.banner{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--gold) 14%,var(--bg));font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.tb{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 14px;min-height:44px;font-size:15px}
+.tb.pri{background:var(--m);border-color:var(--m);color:#fff;font-weight:600}
+.tb:hover{border-color:var(--m)}
+.refine{display:flex;gap:8px;flex:1 1 320px}
+.refine input{flex:1}
+.panel{min-height:420px}
+.wait{padding:60px 20px;text-align:center;color:var(--mut)}
+.wait b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+.skel{height:14px;border-radius:7px;background:var(--line);margin:12px auto;max-width:520px;animation:p 1s infinite alternate}
+</style>
+<section class="out" aria-label="Your lesson pack">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="banner" id="banner" hidden></div>
+  <div class="tools" id="tools"></div>
+  <div class="panel" id="panel" role="tabpanel"></div>
+</section>
+</main>
+
+<style>
+.doc h2.dt{font-size:clamp(28px,4vw,40px);color:var(--mi)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.meta span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.lead{font-size:18px;max-width:70ch;margin:0 0 22px}
+.doc h3{font-size:18px;color:var(--mi);margin:26px 0 10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.three div{border-radius:12px;padding:14px;background:var(--card);border-top:4px solid var(--c)}
+.three b{display:block;margin-bottom:4px;color:var(--c)}
+.doc ol,.doc ul{padding-inline-start:22px;margin:0}
+.doc li{margin:4px 0}
+ul.ticks{list-style:none;padding:0}
+ul.ticks li::before{content:"✓";color:var(--teal);font-weight:700;margin-inline-end:8px}
+.flow{display:grid;gap:10px}
+.st{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sth{display:flex;justify-content:space-between;gap:10px}
+.sth span{color:var(--mut);font-size:14px;flex:none}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 10px;position:relative}
+.bar i{position:absolute;top:0;height:100%;background:var(--m);border-radius:3px}
+.st dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
+.st dt{color:var(--mut)}.st dd{margin:0}
+@media(max-width:520px){.st dl{grid-template-columns:minmax(0,1fr)}.st dd{margin-bottom:6px}}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.vocab div{background:var(--card);border-radius:10px;padding:10px 12px;font-size:15px}
+.vocab b{color:var(--mi)}
+</style>
+
+<style>
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:9px 16px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--m);color:#fff}
+.paper{background:#fff;color:#1b1b1b;max-width:820px;margin:0 auto;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 12px 40px rgba(60,10,25,.12);padding:clamp(20px,5vw,52px);border-top:10px solid var(--m)}
+.paper h2{font-size:26px;color:#8a1538}
+.paper .lvl{display:inline-block;background:#8a1538;color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;margin-top:8px}
+.paper .nm{display:flex;flex-wrap:wrap;gap:8px 24px;margin:18px 0;font-size:14px;color:#555}
+.paper .nm span{flex:1 1 160px;border-bottom:1px solid #aaa;padding-bottom:2px}
+.paper .intro{background:#f6eef1;border-radius:8px;padding:10px 14px;font-size:15px}
+.q{margin:22px 0;break-inside:avoid}
+.q p{margin:0 0 8px;font-weight:500}
+.q .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#8a1538;color:#fff;font-size:14px;margin-inline-end:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 22px;padding-inline-start:36px;font-size:15px}
+.opts span::before{content:"";display:inline-block;width:14px;height:14px;border:1.5px solid #666;border-radius:50%;margin-inline-end:7px;vertical-align:-2px}
+.ln{border-bottom:1px solid #bbb;height:30px;margin-inline-start:36px}
+.ans{margin:8px 0 0 36px;color:#0d7377;font-size:14px;background:#e9f6f6;border-radius:6px;padding:6px 10px}
+</style>
+
+<style>
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.sl{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.face{aspect-ratio:16/9;border-radius:12px;background:#fff;color:#1b1b1b;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
+.face .t{background:#8a1538;color:#fff;padding:3.2cqw 4.5cqw;font-size:4cqw;font-weight:600;line-height:1.15}
+.face ul{margin:0;padding:3cqw 4.5cqw 0 8cqw;font-size:2.7cqw;line-height:1.5;flex:1}
+.face .vis{margin:0 4.5cqw 3cqw;font-size:1.8cqw;color:#777;font-style:italic}
+.face.cover{background:#8a1538;color:#fff;justify-content:center;padding:6cqw;position:relative}
+.face.cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5cqw;background:#fff;clip-path:polygon(0 0,100% 0,0 5.5%,100% 11%,0 16.6%,100% 22%,0 27.7%,100% 33%,0 38.8%,100% 44%,0 50%,100% 55%,0 61%,100% 66.6%,0 72%,100% 77.7%,0 83%,100% 88.8%,0 94%,100% 100%,0 100%)}
+.face.cover h4{margin:0;font-size:6.5cqw;line-height:1.05}
+.face.cover p{margin:2cqw 0 0;font-size:2.6cqw;opacity:.85}
+.notes{font-size:14px;color:var(--mut);margin-top:10px}
+.notes b{color:var(--ink)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px}
+.nav span{font-size:14px;color:var(--mut);min-width:70px;text-align:center}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:16px}
+.thumbs button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px;font-size:12px;text-align:start;min-height:44px}
+</style>
+
+<style>
+.qhero{border-radius:16px;background:var(--m);color:#fff;padding:22px 24px;position:relative;overflow:hidden}
+.qhero small{opacity:.8;font-size:13px}
+.qhero h2{font-size:clamp(24px,3.6vw,34px);margin:4px 0 10px}
+.qhero p{margin:0;max-width:70ch;opacity:.92}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+.act{border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:5px solid var(--c)}
+.act .lens{font-size:13px;font-weight:600;color:var(--c)}
+.act h4{margin:4px 0 6px;font-size:18px}
+.act .mt{font-size:13px;color:var(--mut);margin-bottom:8px}
+.act ol{padding-inline-start:20px;margin:0;font-size:15px}
+.act .op{font-size:14px;margin-top:10px}
+.ar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ar span{background:var(--card);border-radius:8px;padding:4px 10px;font-size:14px}
+.ar b{font-size:17px;margin-inline-end:6px}
+.qws{margin-top:22px}
+</style>
+
+<style>
+.lib{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--bg);border-inline-start:1px solid var(--line);box-shadow:-12px 0 40px rgba(0,0,0,.18);z-index:20;padding:22px;overflow:auto}
+.lib h2{font-size:22px;display:flex;justify-content:space-between;align-items:center}
+.li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.li b{display:block}
+.li small{color:var(--mut)}
+.li div{display:flex;gap:8px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f1418;color:#fff;padding:12px 18px;border-radius:12px;z-index:30;max-width:90vw;font-size:15px}
+</style>
+<aside class="lib" id="lib" hidden aria-label="My library"></aside>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A=x=>Array.isArray(x)?x:[];
+const SECS=[{id:'plan',name:'Lesson plan'},{id:'ws',name:'Worksheets'},{id:'slides',name:'PowerPoint'},{id:'qid',name:'Qatar identity'}];
+const LV=['Support','Core','Challenge'];
+const GRADES=['KG1','KG2',...Array.from({length:12},(_,i)=>'Grade '+(i+1))];
+const LANG={en:'English',ar:'Modern Standard Arabic for every piece of text',bi:'English, with the Arabic word in brackets after each key term'};
+const LENS={'Arabic language':'var(--gold)','Islamic values':'var(--teal)','Qatari heritage':'var(--mi)','Belonging & citizenship':'#c2410c','QNV 2030':'#2f8f46','Respect for others':'#2563eb'};
+const lensC=l=>LENS[Object.keys(LENS).find(k=>String(l||'').toLowerCase().includes(k.split(' ')[0].toLowerCase()))]||'var(--mi)';
+
+const SAMPLE={
+plan:{title:'The water cycle',subject:'Science',grade:'Grade 5',duration:50,
+overview:'Students trace how water moves between sea, air and land through evaporation, condensation, precipitation and collection. They then use the model to explain why Qatar, with very little rain, makes most of its drinking water from seawater.',
+objectives:['Name and describe the four main stages of the water cycle','Explain how the sun\'s energy drives evaporation','Use the water cycle to explain why Qatar depends on desalination'],
+successCriteria:['I can label a water-cycle diagram correctly','I can explain evaporation and condensation in my own words','I can give one way my family can save water'],
+vocabulary:[{term:'Evaporation',meaning:'Liquid water turning into water vapour when it is heated'},{term:'Condensation',meaning:'Water vapour cooling into tiny droplets that form clouds'},{term:'Precipitation',meaning:'Water falling from clouds as rain, hail or snow'},{term:'Collection',meaning:'Water gathering in seas, lakes and under the ground'},{term:'Desalination',meaning:'Removing salt from seawater so people can drink it'}],
+resources:['Clear plastic bowl, cling film, ice cubes and warm water','Water-cycle diagram (slide 4)','Picture cards of the four stages, one set per pair','Worksheets: Support, Core and Challenge','Mini whiteboards'],
+priorKnowledge:'Students know the three states of matter and that heating and cooling change them.',
+stages:[{name:'Hook',minutes:5,teacher:'Put a cold water bottle on the desk and let it "sweat". Ask: where did these drops come from?',students:'Think, pair, share a prediction on mini whiteboards.',check:'Collect three predictions and note misconceptions, such as "the bottle is leaking".'},
+{name:'Teach',minutes:12,teacher:'Walk through slides 3 to 7. Model each stage with the bowl experiment: warm water under cling film with ice on top.',students:'Watch, then label the four stages on the diagram as each is explained.',check:'Cold-call: what is the energy source for evaporation?'},
+{name:'Guided practice',minutes:10,teacher:'Give each pair the picture cards and ask them to build the cycle with arrows.',students:'Sequence the cards and explain each arrow using the key vocabulary.',check:'Circulate and ask every pair to justify one arrow.'},
+{name:'Independent practice',minutes:15,teacher:'Hand out worksheets by level: Support, Core or Challenge.',students:'Complete the worksheet. Early finishers start the Qatar challenge question.',check:'Mark question 2 live and regroup anyone who is unsure.'},
+{name:'Plenary',minutes:8,teacher:'Return to the bottle. Link to Qatar: little rain, so seawater is desalinated.',students:'Exit ticket: explain the wet bottle in two sentences using "condensation".',check:'Sort exit tickets into secure and developing for next lesson.'}],
+differentiation:{support:'Labelled diagram with a word bank, sentence starters, and a confident reading partner.',core:'Standard worksheet; explain each stage in full sentences.',challenge:'Explain why coastal Qatar has humid summer mornings but very little rain, and how desalination copies part of the cycle.'},
+assessment:'The exit ticket and worksheet question 2 show who can explain condensation; misconceptions are logged for the next lesson.',
+homework:'Track your family\'s water use for one day: list three uses and one way to save water.',
+reflection:['Which stage did students find hardest to explain?','Did the bowl experiment show condensation clearly in the time available?']},
+ws:{title:'The water cycle',levels:[
+{name:'Support',intro:'Word bank: evaporation, condensation, precipitation, collection.',questions:[
+{type:'fill',prompt:'When the sun heats seawater, it turns into vapour. This is called ________.',answer:'evaporation'},
+{type:'mcq',prompt:'What are clouds made of?',options:['Smoke','Tiny water droplets','Sand'],answer:'Tiny water droplets'},
+{type:'truefalse',prompt:'Rain is a kind of precipitation.',answer:'True'},
+{type:'fill',prompt:'Water gathering in the sea is called ________.',answer:'collection'},
+{type:'short',prompt:'Write the two missing stages: evaporation → ________ → ________ → collection.',answer:'condensation, precipitation'},
+{type:'mcq',prompt:'What gives water the energy to evaporate?',options:['The moon','The sun','The wind'],answer:'The sun'}]},
+{name:'Core',intro:'Answer in full sentences and use the key vocabulary.',questions:[
+{type:'mcq',prompt:'Which stage needs heat energy from the sun?',options:['Condensation','Evaporation','Collection','Precipitation'],answer:'Evaporation'},
+{type:'short',prompt:'Explain why a cold bottle gets wet on the outside on a hot day.',answer:'Water vapour in the air touches the cold bottle, cools down and condenses into droplets.'},
+{type:'truefalse',prompt:'Water in the water cycle gets used up and disappears.',answer:'False: the same water is recycled again and again.'},
+{type:'fill',prompt:'Water falling from clouds as rain or hail is called ________.',answer:'precipitation'},
+{type:'short',prompt:'Why do clouds form high in the sky rather than near the ground?',answer:'Air is colder higher up, so the rising vapour cools and condenses there.'},
+{type:'long',prompt:'Describe the journey of one drop of water from the Arabian Gulf to a cloud and back again.',answer:'Names all four stages in order and mentions the sun as the energy source.'}]},
+{name:'Challenge',intro:'Use what you know to explain new situations.',questions:[
+{type:'mcq',prompt:'What happens when water vapour cools?',options:['Evaporation','Condensation','Melting','Freezing'],answer:'Condensation'},
+{type:'short',prompt:'Qatar\'s summer air is very humid near the coast, yet it rarely rains. Suggest a reason.',answer:'The vapour does not rise and cool enough to form rain clouds; hot, stable air stops it condensing into rain.'},
+{type:'short',prompt:'Thermal desalination heats seawater and cools the vapour. Which two stages of the water cycle does it copy?',answer:'Evaporation and condensation: the vapour leaves the salt behind and is cooled back into fresh water.'},
+{type:'truefalse',prompt:'Saving water in Qatar also saves energy.',answer:'True: making fresh water by desalination uses a lot of energy.'},
+{type:'long',prompt:'Write a rule for a school poster about saving water. Explain why saving water matters even more in Qatar than in a rainy country.',answer:'Links low rainfall and the energy cost of desalination to the need to save water.'}]}]},
+slides:{title:'The water cycle',slides:[
+{title:'The water cycle',bullets:['Grade 5 Science','Where does the water in your tap come from?'],notes:'Welcome students and display the question while they settle.',visual:''},
+{title:'Today we will…',bullets:['Name the four stages of the water cycle','Explain how the sun powers evaporation','Explain why Qatar makes its own fresh water'],notes:'Read the objectives aloud; ask students to rate their confidence 1 to 3.',visual:''},
+{title:'Hook: the sweating bottle',bullets:['Look at the cold bottle on the desk','Where did the drops come from?','Write your prediction on your whiteboard'],notes:'Accept all answers. Note the "leaking bottle" misconception to revisit later.',visual:'Close-up photo of a cold bottle covered in droplets'},
+{title:'The four stages',bullets:['Evaporation','Condensation','Precipitation','Collection'],notes:'Point to each stage on the diagram as you say it; students repeat.',visual:'Circular diagram: sea, rising vapour, cloud, rain, back to sea'},
+{title:'Evaporation',bullets:['The sun heats water in seas and lakes','Liquid water becomes water vapour','The vapour rises into the air'],notes:'Start the bowl experiment now so it has time to work.',visual:'Sun over the Gulf with wavy arrows rising'},
+{title:'Condensation',bullets:['Vapour cools as it rises','It turns into tiny droplets','The droplets gather to form clouds'],notes:'Link back to the bottle: same process, smaller scale.',visual:'Cloud forming above the sea'},
+{title:'Precipitation and collection',bullets:['Droplets join and become heavy','They fall as rain, hail or snow','Water collects in seas, lakes and underground'],notes:'Check the cling film: droplets should be forming under the ice.',visual:'Rain falling into the sea'},
+{title:'Check: true or false?',bullets:['Clouds are made of smoke','The sun gives water energy to evaporate','Water is used up and disappears'],notes:'Thumbs up or down for each. Answers: false, true, false.',visual:''},
+{title:'Water in Qatar',bullets:['Qatar gets very little rain each year','Most drinking water is desalinated seawater','Every drop we save also saves energy'],notes:'Ask: how is a desalination plant like the bowl experiment?',visual:'Photo of the Doha coastline'},
+{title:'Exit ticket',bullets:['Explain the wet bottle in two sentences','Use the word "condensation"'],notes:'Collect tickets at the door and sort them for next lesson.',visual:''}]},
+qid:{theme:'Water: a blessing we protect',link:'The lesson shows water as a limited resource that keeps being recycled. That links naturally to the Islamic value of not wasting, Qatar\'s heritage of finding water in the desert, and the environmental pillar of Qatar National Vision 2030.',
+activities:[
+{name:'Words of water',lens:'Arabic language',minutes:8,grouping:'Pairs',steps:['Introduce the Arabic words for water, rain, clouds and evaporation','Pairs label the class diagram in Arabic as well as English','Each pair says one sentence aloud using an Arabic term'],output:'A bilingual labelled water-cycle diagram',arabicWords:[{ar:'ماء',en:'water'},{ar:'مطر',en:'rain'},{ar:'سحاب',en:'clouds'},{ar:'تبخّر',en:'evaporation'},{ar:'تكاثف',en:'condensation'}]},
+{name:'Do not waste',lens:'Islamic values',minutes:10,grouping:'Whole class',steps:['Discuss the Islamic value of using blessings carefully and avoiding waste (israf)','Ask: why does this value matter even more in a country with little rain?','Students write a personal pledge to save water at home or school'],output:'A water pledge card for each student',arabicWords:[{ar:'نعمة',en:'blessing'},{ar:'إسراف',en:'waste'}]},
+{name:'Water then and now',lens:'Qatari heritage',minutes:12,grouping:'Groups of 4',steps:['Explain that families in old Qatar relied on wells and on storing rare rainwater','Groups compare how people got water then with desalination today','Each group presents a two-column "Then and now" chart'],output:'A "Then and now" chart for the class wall',arabicWords:[{ar:'بئر',en:'well'}]},
+{name:'Water guardians 2030',lens:'QNV 2030',minutes:10,grouping:'Groups of 4',steps:['Explain that QNV 2030 aims to protect the environment for future generations','Groups write a water-saving slogan in Arabic and English','The class votes and displays the winner near the wash area'],output:'A bilingual campaign poster',arabicWords:[]}],
+worksheet:{title:'My Qatar water passport',tasks:[
+{type:'fill',prompt:'The Arabic word for rain is ________.',answer:'مطر (matar)'},
+{type:'mcq',prompt:'Where does most of Qatar\'s drinking water come from?',options:['Rivers','Desalinated seawater','Melting snow'],answer:'Desalinated seawater'},
+{type:'short',prompt:'How did people in old Qatar get their water?',answer:'From wells, and by collecting and storing rainwater.'},
+{type:'long',prompt:'My pledge: one way I will save water this week, and why it matters for Qatar.',answer:'Personal answer that names a real action and a reason.'}]},
+discussion:['Why do we call water a blessing (ni\'ma)?','How can one family\'s water use affect the whole country?','What would you tell a visitor to Qatar about saving water?'],
+qnv:'Environmental development: balancing growth with protecting natural resources for future generations.'}};
+
+let state={settings:{},title:'The water cycle',text:'',pack:JSON.parse(JSON.stringify(SAMPLE)),isSample:true,tab:'plan',level:'Core',answers:false,slide:0};
+let status={},images=[],busy=false,uid=null,db=null,savedList=[];
+
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,4200)}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* ---------- tabs and panels ---------- */
+function renderTabs(){
+  $('#tabs').innerHTML=SECS.map(s=>`<button class="tab" role="tab" data-t="${s.id}" aria-selected="${state.tab===s.id}"><i class="dot ${status[s.id]||(state.pack[s.id]?'done':'')}"></i>${s.name}</button>`).join('');
+  const b=$('#banner');b.hidden=!state.isSample;
+  b.textContent='This is a sample pack (Grade 5 Science: The water cycle). Upload your own lesson on the left and press Generate to make yours.';
+}
+function render(){
+  renderTabs();
+  const id=state.tab,d=state.pack[id],st=status[id];
+  const sec=SECS.find(s=>s.id===id);
+  if(st==='work'){$('#tools').innerHTML='';$('#panel').innerHTML=`<div class="wait"><b>Writing your ${sec.name.toLowerCase()}…</b>This usually takes under a minute.<div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:60%"></div></div>`;return}
+  if(!d){$('#tools').innerHTML='';$('#panel').innerHTML=`<div class="wait"><b>${st==='err'?'That part didn\'t come through':'Not made yet'}</b>${st==='err'?esc(status[id+'Msg']||'Try again in a moment.'):'Tick it on the left and press Generate.'}<br><br><button class="tb pri" data-act="one">Generate ${sec.name.toLowerCase()}</button></div>`;return}
+  const dl=id==='slides'?'Download .pptx':'Download .docx';
+  $('#tools').innerHTML=`<button class="tb pri" data-act="dl">${dl}</button><button class="tb" data-act="copy">Copy text</button>${db&&uid?'<button class="tb" data-act="save">Save to library</button>':''}
+  <form class="refine" id="refine"><input type="text" id="ask" placeholder="Ask for a change, e.g. make it easier, add group work" aria-label="Change request"><button class="tb" type="submit">Update</button></form>`;
+  $('#panel').innerHTML=({plan:vPlan,ws:vWs,slides:vSlides,qid:vQid})[id](d);
+  if(id==='slides')goSlide(state.slide,false);
+}
+
+function vPlan(p){
+  const st=A(p.stages),tot=st.reduce((a,s)=>a+(+s.minutes||0),0)||1;let acc=0;
+  const d=p.differentiation||{};
+  return `<article class="doc" dir="auto">
+  <h2 class="dt">${esc(p.title)}</h2>
+  <div class="meta">${[p.subject,p.grade,p.duration&&p.duration+' minutes',state.settings.curr].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  <p class="lead">${esc(p.overview)}</p>
+  <div class="two"><div><h3>Learning objectives</h3><ol>${A(p.objectives).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+  <div><h3>Success criteria</h3><ul class="ticks">${A(p.successCriteria).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <h3>Lesson sequence</h3><div class="flow">${st.map(s=>{const l=acc/tot*100,w=(+s.minutes||0)/tot*100;acc+=+s.minutes||0;return `<div class="st"><div class="sth"><b>${esc(s.name)}</b><span>${esc(s.minutes)} min</span></div><div class="bar"><i style="left:${l}%;width:${w}%"></i></div><dl><dt>Teacher</dt><dd>${esc(s.teacher)}</dd><dt>Students</dt><dd>${esc(s.students)}</dd><dt>Check</dt><dd>${esc(s.check)}</dd></dl></div>`}).join('')}</div>
+  <h3>Key vocabulary</h3><div class="vocab">${A(p.vocabulary).map(v=>`<div><b>${esc(v.term)}</b> ${esc(v.meaning)}</div>`).join('')}</div>
+  <h3>Differentiation</h3><div class="three">${[['Support',d.support,'var(--teal)'],['Core',d.core,'var(--mi)'],['Challenge',d.challenge,'var(--gold)']].map(([n,t,c])=>`<div style="--c:${c}"><b>${n}</b>${esc(t)}</div>`).join('')}</div>
+  <div class="two"><div><h3>Resources</h3><ul>${A(p.resources).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Prior knowledge</h3><p>${esc(p.priorKnowledge)}</p></div></div>
+  <div class="two"><div><h3>Assessment</h3><p>${esc(p.assessment)}</p></div><div><h3>Homework</h3><p>${esc(p.homework)}</p></div></div>
+  <h3>Teacher reflection</h3><ul>${A(p.reflection).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`;
+}
+
+function qHTML(q,i,show){
+  const lines=q.type==='long'?4:q.type==='short'?2:0;
+  const opts=q.type==='mcq'?A(q.options):q.type==='truefalse'?['True','False']:[];
+  return `<div class="q" dir="auto"><p><span class="n">${i+1}</span>${esc(q.prompt)}</p>${opts.length?`<div class="opts">${opts.map(o=>`<span>${esc(o)}</span>`).join('')}</div>`:''}${'<div class="ln"></div>'.repeat(lines)}${show?`<div class="ans">Answer: ${esc(q.answer)}</div>`:''}</div>`;
+}
+function vWs(w){
+  const lv=A(w.levels),cur=lv.find(l=>l.name===state.level)||lv[0]||{questions:[]};
+  return `<div class="tools" style="margin-top:0"><div class="seg" role="group" aria-label="Level">${lv.map(l=>`<button data-lv="${esc(l.name)}" aria-pressed="${l===cur}">${esc(l.name)}</button>`).join('')}</div>
+  <label class="chk" style="display:inline-flex"><input type="checkbox" id="showAns" ${state.answers?'checked':''}>Show answers</label></div>
+  <div class="paper" dir="auto"><h2>${esc(w.title)}</h2><span class="lvl">${esc(cur.name)}</span>
+  <div class="nm"><span>Name:</span><span>Class:</span><span>Date:</span></div>
+  ${cur.intro?`<div class="intro">${esc(cur.intro)}</div>`:''}
+  ${A(cur.questions).map((q,i)=>qHTML(q,i,state.answers)).join('')}</div>`;
+}
+
+function vSlides(s){
+  const sl=A(s.slides);
+  return `<div class="deck" id="deck" tabindex="0" aria-label="Slides">${sl.map((x,i)=>`<div class="sl">${i===0?`<div class="face cover" dir="auto"><h4>${esc(x.title)}</h4><p>${A(x.bullets).map(esc).join(' · ')}</p></div>`:`<div class="face" dir="auto"><div class="t">${esc(x.title)}</div><ul>${A(x.bullets).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${x.visual?`<div class="vis">Picture: ${esc(x.visual)}</div>`:''}</div>`}<p class="notes" dir="auto"><b>Teacher notes:</b> ${esc(x.notes)}</p></div>`).join('')}</div>
+  <div class="nav"><button class="tb" data-act="prev" aria-label="Previous slide">‹ Prev</button><span id="sn"></span><button class="tb" data-act="next" aria-label="Next slide">Next ›</button></div>
+  <div class="thumbs">${sl.map((x,i)=>`<button data-go="${i}">${i+1}. ${esc(x.title)}</button>`).join('')}</div>`;
+}
+function goSlide(i,smooth=true){
+  const d=$('#deck');if(!d)return;const n=d.children.length;state.slide=Math.max(0,Math.min(n-1,i));
+  d.scrollTo({left:d.children[state.slide].offsetLeft-d.offsetLeft,behavior:smooth?'smooth':'auto'});
+  $('#sn').textContent=`${state.slide+1} / ${n}`;
+}
+
+function vQid(q){
+  const w=q.worksheet||{};
+  return `<div dir="auto"><div class="qhero"><small>Qatar national identity link</small><h2>${esc(q.theme)}</h2><p>${esc(q.link)}</p></div>
+  <div class="acts">${A(q.activities).map(a=>`<div class="act" style="--c:${lensC(a.lens)}"><div class="lens">${esc(a.lens)}</div><h4>${esc(a.name)}</h4><div class="mt">${esc(a.minutes)} min · ${esc(a.grouping)}</div><ol>${A(a.steps).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${a.output?`<div class="op"><b>Students produce:</b> ${esc(a.output)}</div>`:''}${A(a.arabicWords).length?`<div class="ar">${A(a.arabicWords).map(x=>`<span><b dir="rtl">${esc(x.ar)}</b>${esc(x.en)}</span>`).join('')}</div>`:''}</div>`).join('')}</div>
+  <div class="doc two"><div><h3>Discussion questions</h3><ul>${A(q.discussion).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Qatar National Vision 2030</h3><p>${esc(q.qnv)}</p></div></div>
+  <div class="qws"><div class="tools"><label class="chk" style="display:inline-flex"><input type="checkbox" id="showAns" ${state.answers?'checked':''}>Show answers</label></div>
+  <div class="paper"><h2>${esc(w.title||'Identity worksheet')}</h2><span class="lvl">Qatar identity</span><div class="nm"><span>Name:</span><span>Class:</span><span>Date:</span></div>${A(w.tasks).map((t,i)=>qHTML(t,i,state.answers)).join('')}</div></div></div>`;
+}
+
+/* ---------- document blocks (shared by Copy and Word export) ---------- */
+function blocks(id,d){
+  const B=[],h1=t=>B.push(['h1',t]),h2=t=>B.push(['h2',t]),p=t=>t&&B.push(['p',t]),li=a=>A(a).forEach(t=>B.push(['li',t]));
+  const qs=(arr)=>A(arr).forEach((q,i)=>{B.push(['q',`${i+1}. ${q.prompt}`]);(q.type==='mcq'?A(q.options):q.type==='truefalse'?['True','False']:[]).forEach(o=>B.push(['li','○  '+o]));for(let k=0;k<(q.type==='long'?4:q.type==='short'?2:0);k++)B.push(['line'])});
+  if(id==='plan'){const d2=d.differentiation||{};h1(d.title);B.push(['meta',[d.subject,d.grade,d.duration&&d.duration+' minutes',state.settings.curr].filter(Boolean).join('  ·  ')]);h2('Overview');p(d.overview);h2('Learning objectives');li(d.objectives);h2('Success criteria');li(d.successCriteria);h2('Key vocabulary');B.push(['tbl',[['Term','Meaning'],...A(d.vocabulary).map(v=>[v.term,v.meaning])]]);h2('Resources');li(d.resources);h2('Prior knowledge');p(d.priorKnowledge);h2('Lesson sequence');B.push(['tbl',[['Stage','Min','Teacher','Students','Check'],...A(d.stages).map(s=>[s.name,String(s.minutes),s.teacher,s.students,s.check])]]);h2('Differentiation');B.push(['tbl',[['Support','Core','Challenge'],[d2.support||'',d2.core||'',d2.challenge||'']]]);h2('Assessment');p(d.assessment);h2('Homework');p(d.homework);h2('Teacher reflection');li(d.reflection)}
+  if(id==='ws'){A(d.levels).forEach(l=>{h1(d.title);B.push(['meta',l.name+' worksheet']);B.push(['p','Name: ______________________   Class: ________   Date: ____________']);p(l.intro);qs(l.questions);B.push(['br'])});h1('Answer key');A(d.levels).forEach(l=>{h2(l.name);A(l.questions).forEach((q,i)=>B.push(['li',`${i+1}. ${q.answer}`]))})}
+  if(id==='qid'){const w=d.worksheet||{};h1(d.theme);B.push(['meta','Qatar national identity activities']);p(d.link);A(d.activities).forEach(a=>{h2(`${a.name} (${a.lens}, ${a.minutes} min, ${a.grouping})`);A(a.steps).forEach((s,i)=>B.push(['li',`${i+1}. ${s}`]));p('Students produce: '+(a.output||''));if(A(a.arabicWords).length)p('Arabic words: '+A(a.arabicWords).map(x=>`${x.ar} (${x.en})`).join('،  '))});h2('Discussion questions');li(d.discussion);h2('Qatar National Vision 2030');p(d.qnv);B.push(['br']);h1(w.title||'Identity worksheet');B.push(['p','Name: ______________________   Class: ________   Date: ____________']);qs(w.tasks);h2('Answer key');A(w.tasks).forEach((t,i)=>B.push(['li',`${i+1}. ${t.answer}`]))}
+  if(id==='slides'){h1(d.title);A(d.slides).forEach((s,i)=>{h2(`Slide ${i+1}: ${s.title}`);li(s.bullets);p('Notes: '+(s.notes||''))})}
+  return B;
+}
+function toText(B){return B.map(([t,x])=>t==='h1'?'\n'+x.toUpperCase():t==='h2'?'\n'+x:t==='li'?'  • '+x:t==='line'?'  ________________________________':t==='br'?'\n----------':t==='tbl'?x.map(r=>r.join(' | ')).join('\n'):x).join('\n').trim()}
+
+/* ---------- Word (.docx) writer ---------- */
+const xe=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isAr=s=>/[\u0600-\u06FF]/.test(s);
+function wp(t,o={}){const r=isAr(t);return `<w:p><w:pPr>${o.bd?'<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="AAAAAA"/></w:pBdr>':''}<w:spacing w:before="${o.bef||0}" w:after="${o.aft??120}"/>${o.ind?`<w:ind w:left="${o.ind}"/>`:''}${r?'<w:bidi/>':''}</w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Arial"/>${o.b?'<w:b/><w:bCs/>':''}${r?'<w:rtl/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}<w:sz w:val="${o.sz||22}"/><w:szCs w:val="${o.sz||22}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r></w:p>`}
+function wtbl(rows){const cell=(t,h)=>`<w:tc><w:tcPr>${h?'<w:shd w:val="clear" w:color="auto" w:fill="8A1538"/>':''}</w:tcPr>${wp(t,{b:h,c:h?'FFFFFF':null,sz:20,aft:60})}</w:tc>`;return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:color="D9C4CC"/>`).join('')}</w:tblBorders><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr>${rows.map((r,i)=>`<w:tr>${r.map(c=>cell(c,i===0)).join('')}</w:tr>`).join('')}</w:tbl>${wp('',{aft:60})}`}
+function docXml(B){return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${B.map(([t,x])=>t==='h1'?wp(x,{b:1,sz:36,c:'8A1538',aft:60}):t==='h2'?wp(x,{b:1,sz:26,c:'8A1538',bef:240}):t==='meta'?wp(x,{sz:20,c:'6D5A62',aft:200}):t==='li'?wp('•  '+x,{ind:360,aft:60}):t==='q'?wp(x,{b:1,bef:200}):t==='line'?wp('',{bd:1,aft:240,ind:360}):t==='br'?'<w:p><w:r><w:br w:type="page"/></w:r></w:p>':t==='tbl'?wtbl(x):wp(x)).join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`}
+async function docxBlob(B){
+  await load(JSZIP);const z=new JSZip();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml',docXml(B));
+  return z.generateAsync({type:'blob'});
+}
+
+/* ---------- PowerPoint (.pptx) ---------- */
+async function pptxBlob(s){
+  await load(PPTX);const p=new PptxGenJS();p.layout='LAYOUT_WIDE';p.title=s.title||'Lesson';
+  const M='8A1538';
+  A(s.slides).forEach((x,i)=>{
+    const sl=p.addSlide(),rtl=isAr(x.title+A(x.bullets).join(''));
+    if(i===0){sl.background={color:M};sl.addShape(p.ShapeType.rect,{x:0,y:0,w:0.45,h:7.5,fill:{color:'FFFFFF'}});
+      sl.addText(x.title||'',{x:1,y:2.2,w:11.3,h:1.6,fontSize:48,bold:true,color:'FFFFFF',fontFace:'Calibri',rtlMode:rtl,align:rtl?'right':'left'});
+      sl.addText(A(x.bullets).join('   ·   '),{x:1,y:3.9,w:11.3,h:1,fontSize:22,color:'F3DDE5',fontFace:'Calibri',rtlMode:rtl,align:rtl?'right':'left'})}
+    else{sl.background={color:'FFFFFF'};sl.addShape(p.ShapeType.rect,{x:0,y:0,w:13.33,h:1.25,fill:{color:M}});
+      sl.addText(x.title||'',{x:0.6,y:0.15,w:12.1,h:0.95,fontSize:30,bold:true,color:'FFFFFF',fontFace:'Calibri',rtlMode:rtl,align:rtl?'right':'left'});
+      sl.addText(A(x.bullets).map(b=>({text:b,options:{bullet:true,breakLine:true}})),{x:0.8,y:1.6,w:11.7,h:4.6,fontSize:24,color:'222222',fontFace:'Calibri',valign:'top',paraSpaceAfter:10,rtlMode:rtl,align:rtl?'right':'left'});
+      if(x.visual)sl.addText('Picture idea: '+x.visual,{x:0.8,y:6.45,w:11.7,h:0.5,fontSize:13,italic:true,color:'888888',fontFace:'Calibri'});
+      sl.addShape(p.ShapeType.rect,{x:0,y:7.35,w:13.33,h:0.15,fill:{color:M}})}
+    if(x.notes)sl.addNotes(x.notes);
+  });
+  return p.write({outputType:'blob'});
+}
+
+/* ---------- script loading and file reading ---------- */
+const JSZIP='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+const PPTX='https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js';
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+const PDFW='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const loaded={};
+function load(u){return loaded[u]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete loaded[u];no(new Error('Could not load a helper library. Check your connection.'))};document.head.append(s)})}
+const dec=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+const xmlText=(x,p,t)=>x.split(`</${p}>`).map(seg=>[...seg.matchAll(new RegExp(`<${t}(?:\\s[^>]*)?>([^<]*)</${t}>`,'g'))].map(m=>dec(m[1])).join('')).filter(Boolean).join('\n');
+const num=k=>+k.match(/(\d+)\.xml$/)[1];
+async function readFile(f){
+  const n=f.name.toLowerCase();
+  if(f.type.startsWith('image/')){images.push(f);return ''}
+  if(/\.(txt|md|csv)$/.test(n))return f.text();
+  if(n.endsWith('.docx')){await load(JSZIP);const z=await JSZip.loadAsync(f);return xmlText(await z.file('word/document.xml').async('string'),'w:p','w:t')}
+  if(n.endsWith('.pptx')){await load(JSZIP);const z=await JSZip.loadAsync(f);const ks=Object.keys(z.files).filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a,b)=>num(a)-num(b));const out=[];for(const k of ks)out.push(`Slide ${num(k)}:\n`+xmlText(await z.file(k).async('string'),'a:p','a:t'));return out.join('\n\n')}
+  if(n.endsWith('.pdf')){await load(PDFW);await load(PDFJS);const L=window.pdfjsLib;L.GlobalWorkerOptions.workerSrc=PDFW;const doc=await L.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;const out=[];for(let i=1;i<=Math.min(doc.numPages,40);i++){const c=await(await doc.getPage(i)).getTextContent();out.push(c.items.map(x=>x.str).join(' '))}const t=out.join('\n').trim();if(!t)throw new Error(f.name+' looks like a scanned PDF. Upload a photo of the pages instead.');return t}
+  throw new Error(f.name+': use PDF, Word (.docx), PowerPoint (.pptx), text or a photo.');
+}
+async function addFiles(list){
+  const fs=[...list];if(!fs.length)return;
+  const box=$('#files');
+  for(const f of fs){
+    const chip=document.createElement('span');chip.textContent=f.name+' · reading…';box.append(chip);
+    try{const t=await readFile(f);
+      if(t){const ta=$('#text');ta.value=(ta.value.trim()?ta.value.trim()+'\n\n':'')+t.trim();state.text=ta.value}
+      chip.textContent=f.name+(f.type.startsWith('image/')?' · photo added':` · ${t.length.toLocaleString()} characters`);
+      if(!$('#title').value){$('#title').value=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');state.title=$('#title').value}
+    }catch(e){chip.textContent=f.name+' · could not read';toast(e.message||'Could not read that file')}
+  }
+}
+
+/* ---------- AI generation ---------- */
+const SHAPES={
+plan:`{"title":"","subject":"","grade":"","duration":50,"overview":"two sentences","objectives":["3 measurable objectives"],"successCriteria":["3 'I can' statements"],"vocabulary":[{"term":"","meaning":"child-friendly meaning"}],"resources":[""],"priorKnowledge":"","stages":[{"name":"Hook","minutes":5,"teacher":"what the teacher does and says","students":"what students do","check":"how the teacher checks understanding"}],"differentiation":{"support":"","core":"","challenge":""},"assessment":"","homework":"","reflection":["2 questions for the teacher"]}
+Use 5 or 6 stages (hook, teach, guided practice, independent practice, plenary...). Stage minutes must add up exactly to the lesson length.`,
+ws:`{"title":"","levels":[{"name":"Support","intro":"one-line instruction or word bank","questions":[{"type":"mcq|truefalse|fill|short|long","prompt":"","options":["only for mcq"],"answer":""}]}]}
+Exactly three levels named Support, Core and Challenge, in that order. 6 to 8 questions per level, mixing types. Support uses scaffolds such as word banks and simpler wording; Challenge asks students to apply and explain. A "fill" prompt contains ________. Every question has a correct answer.`,
+slides:`{"title":"","slides":[{"title":"","bullets":["max 5 bullets, max 12 words each"],"notes":"what the teacher says or does","visual":"short description of a picture to add, or empty"}]}
+9 to 12 slides: title slide (bullets = grade/subject line and a hook question), objectives, hook, the teaching content in clear steps, a quick check-for-understanding slide, the activity, a Qatar or real-life connection where it fits naturally, summary, exit ticket.`,
+qid:`{"theme":"short title linking the lesson to Qatari identity","link":"2-3 sentences on how this lesson connects to Qatari national identity","activities":[{"name":"","lens":"Arabic language|Islamic values|Qatari heritage|Belonging & citizenship|QNV 2030|Respect for others","minutes":10,"grouping":"","steps":["3-4 steps"],"output":"what students produce","arabicWords":[{"ar":"Arabic word","en":"meaning"}]}],"worksheet":{"title":"","tasks":[{"type":"mcq|fill|short|long","prompt":"","options":["only for mcq"],"answer":""}]},"discussion":["3 questions"],"qnv":"which Qatar National Vision 2030 pillar fits and why, one sentence"}
+4 activities using at least 4 different lenses, each genuinely tied to this lesson's topic and doable in a normal classroom. Align with the Ministry of Education and Higher Education's "My Values Draw My Identity" focus: Arabic language, Islamic values, heritage, belonging and loyalty, respect for others. Use only accurate facts about Qatar (e.g. pearl diving, dhows, Al Zubarah, Sadu weaving, falconry, the majlis, Souq Waqif, Qatar National Day on 18 December) and only where relevant. Never invent Quran verses or hadith; describe the value, or cite only a well-known text with its reference. The worksheet has 4 to 6 tasks.`};
+function ctx(){
+  const s=state.settings;
+  return `You are a master teacher and curriculum designer who supports schools in Qatar. Build classroom-ready material from the teacher's lesson.
+Teacher settings:
+- Subject: ${s.subject||'infer it from the lesson'}
+- Grade: ${s.grade}
+- Lesson length: ${s.duration} minutes
+- Curriculum: ${s.curr}
+- Class: ${s.profile||'mixed-ability class'}
+- Write in: ${LANG[s.lang]||'English'}
+Lesson title: ${state.title||'infer it from the lesson'}
+<lesson>
+${(state.text||'').slice(0,40000)||'(The lesson is in the attached photo(s).)'}
+</lesson>
+Rules: stay faithful to the lesson's content; wording suits ${s.grade}; culturally appropriate for Qatar; concrete text a teacher can use tomorrow, no placeholders or brackets to fill in; facts must be correct.
+Return ONLY valid JSON, no markdown fences, no commentary.`;
+}
+async function ask(id,extra){
+  const sample=await claude.use('sample');
+  if(!sample)throw {code:'unavailable',message:'Generating needs Claude, which isn\'t available in this view. Open the page in Claude while signed in.'};
+  const lim=await sample.limits?.().catch(()=>({}))||{};
+  const prompt=ctx()+`\n\nMake the ${SECS.find(s=>s.id===id).name.toLowerCase()} as JSON in this shape:\n${SHAPES[id]}`+(extra||'');
+  const opts={modelTier:'default'};if(images.length&&lim.images)opts.images=images;
+  try{return await sample.json(prompt,opts)}
+  catch(e){if(e?.code==='rate_limited'){await new Promise(r=>setTimeout(r,6000));return sample.json(prompt,opts)}throw e}
+}
+async function run(id,extra){
+  status[id]='work';render();
+  try{const v=await ask(id,extra);if(!v||typeof v!=='object')throw {message:'The answer was empty. Try again.'};state.pack[id]=v;status[id]='';snap()}
+  catch(e){status[id]=state.pack[id]&&extra?'':'err';status[id+'Msg']=e?.message||'Something went wrong.';if(e?.code==='not_granted')toast('Claude access was not allowed, so nothing was generated.');else toast((SECS.find(s=>s.id===id).name)+': '+(e?.message||'something went wrong'))}
+  render();
+}
+async function generate(){
+  readForm();
+  if(!state.text.trim()&&!images.length){toast('Add your lesson first: upload a file or paste the content.');$('#text').focus();return}
+  const ids=SECS.map(s=>s.id).filter(id=>$('#o-'+id).checked);
+  if(!ids.length){toast('Tick at least one thing to make.');return}
+  busy=true;$('#go').disabled=true;$('#go').textContent='Generating…';
+  if(state.isSample){state.pack={};state.isSample=false}
+  ids.forEach(id=>{delete state.pack[id];status[id]='work'});
+  if(!ids.includes(state.tab))state.tab=ids[0];state.slide=0;
+  render();
+  await Promise.all(ids.map(id=>run(id)));
+  busy=false;$('#go').disabled=false;$('#go').textContent='Generate lesson pack';
+  const ok=ids.filter(id=>state.pack[id]).length;toast(ok===ids.length?'Your lesson pack is ready.':`${ok} of ${ids.length} parts are ready. Use Generate on the others to try again.`);
+}
+
+/* ---------- actions ---------- */
+async function download(){
+  const id=state.tab,d=state.pack[id];if(!d)return;
+  const dl=await claude.use('downloads');if(!dl){toast('Downloads aren\'t available in this view. Use Copy text instead.');return}
+  const base=(d.title||d.theme||state.title||'Lesson').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,60)||'Lesson';
+  const name={plan:' - Lesson plan',ws:' - Worksheets',slides:' - Slides',qid:' - Qatar identity'}[id];
+  try{toast('Preparing your file…');
+    const data=id==='slides'?await pptxBlob(d):await docxBlob(blocks(id,d));
+    await dl.save({filename:base+name+(id==='slides'?'.pptx':'.docx'),data});toast('Saved.')}
+  catch(e){toast(e?.code==='declined'?'Download cancelled.':(e?.message||'The file could not be made.'))}
+}
+async function copy(){try{await navigator.clipboard.writeText(toText(blocks(state.tab,state.pack[state.tab])));toast('Copied. Paste it into any document.')}catch{toast('Copying was blocked by the browser.')}}
+
+/* ---------- library (private per teacher) ---------- */
+const libPath=()=>'data/users/'+uid;
+async function initLib(){
+  try{const u=await claude.use('user');const d=await claude.use('db');if(!u||!d)return;uid=await u.id();if(!uid)return;db=d;
+    $('#libBtn').hidden=false;render();
+    db.collection(libPath()).onSnapshot(s=>{savedList=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));$('#libBtn').textContent=`My library (${savedList.length})`;if(!$('#lib').hidden)renderLib()},()=>{})
+  }catch{}
+}
+async function savePack(){
+  if(!db||!uid)return;
+  const t=(state.pack.plan?.title||state.title||'Untitled lesson').slice(0,120);
+  try{await db.doc(libPath()+'/p'+Date.now().toString(36)).set({title:t,subject:state.settings.subject||state.pack.plan?.subject||'',grade:state.settings.grade||'',savedAt:Date.now(),pack:JSON.stringify(state.pack),settings:JSON.stringify(state.settings)});toast('Saved to your library.')}
+  catch(e){toast('Could not save: '+(e?.message||'try again'))}
+}
+function renderLib(){
+  $('#lib').innerHTML=`<h2>My library <button class="tb" data-act="closeLib">Close</button></h2><p class="note">Only you can see the packs saved here.</p>${savedList.length?savedList.map(x=>`<div class="li"><b>${esc(x.title)}</b><small>${esc([x.subject,x.grade,new Date(x.savedAt).toLocaleDateString()].filter(Boolean).join(' · '))}</small><div><button class="tb pri" data-open="${esc(x.id)}">Open</button><button class="tb" data-del="${esc(x.id)}">Delete</button></div></div>`).join(''):'<p>No saved packs yet. Generate one and press Save to library.</p>'}`;
+}
+
+/* ---------- form state ---------- */
+function readForm(){
+  state.settings={subject:$('#subject').value.trim(),grade:$('#grade').value,duration:$('#duration').value,lang:$('#lang').value,curr:$('#curr').value,profile:$('#profile').value.trim()};
+  state.title=$('#title').value.trim();state.text=$('#text').value;
+  store.set('darsi.settings',state.settings);snap();
+}
+function fillForm(){
+  const s=state.settings;
+  for(const [k,el] of [['subject','#subject'],['grade','#grade'],['duration','#duration'],['lang','#lang'],['curr','#curr'],['profile','#profile']])if(s[k])$(el).value=s[k];
+  $('#title').value=state.isSample&&!state.text?'':state.title||'';$('#text').value=state.text||'';
+}
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({...state}));
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.t){state.tab=t.dataset.t;state.slide=0;render();snap();return}
+  if(t.dataset.lv){state.level=t.dataset.lv;render();return}
+  if(t.dataset.go){goSlide(+t.dataset.go);return}
+  if(t.dataset.open){const x=savedList.find(y=>y.id===t.dataset.open);if(x){try{state.pack=JSON.parse(x.pack);state.settings={...state.settings,...JSON.parse(x.settings||'{}')};state.title=x.title;state.isSample=false;status={};fillForm();$('#lib').hidden=true;render();snap()}catch{toast('That pack could not be opened.')}}return}
+  if(t.dataset.del){if(t.dataset.sure){try{await db.doc(libPath()+'/'+t.dataset.del).delete();toast('Deleted.')}catch{toast('Could not delete.')}}else{t.dataset.sure=1;t.textContent='Tap again to delete'}return}
+  const a=t.dataset.act;
+  if(a==='dl')download();else if(a==='copy')copy();else if(a==='save')savePack();
+  else if(a==='prev')goSlide(state.slide-1);else if(a==='next')goSlide(state.slide+1);
+  else if(a==='one'){readForm();if(!state.text.trim()&&!images.length){toast('Add your lesson first.');return}if(state.isSample){state.pack={};state.isSample=false}run(state.tab)}
+  else if(a==='closeLib')$('#lib').hidden=true;
+});
+$('#libBtn').onclick=()=>{const l=$('#lib');l.hidden=!l.hidden;if(!l.hidden)renderLib()};
+$('#go').onclick=generate;
+$('#pickBtn').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const dz=$('#drop');
+['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+document.addEventListener('change',e=>{if(e.target.id==='showAns'){state.answers=e.target.checked;render()}else if(e.target.closest('.in'))readForm()});
+document.addEventListener('input',e=>{if(e.target.closest('.in'))readForm()});
+document.addEventListener('submit',e=>{if(e.target.id!=='refine')return;e.preventDefault();const q=$('#ask').value.trim();if(!q)return;const id=state.tab;if(state.isSample){toast('Generate your own pack first, then ask for changes.');return}readForm();run(id,`\n\nHere is the current version:\n${JSON.stringify(state.pack[id])}\n\nThe teacher wants this change: "${q}". Return the complete revised JSON in exactly the same shape.`)});
+document.addEventListener('keydown',e=>{if(state.tab!=='slides'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')goSlide(state.slide+1);if(e.key==='ArrowLeft')goSlide(state.slide-1)});
+addEventListener('claude:export',e=>{const d=state.pack[state.tab];if(d)e.detail.setRows?.('#panel',toText(blocks(state.tab,d)).split('\n').filter(Boolean).map(l=>({Text:l})))});
+
+/* ---------- start ---------- */
+$('#grade').innerHTML=GRADES.map(g=>`<option${g==='Grade 5'?' selected':''}>${g}</option>`).join('');
+const now=new Date();if(now.getMonth()===11&&now.getDate()===18)$('#nd').hidden=false;
+function start(saved){
+  if(saved&&saved.pack)state={...state,...saved};
+  else{const s=store.get('darsi.settings');if(s)state.settings=s}
+  if(!state.settings.curr)state.settings.curr='Qatar national curriculum (MOEHE)';
+  fillForm();readForm();render();initLib();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d)):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
