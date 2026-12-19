@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The water cycle - Classroom games</title><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><style>:root{color-scheme:light;--bg:#fff;--ink:#1f1418;--mut:#6d5a62;--m:#8a1538;--mi:#8a1538;--line:#ecdfe4;--card:#faf5f7;--gold:#a87a10;--teal:#0d7377}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--m);color:#fff;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header h1{margin:0;font-size:clamp(24px,3vw,36px)}header small{opacity:.8}
+#panel{max-width:1300px;margin:0 auto;padding:24px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tb{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 16px;min-height:44px;font-size:16px}.tb.pri{background:var(--m);border-color:var(--m);color:#fff;font-weight:600}
+.refine{display:flex;gap:8px}.refine input{flex:1;font-size:18px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px}.note{color:var(--mut);font-size:15px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f1418;color:#fff;padding:12px 18px;border-radius:12px}
+[hidden]{display:none!important}
+.gmenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.gcard{text-align:start;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:18px;min-height:130px;display:flex;flex-direction:column;gap:6px}
+.gcard:hover{border-color:var(--m)}.gcard b{font-size:20px;color:var(--mi)}.gcard span{font-size:15px}.gcard small{color:var(--mut);margin-top:auto}
+.garea{background:var(--card);border-radius:18px;padding:clamp(16px,3vw,32px);min-height:420px}
+#panel:fullscreen{background:var(--bg);padding:24px;overflow:auto}#panel:fullscreen .garea{min-height:80vh;font-size:1.25em}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.team{border-radius:14px;background:var(--bg);border:2px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.team.on{border-color:var(--m);background:color-mix(in srgb,var(--m) 10%,var(--bg))}.team b{font-size:34px;color:var(--mi)}
+.gq{font-size:clamp(20px,3vw,30px);font-weight:600;text-align:center;margin:10px 0 18px;line-height:1.25}.gq small{display:block;font-size:14px;color:var(--mut);font-weight:400;margin-bottom:6px}.gq.big{font-size:clamp(24px,4vw,38px)}
+.gopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gopt{border:0;border-radius:14px;padding:18px;font-size:clamp(17px,2.2vw,22px);font-weight:600;color:#fff;min-height:76px}
+.gopt.o0{background:#8a1538}.gopt.o1{background:#0d7377}.gopt.o2{background:#a87a10}.gopt.o3{background:#2563eb}
+.gopt.right{background:#1e8e3e;outline:4px solid #b7f0c6}.gopt.wrong{background:#c0392b}.gopt.dim{opacity:.35}
+.gnext{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:18px;font-size:18px;font-weight:500;text-align:center}
+.gend{text-align:center;padding:20px 0}.gbig{font-size:clamp(24px,4vw,36px);font-weight:700;color:var(--mi);margin:12px 0}
+.gstat{text-align:center;color:var(--mut);margin:0 0 12px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.mcard{aspect-ratio:4/3;border:0;border-radius:12px;background:var(--m);color:#fff;font-size:28px;font-weight:700;padding:8px}
+.mcard.up{background:#fff;color:#1b1b1b;font-size:16px;border:2px solid var(--m)}.mcard.up.mean{border-color:var(--teal)}.mcard.got{background:#e6f6ea;border-color:#1e8e3e;color:#145a28}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.tiles span{width:52px;height:60px;display:grid;place-items:center;background:var(--gold);color:#fff;font-size:30px;font-weight:700;border-radius:10px}.tiles .sp{width:20px}
+.olist{list-style:none;padding:0;margin:0 auto;max-width:720px;counter-reset:o}
+.olist li{display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;counter-increment:o}
+.olist li::before{content:counter(o);flex:none;width:30px;height:30px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;font-weight:700}
+.olist li span{flex:1;font-size:17px}.olist li.right{border-color:#1e8e3e;background:#e6f6ea;color:#145a28}.olist li.wrong{border-color:#c0392b}
+</style></head><body><header><div><h1 dir="auto">The water cycle</h1><small>Classroom games · made with Darsi</small></div></header><div id="panel"></div><div id="toast" hidden role="status"></div><script>const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const A=x=>Array.isArray(x)?x:[];const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};const scr=w=>String(w).split(' ').map(x=>{if(x.length<2)return x;let s;let k=0;do{s=shuf([...x]).join('');k++}while(s===x&&k<20);return s}).join(' ');const GAMES=[["quiz","Quiz Battle","Two teams take turns answering. The app keeps score.","quiz"],["pairs","Memory Match","Flip cards to pair each word with its meaning.","pairs"],["scramble","Word Scramble","Unscramble the key words using the hint.","scramble"],["order","Put It in Order","Arrange the steps in the right sequence.","order"],["truefalse","True or False","Quick-fire statements with the reason shown.","truefalse"]];let G={t:''};
+const $=s=>document.querySelector(s);const state={pack:{games:{"title":"The water cycle","quiz":[{"q":"What gives water the energy to evaporate?","options":["The moon","The sun","The wind","The sand"],"answer":"The sun"},{"q":"What are clouds made of?","options":["Smoke","Tiny water droplets","Cotton","Dust only"],"answer":"Tiny water droplets"},{"q":"Rain, hail and snow are kinds of…","options":["Evaporation","Collection","Precipitation","Condensation"],"answer":"Precipitation"},{"q":"What happens when water vapour cools?","options":["It condenses","It evaporates","It disappears","It melts"],"answer":"It condenses"},{"q":"Where does most of Qatar's drinking water come from?","options":["Rivers","Desalinated seawater","Melting snow","Lakes"],"answer":"Desalinated seawater"},{"q":"Water gathering in seas and lakes is called…","options":["Collection","Evaporation","Precipitation","Desalination"],"answer":"Collection"}],"pairs":[{"a":"Evaporation","b":"Water turns into vapour"},{"a":"Condensation","b":"Vapour cools into droplets"},{"a":"Precipitation","b":"Water falls from clouds"},{"a":"Collection","b":"Water gathers in the sea"},{"a":"Desalination","b":"Removing salt from seawater"},{"a":"Sun","b":"Gives heat energy"}],"scramble":[{"word":"EVAPORATION","hint":"Liquid water becomes vapour"},{"word":"CLOUD","hint":"Made of tiny water droplets"},{"word":"RAIN","hint":"Water falling from the sky"},{"word":"VAPOUR","hint":"Water as a gas"},{"word":"OCEAN","hint":"A very large body of salt water"},{"word":"SUN","hint":"Our source of heat and light"}],"order":{"title":"Put the water cycle in order","steps":["The sun heats water in the sea","Water evaporates and rises as vapour","Vapour cools and condenses into clouds","Droplets join and fall as rain","Rain collects back in the sea"]},"truefalse":[{"s":"Clouds are made of smoke.","answer":false,"why":"Clouds are made of tiny water droplets."},{"s":"The sun gives water energy to evaporate.","answer":true,"why":"Heat from the sun turns liquid water into vapour."},{"s":"Water in the water cycle gets used up.","answer":false,"why":"The same water is recycled again and again."},{"s":"Qatar gets a lot of rain every year.","answer":false,"why":"Qatar gets very little rain, so it desalinates seawater."},{"s":"Hail is a kind of precipitation.","answer":true,"why":"Rain, hail and snow are all precipitation."}]}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3000)}
+function render(){$('#panel').innerHTML=vGames(state.pack.games)}
+function startGame(t,g){
+  if(t==='quiz')G={t,i:0,s:[0,0],turn:0,pick:null,qs:A(g.quiz).map(q=>({...q,options:shuf(A(q.options))}))};
+  if(t==='pairs')G={t,cards:shuf(A(g.pairs).flatMap((p,i)=>[{k:i,x:p.a},{k:i,x:p.b,m:1}])),open:[],done:[],moves:0,lock:false};
+  if(t==='scramble')G={t,i:0,score:0,shown:false,ok:null,ws:A(g.scramble).map(w=>({...w,mix:scr(w.word)}))};
+  if(t==='order'){const st=A(g.order?.steps);let o=shuf(st.map((x,i)=>i));if(st.length>1&&o.every((v,i)=>v===i))o.reverse();G={t,o,checked:false}}
+  if(t==='truefalse')G={t,i:0,score:0,pick:null};
+}
+function vGames(g){
+  const back=`<div class="tools" style="margin-top:0"><button class="tb" data-g="menu">‹ All games</button><button class="tb" data-g="full">Full screen</button></div>`;
+  if(!G.t)return `<div class="gmenu">${GAMES.map(([k,n,d])=>{const c=k==='order'?A(g.order?.steps).length:A(g[k]).length;return `<button class="gcard" data-g="start" data-k="${k}" ${c?'':'disabled'}><b>${n}</b><span>${d}</span><small>${c} ${k==='order'?'steps':k==='pairs'?'pairs':'items'}</small></button>`}).join('')}</div><p class="note">Press a game to play it on the board. Download .docx gives a printable version with answers.</p>`;
+  let body='';
+  if(G.t==='quiz'){const q=G.qs[G.i];
+    if(!q)body=`<div class="gend"><h3>Final score</h3><div class="teams">${['Team A','Team B'].map((n,i)=>`<div class="team"><span>${n}</span><b>${G.s[i]}</b></div>`).join('')}</div><p class="gbig">${G.s[0]===G.s[1]?'It\'s a draw!':(G.s[0]>G.s[1]?'Team A':'Team B')+' wins!'}</p><button class="tb pri" data-g="start" data-k="quiz">Play again</button></div>`;
+    else body=`<div class="teams">${['Team A','Team B'].map((n,i)=>`<div class="team${G.turn===i?' on':''}"><span>${n}${G.turn===i?' · your turn':''}</span><b>${G.s[i]}</b></div>`).join('')}</div>
+    <p class="gq" dir="auto"><small>Question ${G.i+1} of ${G.qs.length}</small>${esc(q.q)}</p>
+    <div class="gopts">${q.options.map((o,i)=>{const c=G.pick===null?'':o===q.answer?' right':o===G.pick?' wrong':' dim';return `<button class="gopt o${i}${c}" data-g="qa" data-i="${i}" dir="auto" ${G.pick!==null?'disabled':''}>${esc(o)}</button>`}).join('')}</div>
+    ${G.pick!==null?`<div class="gnext"><span>${G.pick===q.answer?'Correct! +1':'The answer is: '+esc(q.answer)}</span><button class="tb pri" data-g="qn">Next question</button></div>`:''}`}
+  if(G.t==='pairs'){const win=G.done.length===G.cards.length;
+    body=`<p class="gstat">Moves: ${G.moves} · Pairs found: ${G.done.length/2} of ${G.cards.length/2}</p>${win?`<div class="gend"><p class="gbig">All pairs found in ${G.moves} moves!</p><button class="tb pri" data-g="start" data-k="pairs">Play again</button></div>`:''}
+    <div class="mgrid">${G.cards.map((c,i)=>{const up=G.open.includes(i)||G.done.includes(i);return `<button class="mcard${up?' up':''}${G.done.includes(i)?' got':''}${c.m?' mean':''}" data-g="flip" data-i="${i}" dir="auto">${up?esc(c.x):'?'}</button>`}).join('')}</div>`}
+  if(G.t==='scramble'){const w=G.ws[G.i];
+    if(!w)body=`<div class="gend"><p class="gbig">Score: ${G.score} of ${G.ws.length}</p><button class="tb pri" data-g="start" data-k="scramble">Play again</button></div>`;
+    else body=`<p class="gstat">Word ${G.i+1} of ${G.ws.length} · Score ${G.score}</p><div class="tiles" dir="auto">${[...w.mix].map(ch=>ch===' '?'<i class="sp"></i>':`<span>${esc(ch)}</span>`).join('')}</div><p class="gq" dir="auto"><small>Hint</small>${esc(w.hint)}</p>
+    ${G.shown||G.ok?`<div class="gnext"><span>${G.ok?'Correct!':'The word is: '+esc(w.word)}</span><button class="tb pri" data-g="sn">Next word</button></div>`:`<form class="refine" id="scrForm" style="max-width:520px;margin:0 auto"><input type="text" id="scrIn" placeholder="Type the word" autocomplete="off" dir="auto" aria-label="Your answer"><button class="tb pri" type="submit">Check</button><button class="tb" type="button" data-g="sr">Reveal</button></form>${G.ok===false?'<p class="gstat" style="color:#c0392b">Not quite. Try again!</p>':''}`}`}
+  if(G.t==='order'){const st=A(g.order?.steps);
+    body=`<p class="gq" dir="auto">${esc(g.order?.title||'Put these in order')}</p><ol class="olist">${G.o.map((k,pos)=>`<li class="${G.checked?(k===pos?'right':'wrong'):''}" dir="auto"><span>${esc(st[k])}</span><button class="tb" data-g="up" data-i="${pos}" aria-label="Move up" ${pos?'':'disabled'}>▲</button><button class="tb" data-g="dn" data-i="${pos}" aria-label="Move down" ${pos<G.o.length-1?'':'disabled'}>▼</button></li>`).join('')}</ol>
+    <div class="gnext">${G.checked?`<span>${G.o.every((k,i)=>k===i)?'Perfect order!':G.o.filter((k,i)=>k===i).length+' of '+G.o.length+' in the right place'}</span>`:''}<button class="tb pri" data-g="oc">Check order</button><button class="tb" data-g="start" data-k="order">Shuffle again</button></div>`}
+  if(G.t==='truefalse'){const q=A(g.truefalse)[G.i];
+    if(!q)body=`<div class="gend"><p class="gbig">Score: ${G.score} of ${A(g.truefalse).length}</p><button class="tb pri" data-g="start" data-k="truefalse">Play again</button></div>`;
+    else body=`<p class="gstat">Statement ${G.i+1} of ${A(g.truefalse).length} · Score ${G.score}</p><p class="gq big" dir="auto">${esc(q.s)}</p>
+    <div class="gopts tf">${[[true,'True'],[false,'False']].map(([v,l])=>{const c=G.pick===null?'':v===!!q.answer?' right':v===G.pick?' wrong':' dim';return `<button class="gopt ${v?'o1':'o0'}${c}" data-g="tf" data-v="${v}" ${G.pick!==null?'disabled':''}>${l}</button>`}).join('')}</div>
+    ${G.pick!==null?`<div class="gnext"><span dir="auto">${G.pick===!!q.answer?'Correct! ':'Not quite. '}${esc(q.why)}</span><button class="tb pri" data-g="tn">Next</button></div>`:''}`}
+  return back+`<div class="garea" id="garea">${body}</div>`;
+}
+function gameAct(t){
+  const g=state.pack.games,a=t.dataset.g,i=+t.dataset.i;
+  if(a==='menu')G={t:''};
+  else if(a==='full'){const el=$('#panel');try{(el.requestFullscreen||el.webkitRequestFullscreen).call(el)?.catch?.(()=>toast('Full screen isn\'t available here.'))}catch{toast('Full screen isn\'t available here.')}return}
+  else if(a==='start')startGame(t.dataset.k,g);
+  else if(a==='qa'){const q=G.qs[G.i];G.pick=q.options[i];if(G.pick===q.answer)G.s[G.turn]++}
+  else if(a==='qn'){G.i++;G.pick=null;G.turn=1-G.turn}
+  else if(a==='flip'){if(G.lock||G.open.includes(i)||G.done.includes(i))return;G.open.push(i);if(G.open.length===2){G.moves++;const [x,y]=G.open;if(G.cards[x].k===G.cards[y].k&&x!==y){G.done.push(x,y);G.open=[]}else{G.lock=true;setTimeout(()=>{G.open=[];G.lock=false;render()},1000)}}}
+  else if(a==='sr')G.shown=true;
+  else if(a==='sn'){G.i++;G.shown=false;G.ok=null}
+  else if(a==='up'||a==='dn'){const j=a==='up'?i-1:i+1;[G.o[i],G.o[j]]=[G.o[j],G.o[i]];G.checked=false}
+  else if(a==='oc')G.checked=true;
+  else if(a==='tf'){const q=A(g.truefalse)[G.i];G.pick=t.dataset.v==='true';if(G.pick===!!q.answer)G.score++}
+  else if(a==='tn'){G.i++;G.pick=null}
+  render();
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&t.dataset.g)gameAct(t)});
+document.addEventListener('submit',e=>{if(e.target.id!=='scrForm')return;e.preventDefault();const w=G.ws&&G.ws[G.i];if(!w)return;const v=$('#scrIn').value.trim().toLowerCase().replace(/\s+/g,' '),ans=String(w.word).trim().toLowerCase().replace(/\s+/g,' ');if(v===ans){G.ok=true;G.score++}else G.ok=false;render();setTimeout(()=>{const i=$('#scrIn');if(i)i.focus()},0)});
+render();</script></body></html>
