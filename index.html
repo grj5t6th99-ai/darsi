@@ -461,7 +461,7 @@ function render(){
   $('#tools').innerHTML=`${id==='games'?'<button class="tb pri" data-act="dlgame">Download for smart board</button>':''}<button class="tb${id==='games'?'':' pri'}" data-act="dl">${dl}</button><button class="tb" data-act="copy">Copy text</button>${id==='plan'?'<button class="tb" data-act="tpl">School template…</button>':''}
   <form class="refine" id="refine"><input type="text" id="ask" placeholder="Ask for a change, e.g. make it easier, add group work" aria-label="Change request"><button class="tb" type="submit">Update</button></form>`;
   $('#panel').innerHTML=({plan:vPlan,ws:vWs,slides:vSlides,qid:vQid,games:vGames})[id](d);
-  if(id==='slides')goSlide(state.slide,false);
+  if(id==='slides'){goSlide(state.slide,false);const d=$('#deck');if(d)d.addEventListener('scroll',()=>{const i=Math.round(d.scrollLeft/Math.max(1,d.clientWidth+16));if(i!==state.slide&&d.children[i]){state.slide=i;$('#sn').textContent=`${i+1} / ${d.children.length}`}},{passive:true})}
 }
 
 const RES=[['smartBoard','Smart Board'],['worksheet','Worksheet'],['presentations','Presentations'],['dataShow','Data Show'],['photoCards','Photo and cards'],['manipulative','Manipulative']];
@@ -531,7 +531,7 @@ function vPicker(s){
   const res=picker.busy?'<p class="note">Searching…</p>':picker.err?`<p class="note">${esc(picker.err)}</p>`:picker.res?(picker.res.length?`<div class="pgrid">${picker.res.map((r,k)=>`<button class="pthumb" data-pick="${k}" title="${esc(r.title)}"><img src="${esc(r.thumb)}" alt="${esc(r.title)}" loading="lazy"></button>`).join('')}</div><p class="note">Tap a photo to put it on slide ${picker.i+1}. Photos come from Wikimedia Commons; the credit is added to the slide automatically.</p>`:'<p class="note">No suitable photos found. Try other words.</p>'):'';
   return `<div class="picker" id="picker"><div class="bh"><b>Photo for slide ${picker.i+1}: ${esc(x.title)}</b><button class="tb" data-act="closePick">Close</button></div>
   ${inClaude?'<p class="note">Photo search works on the Darsi website. Here you can upload your own photo.</p>':`<form class="refine" id="pform"><input type="search" id="pq" value="${esc(picker.q)}" placeholder="e.g. Al Zubarah fort" aria-label="Photo search"><button class="tb pri" type="submit">Search</button></form>`}
-  <div class="kb" style="max-width:420px"><button class="tb" data-act="upPhoto">Upload my own photo</button>${x.photo?'<button class="tb" data-act="rmPhoto">Remove photo</button>':''}</div>${res}</div>`;
+  <div class="kb" style="max-width:420px"><button class="tb" data-act="upPhoto">Upload my own photo</button>${x.photo?.url?'<button class="tb" data-act="rmPhoto">Remove photo</button>':''}</div>${res}</div>`;
 }
 async function runPicker(){if(!picker||inClaude)return;picker.busy=true;picker.err='';render();try{picker.res=await searchPhotos(picker.q)}catch(e){picker.err=e.message||'Photo search failed.'}picker.busy=false;render();$('#picker')?.scrollIntoView({block:'nearest'})}
 function setPhoto(i,ph){const s=state.pack.slides;if(!s)return;const sl=[...A(s.slides)];sl[i]={...sl[i],photo:ph};state.pack.slides={...s,slides:sl};render();snap();autoSave()}
@@ -547,7 +547,7 @@ function faceHTML(x,i){
 }
 function vSlides(s){
   const sl=A(s.slides),T=THEMES[s.theme]||THEMES.maroon,vars=`--bg:#${T.bg};--ink:#${T.ink};--acc:#${T.acc};--soft:#${T.soft};--alt:#${T.alt}`;
-  return `<div class="tools" style="margin-top:0">${Object.keys(THEMES).map(k=>`<button class="tb${(s.theme||'maroon')===k?' pri':''}" data-theme="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div><div class="deck" id="deck" tabindex="0" aria-label="Slides" style="${vars}">${sl.map((x,i)=>`<div class="sl">${faceHTML(x,i)}<div class="kb" style="max-width:520px"><button class="tb" data-photo="${i}">${x.photo?'Change photo':'Add a real photo'}</button></div><p class="notes" dir="auto"><b>Teacher notes:</b> ${esc(x.notes)}</p></div>`).join('')}</div>${vPicker(s)}
+  return `<div class="tools" style="margin-top:0">${Object.keys(THEMES).map(k=>`<button class="tb${(s.theme||'maroon')===k?' pri':''}" data-theme="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div><div class="deck" id="deck" tabindex="0" aria-label="Slides" style="${vars}">${sl.map((x,i)=>`<div class="sl">${faceHTML(x,i)}<div class="kb" style="max-width:520px"><button class="tb" data-photo="${i}">${x.photo?.url?'Change photo':'Add a real photo'}</button></div><p class="notes" dir="auto"><b>Teacher notes:</b> ${esc(x.notes)}</p></div>`).join('')}</div>${vPicker(s)}
   <div class="nav"><button class="tb" data-act="prev" aria-label="Previous slide">‹ Prev</button><span id="sn"></span><button class="tb" data-act="next" aria-label="Next slide">Next ›</button></div>
   <div class="thumbs">${sl.map((x,i)=>`<button data-go="${i}">${i+1}. ${esc(x.title)}</button>`).join('')}</div>`;
 }
