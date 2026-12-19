@@ -475,7 +475,7 @@ const bufToB64=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=
 async function getTemplate(){
   if(tplBuf)return tplBuf;
   try{const s=localStorage.getItem('darsi.tpl');if(s){tplSrc=localStorage.getItem('darsi.tplName')||'your school template';return tplBuf=b64ToBuf(s)}}catch{}
-  try{const r=await fetch('template.docx',{cache:'no-store'});if(r.ok){tplSrc='the school Daily Lesson Plan template';return tplBuf=await r.arrayBuffer()}}catch{}
+  try{const r=await fetch(inClaude?'/_blob/7b7ae1df5db979afdc4725f7a0bcaeb9':'template.docx');if(r.ok){tplSrc='the school Daily Lesson Plan template';return tplBuf=await r.arrayBuffer()}}catch{}
   return null;
 }
 const tplLabel=()=>tplSrc?`Download fills ${tplSrc}.`:'Download as a Word lesson plan. Use “School template…” to fill your school\'s own Word template.';
