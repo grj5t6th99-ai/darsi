@@ -191,8 +191,8 @@ ul.ticks li::before{content:"✓";color:var(--teal);font-weight:700;margin-inlin
 .lp h3{font-size:17px;color:var(--mi);margin:22px 0 8px}
 .lp p{margin:4px 0}
 .tplnote{font-size:13px;color:var(--mut)}
-.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 4px}
-.hgrid div{background:var(--bg);padding:10px 12px}.hgrid small{display:block;color:var(--mut);font-size:13px}
+.hgrid{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 4px}
+.hgrid div{flex:1 1 130px;padding:10px 12px;box-shadow:inset -1px -1px 0 var(--line)}.hgrid small{display:block;color:var(--mut);font-size:13px}
 .cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
 .ck{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut)}
 .ck i{flex:none;width:20px;height:20px;border:2px solid var(--line);border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
