@@ -40,6 +40,7 @@ header .hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
     <h1>Darsi <span>Upload a lesson. Get the whole pack.</span></h1>
     <div class="hr">
       <span class="nd" id="nd" hidden>Happy Qatar National Day</span>
+      <button class="hbtn" id="profBtn">My profile</button>
       <button class="hbtn" id="libBtn" hidden>My library</button>
     </div>
   </div>
@@ -80,6 +81,7 @@ textarea{min-height:150px;resize:vertical;line-height:1.45}
 </style>
 <main class="app">
 <section class="in" aria-label="Your lesson">
+  <div class="pcard" id="profCard"></div>
   <h2>Your lesson</h2>
   <p class="sub">Upload the lesson you were given, or paste it below.</p>
   <div class="drop" id="drop">
@@ -102,11 +104,9 @@ textarea{min-height:150px;resize:vertical;line-height:1.45}
     <div><label for="lang">Language</label><select id="lang"><option value="en">English</option><option value="ar">Arabic</option><option value="bi">English + Arabic terms</option></select></div>
   </div>
   <div class="row">
-    <div><label for="teacher">Teacher's name</label><input type="text" id="teacher" placeholder="As on the template"></div>
     <div><label for="ldate">Lesson date</label><input type="date" id="ldate"></div>
+    <div><label for="unit">Unit</label><input type="text" id="unit" placeholder="Optional"></div>
   </div>
-  <label for="unit">Unit <span style="color:var(--mut);font-weight:400">(optional)</span></label>
-  <input type="text" id="unit" placeholder="e.g. Unit 3: Pillars of Islam">
   <label for="curr">Curriculum</label>
   <select id="curr"><option>Qatar national curriculum (MOEHE)</option><option>British (Cambridge / National Curriculum)</option><option>American (Common Core / NGSS)</option><option>IB (PYP / MYP)</option><option>Indian (CBSE)</option><option>Other / school's own</option></select>
   <label for="profile">Class profile <span style="color:var(--mut);font-weight:400">(optional)</span></label>
@@ -269,9 +269,18 @@ ul.ticks li::before{content:"✓";color:var(--teal);font-weight:700;margin-inlin
 .li b{display:block}
 .li small{color:var(--mut)}
 .li div{display:flex;gap:8px;margin-top:8px}
+.pcard{border-radius:12px;background:var(--bg);border:1px solid var(--line);padding:12px 14px;margin-bottom:18px}
+.pcard b{display:block}.pcard small{color:var(--mut);font-size:13px;display:block;margin:2px 0 8px}
+.pcard.new{border:2px solid var(--m)}.pcard p{font-size:14px;margin:4px 0 10px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-top:6px}
+.prow button{border:1px solid var(--line);background:var(--bg);border-radius:10px}
+.gchk{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.gchk label{margin:0;font-weight:400;font-size:14px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px}
+.gchk input{accent-color:var(--m);width:16px;height:16px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f1418;color:#fff;padding:12px 18px;border-radius:12px;z-index:30;max-width:90vw;font-size:15px}
 </style>
 <aside class="lib" id="lib" hidden aria-label="My library"></aside>
+<aside class="lib" id="prof" hidden aria-label="My profile"></aside>
 <input type="file" id="tplFile" accept=".docx" hidden>
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -394,7 +403,7 @@ function vPlan(p0){
   <h2 class="dt">${esc(p.title)}</h2>
   <div class="hgrid">${[['Subject',p.subject||s.subject],['Grade',s.grade||p.grade],['Date',fmtD],['Teacher\'s name',s.teacher],['Unit',s.unit||p.unit]].map(([k,v])=>`<div><small>${k}</small><b>${esc(v||'—')}</b></div>`).join('')}</div>
   <div class="two"><div><h3>Learning outcomes</h3><ol>${A(p.outcomes).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
-  <div><h3>Learning resources</h3><p><b>Main:</b> ${esc(p.mainResources||'—')}</p><p><b>Supporting:</b> ${A(p.supportingResources).map(esc).join(', ')||'—'}</p></div></div>
+  <div><h3>Learning resources</h3><p><b>Main:</b> ${esc(bookFor(p.subject||s.subject)||p.mainResources||'—')}</p><p><b>Supporting:</b> ${A(p.supportingResources).map(esc).join(', ')||'—'}</p></div></div>
   <div class="two"><div><h3>Resources</h3><div class="cks">${RES.map(([k,l])=>tick(!!r[k],l)).join('')}</div></div>
   <div><h3>Teaching and learning strategies</h3><div class="cks">${STRAT.map(x=>tick(hasStrat(p,x),x)).join('')}</div></div></div>
   <div class="blk"><div class="bh"><b>Starter</b><span>${esc(p.starter?.minutes)} min</span></div><p>${esc(p.starter?.text)}</p></div>
@@ -508,17 +517,16 @@ async function fillTemplate(buf,p){
   const z=await JSZip.loadAsync(buf.slice(0));const o=tplOpen(await z.file('word/document.xml').async('string'));
   if(!o.ok)throw {code:'layout',message:'That Word file doesn\'t match the Daily Lesson Plan layout.'};
   const {cell,txt}=o,L=(a,x={})=>A(a).filter(Boolean).map(t=>({t:String(t),left:1,...x})),one=(t,x={})=>t?[{t:String(t),left:1,...x}]:[];
-  const keepSubj=txt(cell(0,1,0)),mainOld=txt(cell(0,6,1));
-  const subj=s.subject||p.subject||keepSubj;
+  const subj=s.subject||p.subject||'';
   setCell(o,cell(0,1,0),[{t:subj}]);
   setCell(o,cell(0,1,1),[{t:s.grade||p.grade||''}]);
   if(s.ldate){const d=new Date(s.ldate+'T12:00');setCell(o,cell(0,1,2),[{t:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}]);setCell(o,cell(0,1,3),[{t:d.toLocaleDateString('en-GB',{weekday:'long'})}])}
-  if(s.teacher)setCell(o,cell(0,1,4),[{t:s.teacher}]);
+  setCell(o,cell(0,1,4),[{t:profile?.name||s.teacher||''}]);
   setCell(o,cell(0,3,0),[{t:p.title||'',b:1}]);
   setCell(o,cell(0,3,1),[{t:s.unit||p.unit||''}]);
   setCell(o,cell(0,5,2),L(A(p.outcomes).map((x,i)=>`${i+1}. ${x}`)));
   setCell(o,cell(0,6,0),L(A(p.supportingResources).map(x=>'• '+x)));
-  setCell(o,cell(0,6,1),[{t:p.mainResources||(subj.toLowerCase()===keepSubj.toLowerCase()?mainOld:''),b:1}]);
+  setCell(o,cell(0,6,1),[{t:bookFor(subj)||p.mainResources||'',b:1}]);
   const clean=t=>t.replace(/[^\x20-\x7E]/g,'').replace(/\s+/g,' ').trim();
   const box=(tc,on)=>{const l=clean(txt(tc));setCell(o,tc,[{t:(on?'☑ ':'☐ ')+l,b:1,hl:on?'yellow':null,left:1}])};
   const RK={'smart board':'smartBoard','worksheet':'worksheet','presentations':'presentations','data show':'dataShow','photo and cards':'photoCards','manipulative':'manipulative'};
@@ -614,7 +622,7 @@ Teacher settings:
 - Grade: ${s.grade}
 - Lesson length: ${s.duration} minutes
 - Curriculum: ${s.curr}
-- Unit: ${s.unit||'infer it from the lesson if possible'}
+- Unit: ${s.unit||'infer it from the lesson if possible'}${bookFor(s.subject)?`\n- Main textbook: ${bookFor(s.subject)}`:''}${profile?.school?`\n- School: ${profile.school}`:''}
 - Class: ${s.profile||'mixed-ability class'}
 - Write in: ${LANG[s.lang]||'English'}
 Lesson title: ${state.title||'infer it from the lesson'}
@@ -689,10 +697,56 @@ async function download(){
 }
 async function copy(){try{await navigator.clipboard.writeText(toText(blocks(state.tab,state.pack[state.tab])));toast('Copied. Paste it into any document.')}catch{toast('Copying was blocked by the browser.')}}
 
+/* ---------- teacher profile ---------- */
+let profile=null;
+const profPath=()=>`data/users/${uid}/lists/profile/me`;
+const bookFor=s=>{const x=A(profile?.subjects).find(y=>y.name&&s&&y.name.trim().toLowerCase()===String(s).trim().toLowerCase());return x?.book||''};
+async function loadProfile(){
+  profile=store.get('darsi.profile');
+  if(db&&uid){try{const sn=await db.doc(profPath()).get();if(sn.exists){profile=JSON.parse(sn.data().json||'null');store.set('darsi.profile',profile)}}catch{}}
+  applyProfile(false);renderProf();
+  if(!profile&&!store.get('darsi.profAsked')){store.set('darsi.profAsked',1);openProf()}
+}
+function applyProfile(force){
+  const P=profile;$('#subjects').innerHTML=[...new Set([...A(P?.subjects).map(x=>x.name).filter(Boolean),'Science','Mathematics','English','Arabic','Islamic Studies','Social Studies','Qatar History','ICT / Computing','Art','Physical Education','Biology','Chemistry','Physics','Geography'])].map(x=>`<option value="${esc(x)}">`).join('');
+  if(P&&force){const f=A(P.subjects)[0];if(f?.name)$('#subject').value=f.name;if(A(P.grades).length)$('#grade').value=P.grades[0];for(const [k,id] of [['duration','#duration'],['lang','#lang'],['curr','#curr']])if(P[k])$(id).value=P[k]}
+  readForm();render();
+}
+function renderProf(){
+  const P=profile,c=$('#profCard');
+  if(!P){c.className='pcard new';c.innerHTML=`<b>Set up your teacher profile</b><p>Your name, school, subjects and textbooks fill every lesson plan automatically.</p><button class="tb pri" data-act="prof">Set up profile</button>`;return}
+  c.className='pcard';c.innerHTML=`<b>${esc(P.name||'Teacher')}</b><small>${esc([P.school,A(P.subjects).map(x=>x.name).filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</small><button class="tb" data-act="prof">Edit profile</button>`;
+}
+function openProf(){
+  const P=profile||{subjects:[{name:'',book:''}],grades:[],duration:'40',lang:'en',curr:$('#curr').value};
+  const row=x=>`<div class="prow"><input type="text" placeholder="Subject" value="${esc(x.name)}" list="subjects" aria-label="Subject"><input type="text" placeholder="Main textbook" value="${esc(x.book)}" aria-label="Main textbook"><button type="button" data-act="rmrow" aria-label="Remove subject">✕</button></div>`;
+  const sel=(id,v)=>{const t=document.createElement('select');t.innerHTML=$(id).innerHTML;t.value=v;[...t.options].forEach(o=>o.toggleAttribute('selected',o.selected));return t.innerHTML};
+  $('#prof').innerHTML=`<h2>My profile <button class="tb" data-act="closeProf">Close</button></h2>
+  <p class="note">${db&&uid?'Saved privately to your Claude account. Only you can see it.':'Saved in this browser only.'}</p>
+  <form id="profForm">
+  <label for="pName">Name on lesson plans</label><input type="text" id="pName" value="${esc(P.name)}" placeholder="e.g. Ms. Sara Ahmed" required>
+  <label for="pSchool">School</label><input type="text" id="pSchool" value="${esc(P.school)}" placeholder="e.g. Hartford American School">
+  <label>Subjects you teach and their main textbook</label><div id="pSubs">${(A(P.subjects).length?P.subjects:[{name:'',book:''}]).map(row).join('')}</div>
+  <button type="button" class="tb" data-act="addrow" style="margin-top:8px">Add subject</button>
+  <label>Grades you teach</label><div class="gchk">${GRADES.map(g=>`<label><input type="checkbox" value="${g}" ${A(P.grades).includes(g)?'checked':''}>${g}</label>`).join('')}</div>
+  <div class="row"><div><label for="pDur">Usual lesson length</label><select id="pDur">${sel('#duration',P.duration||'40')}</select></div><div><label for="pLang">Language</label><select id="pLang">${sel('#lang',P.lang||'en')}</select></div></div>
+  <label for="pCurr">Curriculum</label><select id="pCurr">${sel('#curr',P.curr||$('#curr').value)}</select>
+  <button class="go" type="submit">Save profile</button></form>`;
+  $('#prof').hidden=false;$('#lib').hidden=true;$('#pName').focus();
+}
+async function saveProfile(){
+  const subs=[...document.querySelectorAll('#pSubs .prow')].map(r=>{const i=r.querySelectorAll('input');return {name:i[0].value.trim(),book:i[1].value.trim()}}).filter(x=>x.name);
+  const P={name:$('#pName').value.trim(),school:$('#pSchool').value.trim(),subjects:subs,grades:[...document.querySelectorAll('.gchk input:checked')].map(x=>x.value),duration:$('#pDur').value,lang:$('#pLang').value,curr:$('#pCurr').value};
+  if(!P.name){toast('Add your name as it should appear on lesson plans.');return}
+  profile=P;store.set('darsi.profile',P);
+  if(db&&uid){try{await db.doc(profPath()).set({json:JSON.stringify(P),savedAt:Date.now()})}catch{toast('Saved on this device, but not to your account. Try again later.')}}
+  $('#prof').hidden=true;applyProfile(true);renderProf();toast('Profile saved. Your details will fill every lesson plan.');
+}
+
 /* ---------- library (private per teacher) ---------- */
 const libPath=()=>'data/users/'+uid;
 async function initLib(){
-  try{const u=await use('user');const d=await use('db');if(!u||!d)return;uid=await u.id();if(!uid)return;db=d;
+  try{const u=await use('user');const d=await use('db');if(!u||!d)return;uid=await u.id();if(!uid)return;db=d;loadProfile();
     $('#libBtn').hidden=false;render();
     db.collection(libPath()).onSnapshot(s=>{savedList=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));$('#libBtn').textContent=`My library (${savedList.length})`;if(!$('#lib').hidden)renderLib()},()=>{})
   }catch{}
@@ -709,13 +763,13 @@ function renderLib(){
 
 /* ---------- form state ---------- */
 function readForm(){
-  state.settings={subject:$('#subject').value.trim(),grade:$('#grade').value,duration:$('#duration').value,lang:$('#lang').value,curr:$('#curr').value,profile:$('#profile').value.trim(),teacher:$('#teacher').value.trim(),ldate:$('#ldate').value,unit:$('#unit').value.trim()};
+  state.settings={subject:$('#subject').value.trim(),grade:$('#grade').value,duration:$('#duration').value,lang:$('#lang').value,curr:$('#curr').value,profile:$('#profile').value.trim(),teacher:profile?.name||'',ldate:$('#ldate').value,unit:$('#unit').value.trim()};
   state.title=$('#title').value.trim();state.text=$('#text').value;
   store.set('darsi.settings',state.settings);snap();
 }
 function fillForm(){
   const s=state.settings;
-  for(const [k,el] of [['subject','#subject'],['grade','#grade'],['duration','#duration'],['lang','#lang'],['curr','#curr'],['profile','#profile'],['teacher','#teacher'],['ldate','#ldate'],['unit','#unit']])if(s[k])$(el).value=s[k];
+  for(const [k,el] of [['subject','#subject'],['grade','#grade'],['duration','#duration'],['lang','#lang'],['curr','#curr'],['profile','#profile'],['ldate','#ldate'],['unit','#unit']])if(s[k])$(el).value=s[k];
   $('#title').value=state.isSample&&!state.text?'':state.title||'';$('#text').value=state.text||'';
 }
 const snap=()=>CL()?.hot?.snapshot?.(()=>({...state}));
@@ -734,8 +788,12 @@ document.addEventListener('click',async e=>{
   else if(a==='one'){readForm();if(!state.text.trim()&&!images.length){toast('Add your lesson first.');return}if(state.isSample){state.pack={};state.isSample=false}run(state.tab)}
   else if(a==='closeLib')$('#lib').hidden=true;
   else if(a==='tpl')$('#tplFile').click();
+  else if(a==='prof')openProf();else if(a==='closeProf')$('#prof').hidden=true;
+  else if(a==='addrow'){$('#pSubs').insertAdjacentHTML('beforeend','<div class="prow"><input type="text" placeholder="Subject" list="subjects" aria-label="Subject"><input type="text" placeholder="Main textbook" aria-label="Main textbook"><button type="button" data-act="rmrow" aria-label="Remove subject">✕</button></div>')}
+  else if(a==='rmrow'){t.closest('.prow').remove()}
 });
-$('#libBtn').onclick=()=>{const l=$('#lib');l.hidden=!l.hidden;if(!l.hidden)renderLib()};
+$('#libBtn').onclick=()=>{const l=$('#lib');l.hidden=!l.hidden;$('#prof').hidden=true;if(!l.hidden)renderLib()};
+$('#profBtn').onclick=()=>{$('#prof').hidden?openProf():$('#prof').hidden=true};
 $('#go').onclick=generate;
 $('#tplFile').onchange=e=>{const f=e.target.files[0];if(f)pickTemplate(f);e.target.value=''};
 $('#pickBtn').onclick=()=>$('#file').click();
@@ -746,7 +804,7 @@ const dz=$('#drop');
 dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 document.addEventListener('change',e=>{if(e.target.id==='showAns'){state.answers=e.target.checked;render()}else if(e.target.closest('.in'))readForm()});
 document.addEventListener('input',e=>{if(e.target.closest('.in'))readForm()});
-document.addEventListener('submit',e=>{if(e.target.id!=='refine')return;e.preventDefault();const q=$('#ask').value.trim();if(!q)return;const id=state.tab;if(state.isSample){toast('Generate your own pack first, then ask for changes.');return}readForm();run(id,`\n\nHere is the current version:\n${JSON.stringify(state.pack[id])}\n\nThe teacher wants this change: "${q}". Return the complete revised JSON in exactly the same shape.`)});
+document.addEventListener('submit',e=>{if(e.target.id==='profForm'){e.preventDefault();saveProfile();return}if(e.target.id!=='refine')return;e.preventDefault();const q=$('#ask').value.trim();if(!q)return;const id=state.tab;if(state.isSample){toast('Generate your own pack first, then ask for changes.');return}readForm();run(id,`\n\nHere is the current version:\n${JSON.stringify(state.pack[id])}\n\nThe teacher wants this change: "${q}". Return the complete revised JSON in exactly the same shape.`)});
 document.addEventListener('keydown',e=>{if(state.tab!=='slides'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')goSlide(state.slide+1);if(e.key==='ArrowLeft')goSlide(state.slide-1)});
 addEventListener('claude:export',e=>{const d=state.pack[state.tab];if(d)e.detail.setRows?.('#panel',toText(blocks(state.tab,d)).split('\n').filter(Boolean).map(l=>({Text:l})))});
 
@@ -764,7 +822,7 @@ function start(saved){
   if(saved&&saved.pack)state={...state,...saved};
   else{const s=store.get('darsi.settings');if(s)state.settings=s}
   if(!state.settings.curr)state.settings.curr='Qatar national curriculum (MOEHE)';
-  fillForm();readForm();render();initLib();getTemplate().then(t=>{if(t&&state.tab==='plan')render()});
+  fillForm();readForm();render();if(inClaude){initLib();setTimeout(()=>{if(!uid)loadProfile()},4000)}else loadProfile();getTemplate().then(t=>{if(t&&state.tab==='plan')render()});
 }
 {const c=CL();c?.hot?.ready?c.hot.ready(d=>start(d)):start(c?.hot?.data)}
 }
