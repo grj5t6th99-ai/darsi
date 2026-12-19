@@ -378,7 +378,7 @@ function render(){
   const id=state.tab,d=state.pack[id],st=status[id];
   const sec=SECS.find(s=>s.id===id);
   if(st==='work'){$('#tools').innerHTML='';$('#panel').innerHTML=`<div class="wait"><b>Writing your ${sec.name.toLowerCase()}…</b>This usually takes under a minute.<div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:60%"></div></div>`;return}
-  if(!d){$('#tools').innerHTML='';$('#panel').innerHTML=`<div class="wait"><b>${st==='err'?'That part didn\'t come through':'Not made yet'}</b>${st==='err'?esc(status[id+'Msg']||'Try again in a moment.'):'Tick it on the left and press Generate.'}<br><br><button class="tb pri" data-act="one">Generate ${sec.name.toLowerCase()}</button></div>`;return}
+  if(!d){$('#tools').innerHTML='';$('#panel').innerHTML=`<div class="wait"><b>${st==='err'?'That part didn\'t come through':'Not made yet'}</b>${st==='err'?esc(status[id+'Msg']||'Try again in a moment.'):'Tick it on the left and press Generate.'}${st==='err'&&status[id+'Code']==='unavailable'&&inClaude?'<br><br><a class="tb pri" style="display:inline-block;text-decoration:none" href="https://grj5t6th99-ai.github.io/darsi/">Open the Darsi website</a>':''}<br><br><button class="tb pri" data-act="one">Generate ${sec.name.toLowerCase()}</button></div>`;return}
   const dl=id==='slides'?'Download .pptx':'Download .docx';
   $('#tools').innerHTML=`<button class="tb pri" data-act="dl">${dl}</button><button class="tb" data-act="copy">Copy text</button>${id==='plan'?'<button class="tb" data-act="tpl">School template…</button>':''}${db&&uid?'<button class="tb" data-act="save">Save to library</button>':''}
   <form class="refine" id="refine"><input type="text" id="ask" placeholder="Ask for a change, e.g. make it easier, add group work" aria-label="Change request"><button class="tb" type="submit">Update</button></form>`;
@@ -653,7 +653,7 @@ async function askApi(prompt){
 async function ask(id,extra){
   if(!inClaude){const prompt=ctx()+`\n\nMake the ${SECS.find(s=>s.id===id).name.toLowerCase()} as JSON in this shape:\n${SHAPES[id]}`+(extra||'');try{return await askApi(prompt)}catch(e){if(/Too many/.test(e?.message||'')){await new Promise(r=>setTimeout(r,8000));return askApi(prompt)}throw e}}
   const sample=await use('sample');
-  if(!sample)throw {code:'unavailable',message:inClaude?'Generating needs Claude, which isn\'t available in this view. Open the page in Claude while signed in.':'This copy of Darsi can\'t generate yet: AI generation works in the Claude version of the app. The sample pack and its downloads work here.'};
+  if(!sample)throw {code:'unavailable',message:inClaude?'Generating isn\'t available to you in this shared Claude page. Use the Darsi website instead; it works for every teacher.':'This copy of Darsi can\'t generate yet: AI generation works in the Claude version of the app. The sample pack and its downloads work here.'};
   const lim=await sample.limits?.().catch(()=>({}))||{};
   const prompt=ctx()+`\n\nMake the ${SECS.find(s=>s.id===id).name.toLowerCase()} as JSON in this shape:\n${SHAPES[id]}`+(extra||'');
   const opts={modelTier:'default'};if(images.length&&lim.images)opts.images=images;
@@ -663,7 +663,7 @@ async function ask(id,extra){
 async function run(id,extra){
   status[id]='work';render();
   try{const v=await ask(id,extra);if(!v||typeof v!=='object')throw {message:'The answer was empty. Try again.'};state.pack[id]=v;status[id]='';snap()}
-  catch(e){status[id]=state.pack[id]&&extra?'':'err';status[id+'Msg']=e?.message||'Something went wrong.';if(e?.code==='not_granted')toast('Claude access was not allowed, so nothing was generated.');else toast((SECS.find(s=>s.id===id).name)+': '+(e?.message||'something went wrong'))}
+  catch(e){status[id]=state.pack[id]&&extra?'':'err';status[id+'Msg']=e?.message||'Something went wrong.';status[id+'Code']=e?.code||'';if(e?.code==='not_granted')toast('Claude access was not allowed, so nothing was generated.');else toast((SECS.find(s=>s.id===id).name)+': '+(e?.message||'something went wrong'))}
   render();
 }
 async function generate(){
