@@ -237,14 +237,25 @@ ul.ticks li::before{content:"✓";color:var(--teal);font-weight:700;margin-inlin
 <style>
 .deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .sl{flex:0 0 100%;scroll-snap-align:start;min-width:0}
-.face{aspect-ratio:16/9;border-radius:12px;background:#fff;color:#1b1b1b;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}
-.face .t{background:#8a1538;color:#fff;padding:3.2cqw 4.5cqw;font-size:4cqw;font-weight:600;line-height:1.15}
-.face ul{margin:0;padding:3cqw 4.5cqw 0 8cqw;font-size:2.7cqw;line-height:1.5;flex:1}
-.face .vis{margin:0 4.5cqw 3cqw;font-size:1.8cqw;color:#777;font-style:italic}
-.face.cover{background:#8a1538;color:#fff;justify-content:center;padding:6cqw;position:relative}
-.face.cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5cqw;background:#fff;clip-path:polygon(0 0,100% 0,0 5.5%,100% 11%,0 16.6%,100% 22%,0 27.7%,100% 33%,0 38.8%,100% 44%,0 50%,100% 55%,0 61%,100% 66.6%,0 72%,100% 77.7%,0 83%,100% 88.8%,0 94%,100% 100%,0 100%)}
-.face.cover h4{margin:0;font-size:6.5cqw;line-height:1.05}
-.face.cover p{margin:2cqw 0 0;font-size:2.6cqw;opacity:.85}
+.face{aspect-ratio:16/9;border-radius:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;container-type:inline-size;font-family:"Readex Pro",system-ui,sans-serif}
+.face .t{background:var(--acc);color:#fff;padding:2.6cqw 4.5cqw;font-size:3.8cqw;font-weight:600;line-height:1.15}
+.face .bd{flex:1;display:flex;gap:3cqw;padding:3cqw 4.5cqw;min-height:0}
+.face .bd>.tx{flex:1;min-width:0}
+.face ul{margin:0;padding-inline-start:3.5cqw;font-size:2.6cqw;line-height:1.5}
+.face .pic{flex:none;width:34%;align-self:center}.face .pic svg{display:block;width:100%;height:auto;border-radius:1.6cqw}
+.face.L-title{background:var(--acc);color:#fff;flex-direction:row;align-items:center;padding:5cqw 6cqw;gap:4cqw;position:relative}
+.face.L-title::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3cqw;background:#fff;clip-path:polygon(0 0,100% 0,0 5.5%,100% 11%,0 16.6%,100% 22%,0 27.7%,100% 33%,0 38.8%,100% 44%,0 50%,100% 55%,0 61%,100% 66.6%,0 72%,100% 77.7%,0 83%,100% 88.8%,0 94%,100% 100%,0 100%)}
+.face.L-title h4{margin:0;font-size:6cqw;line-height:1.05}.face.L-title p{margin:2cqw 0 0;font-size:2.4cqw;opacity:.9}.face.L-title .pic{width:36%;background:#fff;border-radius:2cqw;padding:1cqw}
+.face .cards{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:2cqw}
+.face .card{background:var(--soft);border-radius:1.6cqw;padding:2cqw;border-top:1cqw solid var(--acc);font-size:2.2cqw;line-height:1.35}
+.face .card:nth-child(even){border-top-color:var(--alt)}.face .card b{display:block;font-size:2.7cqw;color:var(--acc);margin-bottom:1cqw}.face .card:nth-child(even) b{color:var(--alt)}
+.face .cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw}
+.face .col{background:var(--soft);border-radius:1.6cqw;padding:2cqw 2.5cqw;font-size:2.4cqw}.face .col b{display:block;font-size:3cqw;margin-bottom:1cqw;color:var(--acc)}
+.face .col ul{list-style:none;padding:0}.face .col li{margin:.6cqw 0}
+.face .col.do b{color:#1e8e3e}.face .col.do li::before{content:"✓ ";color:#1e8e3e;font-weight:700}.face .col.dont b{color:#c0392b}.face .col.dont li::before{content:"✗ ";color:#c0392b;font-weight:700}
+.face .q{font-size:4.2cqw;font-weight:600;line-height:1.2;margin:0 0 2cqw}.face .q::before{content:"?";display:inline-grid;place-items:center;width:6cqw;height:6cqw;border-radius:50%;background:var(--alt);color:#fff;margin-inline-end:2cqw;font-size:3.6cqw;vertical-align:middle}
+.face .qt{font-size:3.6cqw;line-height:1.3;font-style:italic;margin:0;position:relative;padding-inline-start:5cqw}.face .qt::before{content:"“";position:absolute;inset-inline-start:0;top:-2cqw;font-size:9cqw;color:var(--alt);font-style:normal}
+.face .src{font-size:2.1cqw;color:var(--acc);margin-top:2cqw;font-weight:600}
 .notes{font-size:14px;color:var(--mut);margin-top:10px}
 .notes b{color:var(--ink)}
 .nav{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px}
@@ -391,17 +402,17 @@ ws:{title:'The water cycle',levels:[
 {type:'short',prompt:'Thermal desalination heats seawater and cools the vapour. Which two stages of the water cycle does it copy?',answer:'Evaporation and condensation: the vapour leaves the salt behind and is cooled back into fresh water.'},
 {type:'truefalse',prompt:'Saving water in Qatar also saves energy.',answer:'True: making fresh water by desalination uses a lot of energy.'},
 {type:'long',prompt:'Write a rule for a school poster about saving water. Explain why saving water matters even more in Qatar than in a rainy country.',answer:'Links low rainfall and the energy cost of desalination to the need to save water.'}]}]},
-slides:{title:'The water cycle',slides:[
-{title:'The water cycle',bullets:['Grade 5 Science','Where does the water in your tap come from?'],notes:'Welcome students and display the question while they settle.',visual:''},
-{title:'Today we will…',bullets:['Name the four stages of the water cycle','Explain how the sun powers evaporation','Explain why Qatar makes its own fresh water'],notes:'Read the objectives aloud; ask students to rate their confidence 1 to 3.',visual:''},
-{title:'Hook: the sweating bottle',bullets:['Look at the cold bottle on the desk','Where did the drops come from?','Write your prediction on your whiteboard'],notes:'Accept all answers. Note the "leaking bottle" misconception to revisit later.',visual:'Close-up photo of a cold bottle covered in droplets'},
-{title:'The four stages',bullets:['Evaporation','Condensation','Precipitation','Collection'],notes:'Point to each stage on the diagram as you say it; students repeat.',visual:'Circular diagram: sea, rising vapour, cloud, rain, back to sea'},
-{title:'Evaporation',bullets:['The sun heats water in seas and lakes','Liquid water becomes water vapour','The vapour rises into the air'],notes:'Start the bowl experiment now so it has time to work.',visual:'Sun over the Gulf with wavy arrows rising'},
-{title:'Condensation',bullets:['Vapour cools as it rises','It turns into tiny droplets','The droplets gather to form clouds'],notes:'Link back to the bottle: same process, smaller scale.',visual:'Cloud forming above the sea'},
-{title:'Precipitation and collection',bullets:['Droplets join and become heavy','They fall as rain, hail or snow','Water collects in seas, lakes and underground'],notes:'Check the cling film: droplets should be forming under the ice.',visual:'Rain falling into the sea'},
-{title:'Check: true or false?',bullets:['Clouds are made of smoke','The sun gives water energy to evaporate','Water is used up and disappears'],notes:'Thumbs up or down for each. Answers: false, true, false.',visual:''},
-{title:'Water in Qatar',bullets:['Qatar gets very little rain each year','Most drinking water is desalinated seawater','Every drop we save also saves energy'],notes:'Ask: how is a desalination plant like the bowl experiment?',visual:'Photo of the Doha coastline'},
-{title:'Exit ticket',bullets:['Explain the wet bottle in two sentences','Use the word "condensation"'],notes:'Collect tickets at the door and sort them for next lesson.',visual:''}]},
+slides:{title:'The water cycle',theme:'teal',slides:[
+{layout:'title',title:'The water cycle',bullets:['Grade 5 Science','Where does the water in your tap come from?'],image:'water',notes:'Welcome students and display the question while they settle.'},
+{layout:'bullets',title:'Today we will…',bullets:['Name the four stages of the water cycle','Explain how the sun powers evaporation','Explain why Qatar makes its own fresh water'],image:'book',notes:'Read the objectives aloud; students rate their confidence 1 to 3.'},
+{layout:'question',title:'Hook: the sweating bottle',question:'Where did the drops on the cold bottle come from?',bullets:['Write your prediction on your whiteboard'],image:'water',notes:'Accept all answers. Note the "leaking bottle" idea to revisit later.'},
+{layout:'cards',title:'The four stages',cards:[{head:'Evaporation',text:'The sun heats water and it rises as vapour'},{head:'Condensation',text:'Vapour cools into tiny droplets: clouds'},{head:'Precipitation',text:'Droplets join and fall as rain or hail'},{head:'Collection',text:'Water gathers in seas, lakes and underground'}],notes:'Point to each card as you say it; students repeat the word.'},
+{layout:'bullets',title:'Evaporation',bullets:['The sun heats water in seas and lakes','Liquid water becomes water vapour','The vapour rises into the air'],image:'dhow',notes:'Start the bowl experiment now so it has time to work.'},
+{layout:'twocol',title:'Condensation or precipitation?',left:{head:'Condensation',items:['Vapour cools as it rises','Tiny droplets form','Clouds appear']},right:{head:'Precipitation',items:['Droplets join and get heavy','They fall from the cloud','Rain, hail or snow']},notes:'Ask students to add one example to each side.'},
+{layout:'twocol',style:'dodont',title:'Saving water at school',left:{head:'Do',items:['Turn the tap off while soaping','Report a dripping tap','Use a cup when brushing']},right:{head:'Don\'t',items:['Leave taps running','Play with water','Waste water in wudu']},notes:'Link to the Qatar identity activity on not wasting water.'},
+{layout:'quote',title:'A value to remember',quote:'Use water carefully, even when there seems to be plenty.',source:'Islamic teaching on avoiding waste (israf)',image:'mosque',notes:'Discuss: why does this matter even more in Qatar?'},
+{layout:'bullets',title:'Water in Qatar',bullets:['Qatar gets very little rain each year','Most drinking water is desalinated seawater','Every drop we save also saves energy'],image:'palm',notes:'Ask: how is a desalination plant like the bowl experiment?'},
+{layout:'question',title:'Exit ticket',question:'Why did the cold bottle get wet? Use the word "condensation".',bullets:['Two sentences','Hand it in at the door'],image:'book',notes:'Collect tickets and sort them for next lesson.'}]},
 qid:{theme:'Water: a blessing we protect',link:'The lesson shows water as a limited resource that keeps being recycled. That links naturally to the Islamic value of not wasting, Qatar\'s heritage of finding water in the desert, and the environmental pillar of Qatar National Vision 2030.',
 activities:[
 {name:'Words of water',lens:'Arabic language',image:'book',minutes:8,grouping:'Pairs',steps:['Introduce the Arabic words for water, rain, clouds and evaporation','Pairs label the class diagram in Arabic as well as English','Each pair says one sentence aloud using an Arabic term'],output:'A bilingual labelled water-cycle diagram',arabicWords:[{ar:'ماء',en:'water'},{ar:'مطر',en:'rain'},{ar:'سحاب',en:'clouds'},{ar:'تبخّر',en:'evaporation'},{ar:'تكاثف',en:'condensation'}]},
@@ -493,9 +504,21 @@ function vWs(w){
   ${A(cur.questions).map((q,i)=>qHTML(q,i,state.answers)).join('')}</div>`;
 }
 
+const THEMES={maroon:{bg:'FFFFFF',ink:'1F1418',acc:'8A1538',soft:'F6EEF1',alt:'B8860B'},teal:{bg:'FFFFFF',ink:'10292A',acc:'0D7377',soft:'E6F3F3',alt:'C0841A'},sand:{bg:'FBF4E8',ink:'3B2A25',acc:'7A4A2A',soft:'F1E2C8',alt:'0D7377'},night:{bg:'1D1418',ink:'F5EEF1',acc:'B0335A',soft:'2C1F25',alt:'E3B54C'}};
+const lay=(x,i)=>x.layout||(i===0?'title':'bullets');
+function faceHTML(x,i){
+  const L=lay(x,i),pic=ART[x.image]?`<div class="pic">${ART[x.image]}</div>`:'',li=a=>A(a).map(b=>`<li>${esc(b)}</li>`).join('');
+  if(L==='title')return `<div class="face L-title" dir="auto"><div style="flex:1"><h4>${esc(x.title)}</h4><p>${A(x.bullets).map(esc).join(' · ')}</p></div>${pic}</div>`;
+  const head=`<div class="t">${esc(x.title)}</div>`;
+  if(L==='cards')return `<div class="face" dir="auto">${head}<div class="bd"><div class="cards">${A(x.cards).slice(0,4).map(c=>`<div class="card"><b>${esc(c.head)}</b>${esc(c.text)}</div>`).join('')}</div></div></div>`;
+  if(L==='twocol'){const d=x.style==='dodont';return `<div class="face" dir="auto">${head}<div class="bd"><div class="cols"><div class="col${d?' do':''}"><b>${esc(x.left?.head)}</b><ul>${li(x.left?.items)}</ul></div><div class="col${d?' dont':''}"><b>${esc(x.right?.head)}</b><ul>${li(x.right?.items)}</ul></div></div>${pic}</div></div>`}
+  if(L==='question')return `<div class="face" dir="auto">${head}<div class="bd" style="align-items:center"><div class="tx"><p class="q">${esc(x.question||x.title)}</p><ul>${li(x.bullets)}</ul></div>${pic}</div></div>`;
+  if(L==='quote')return `<div class="face" dir="auto">${head}<div class="bd" style="align-items:center"><div class="tx"><p class="qt">${esc(x.quote)}</p>${x.source?`<div class="src">${esc(x.source)}</div>`:''}</div>${pic}</div></div>`;
+  return `<div class="face" dir="auto">${head}<div class="bd"><div class="tx"><ul>${li(x.bullets)}</ul>${!pic&&x.visual?`<p style="font-size:1.8cqw;color:#888;font-style:italic">Picture idea: ${esc(x.visual)}</p>`:''}</div>${pic}</div></div>`;
+}
 function vSlides(s){
-  const sl=A(s.slides);
-  return `<div class="deck" id="deck" tabindex="0" aria-label="Slides">${sl.map((x,i)=>`<div class="sl">${i===0?`<div class="face cover" dir="auto"><h4>${esc(x.title)}</h4><p>${A(x.bullets).map(esc).join(' · ')}</p></div>`:`<div class="face" dir="auto"><div class="t">${esc(x.title)}</div><ul>${A(x.bullets).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${x.visual?`<div class="vis">Picture: ${esc(x.visual)}</div>`:''}</div>`}<p class="notes" dir="auto"><b>Teacher notes:</b> ${esc(x.notes)}</p></div>`).join('')}</div>
+  const sl=A(s.slides),T=THEMES[s.theme]||THEMES.maroon,vars=`--bg:#${T.bg};--ink:#${T.ink};--acc:#${T.acc};--soft:#${T.soft};--alt:#${T.alt}`;
+  return `<div class="tools" style="margin-top:0">${Object.keys(THEMES).map(k=>`<button class="tb${(s.theme||'maroon')===k?' pri':''}" data-theme="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div><div class="deck" id="deck" tabindex="0" aria-label="Slides" style="${vars}">${sl.map((x,i)=>`<div class="sl">${faceHTML(x,i)}<p class="notes" dir="auto"><b>Teacher notes:</b> ${esc(x.notes)}</p></div>`).join('')}</div>
   <div class="nav"><button class="tb" data-act="prev" aria-label="Previous slide">‹ Prev</button><span id="sn"></span><button class="tb" data-act="next" aria-label="Next slide">Next ›</button></div>
   <div class="thumbs">${sl.map((x,i)=>`<button data-go="${i}">${i+1}. ${esc(x.title)}</button>`).join('')}</div>`;
 }
@@ -614,7 +637,7 @@ function blocks(id,d){
     h2(d.order?.title||'Put It in Order');p('Number the boxes 1 to '+A(d.order?.steps).length+'.');shuf(A(d.order?.steps)).forEach(s=>B.push(['li','☐  '+s]));
     h2('True or False');A(d.truefalse).forEach((q,i)=>B.push(['li',`${i+1}. ${q.s}   True / False`]));
     B.push(['br']);h1('Answer key');h2('Quiz Battle');A(d.quiz).forEach((q,i)=>B.push(['li',`${i+1}. ${q.answer}`]));h2('Word Scramble');A(d.scramble).forEach((w,i)=>B.push(['li',`${i+1}. ${w.word}`]));h2('Put It in Order');A(d.order?.steps).forEach((s,i)=>B.push(['li',`${i+1}. ${s}`]));h2('True or False');A(d.truefalse).forEach((q,i)=>B.push(['li',`${i+1}. ${q.answer?'True':'False'}: ${q.why}`]))}
-  if(id==='slides'){h1(d.title);A(d.slides).forEach((s,i)=>{h2(`Slide ${i+1}: ${s.title}`);li(s.bullets);p('Notes: '+(s.notes||''))})}
+  if(id==='slides'){h1(d.title);A(d.slides).forEach((s,i)=>{h2(`Slide ${i+1}: ${s.title}`);p(s.question);li(s.bullets);A(s.cards).forEach(c=>B.push(['li',`${c.head}: ${c.text}`]));if(s.left){p(s.left.head+':');li(s.left.items)}if(s.right){p(s.right.head+':');li(s.right.items)}if(s.quote)p(`“${s.quote}” ${s.source||''}`);p('Notes: '+(s.notes||''))})}
   return B;
 }
 function toText(B){return B.map(([t,x])=>t==='img'?'':t==='h1'?'\n'+x.toUpperCase():t==='h2'?'\n'+x:t==='li'?'  • '+x:t==='line'?'  ________________________________':t==='br'?'\n----------':t==='tbl'?x.map(r=>r.join(' | ')).join('\n'):x).join('\n').trim()}
@@ -746,17 +769,35 @@ async function pickTemplate(f){
 /* ---------- PowerPoint (.pptx) ---------- */
 async function pptxBlob(s){
   await load(PPTX);const p=new PptxGenJS();p.layout='LAYOUT_WIDE';p.title=s.title||'Lesson';
-  const M='8A1538';
+  const T=THEMES[s.theme]||THEMES.maroon,F='Calibri',W=13.33;
+  const pics={};for(const k of new Set(A(s.slides).map(x=>x.image).filter(k=>ART[k]))){try{pics[k]='image/png;base64,'+bufToB64((await svgToPng(k,800)).buffer)}catch{}}
+  const pic=(sl,x,X,Y,w)=>{if(pics[x.image])sl.addImage({data:pics[x.image],x:X,y:Y,w,h:w*110/160,rounding:false})};
   A(s.slides).forEach((x,i)=>{
-    const sl=p.addSlide(),rtl=isAr(x.title+A(x.bullets).join(''));
-    if(i===0){sl.background={color:M};sl.addShape(p.ShapeType.rect,{x:0,y:0,w:0.45,h:7.5,fill:{color:'FFFFFF'}});
-      sl.addText(x.title||'',{x:1,y:2.2,w:11.3,h:1.6,fontSize:48,bold:true,color:'FFFFFF',fontFace:'Calibri',rtlMode:rtl,align:rtl?'right':'left'});
-      sl.addText(A(x.bullets).join('   ·   '),{x:1,y:3.9,w:11.3,h:1,fontSize:22,color:'F3DDE5',fontFace:'Calibri',rtlMode:rtl,align:rtl?'right':'left'})}
-    else{sl.background={color:'FFFFFF'};sl.addShape(p.ShapeType.rect,{x:0,y:0,w:13.33,h:1.25,fill:{color:M}});
-      sl.addText(x.title||'',{x:0.6,y:0.15,w:12.1,h:0.95,fontSize:30,bold:true,color:'FFFFFF',fontFace:'Calibri',rtlMode:rtl,align:rtl?'right':'left'});
-      sl.addText(A(x.bullets).map(b=>({text:b,options:{bullet:true,breakLine:true}})),{x:0.8,y:1.6,w:11.7,h:4.6,fontSize:24,color:'222222',fontFace:'Calibri',valign:'top',paraSpaceAfter:10,rtlMode:rtl,align:rtl?'right':'left'});
-      if(x.visual)sl.addText('Picture idea: '+x.visual,{x:0.8,y:6.45,w:11.7,h:0.5,fontSize:13,italic:true,color:'888888',fontFace:'Calibri'});
-      sl.addShape(p.ShapeType.rect,{x:0,y:7.35,w:13.33,h:0.15,fill:{color:M}})}
+    const L=lay(x,i),sl=p.addSlide(),txt=[x.title,x.question,x.quote,...A(x.bullets)].join(' '),rtl=isAr(txt),al=rtl?'right':'left',o={fontFace:F,rtlMode:rtl,align:al};
+    const has=!!pics[x.image],tw=has?7.6:12.1;
+    if(L==='title'){sl.background={color:T.acc};sl.addShape(p.ShapeType.rect,{x:0,y:0,w:0.35,h:7.5,fill:{color:'FFFFFF'}});
+      sl.addText(x.title||'',{x:0.9,y:2,w:has?7.4:11.4,h:2,fontSize:44,bold:true,color:'FFFFFF',valign:'bottom',...o});
+      sl.addText(A(x.bullets).join('   ·   '),{x:0.9,y:4.1,w:has?7.4:11.4,h:1.2,fontSize:20,color:'F3E6EA',valign:'top',...o});
+      if(has){sl.addShape(p.ShapeType.roundRect,{x:8.6,y:1.9,w:4.1,h:3.0,fill:{color:'FFFFFF'},rectRadius:0.2});pic(sl,x,8.75,2.0,3.8)}}
+    else{
+      sl.background={color:T.bg};sl.addShape(p.ShapeType.rect,{x:0,y:0,w:W,h:1.15,fill:{color:T.acc}});
+      sl.addText(x.title||'',{x:0.6,y:0.1,w:12.1,h:0.95,fontSize:28,bold:true,color:'FFFFFF',...o});
+      if(L==='cards'){const cs=A(x.cards).slice(0,4),n=Math.max(cs.length,1),g=0.3,cw=(12.1-g*(n-1))/n;
+        cs.forEach((c,j)=>{const X=0.6+j*(cw+g),col=j%2?T.alt:T.acc;sl.addShape(p.ShapeType.roundRect,{x:X,y:1.6,w:cw,h:4.9,fill:{color:T.soft},rectRadius:0.15});sl.addShape(p.ShapeType.rect,{x:X,y:1.6,w:cw,h:0.15,fill:{color:col}});
+          sl.addText(c.head||'',{x:X+0.2,y:1.9,w:cw-0.4,h:0.9,fontSize:22,bold:true,color:col,valign:'top',...o});sl.addText(c.text||'',{x:X+0.2,y:2.8,w:cw-0.4,h:3.5,fontSize:18,color:T.ink,valign:'top',...o})})}
+      else if(L==='twocol'){const d=x.style==='dodont',cw=has?3.9:5.9,items=(c,m)=>A(c?.items).map(t=>({text:(m?m+' ':'')+t,options:{breakLine:true,bullet:!m}}));
+        [[x.left,0.6,d?'1E8E3E':T.acc,d?'✓':''],[x.right,0.6+cw+0.3,d?'C0392B':T.acc,d?'✗':'']].forEach(([c,X,col,m])=>{sl.addShape(p.ShapeType.roundRect,{x:X,y:1.6,w:cw,h:4.9,fill:{color:T.soft},rectRadius:0.15});sl.addText(c?.head||'',{x:X+0.25,y:1.8,w:cw-0.5,h:0.8,fontSize:24,bold:true,color:col,...o});sl.addText(items(c,m),{x:X+0.25,y:2.6,w:cw-0.5,h:3.7,fontSize:19,color:T.ink,valign:'top',paraSpaceAfter:8,...o})});
+        if(has)pic(sl,x,8.9,2.4,3.8)}
+      else if(L==='question'){sl.addShape(p.ShapeType.ellipse,{x:0.6,y:1.9,w:0.9,h:0.9,fill:{color:T.alt}});sl.addText('?',{x:0.6,y:1.9,w:0.9,h:0.9,fontSize:36,bold:true,color:'FFFFFF',align:'center',fontFace:F});
+        sl.addText(x.question||x.title||'',{x:1.7,y:1.7,w:tw-1.1,h:2.4,fontSize:32,bold:true,color:T.ink,valign:'top',...o});
+        if(A(x.bullets).length)sl.addText(A(x.bullets).map(b=>({text:b,options:{bullet:true,breakLine:true}})),{x:1.7,y:4.3,w:tw-1.1,h:2.2,fontSize:20,color:T.ink,valign:'top',...o});pic(sl,x,8.7,2.2,4)}
+      else if(L==='quote'){sl.addText('“',{x:0.5,y:1.4,w:1.2,h:1.4,fontSize:96,color:T.alt,fontFace:'Georgia'});
+        sl.addText(x.quote||'',{x:1.5,y:1.9,w:tw-0.9,h:3,fontSize:30,italic:true,color:T.ink,valign:'top',...o});
+        if(x.source)sl.addText(x.source,{x:1.5,y:5.1,w:tw-0.9,h:0.8,fontSize:18,bold:true,color:T.acc,...o});pic(sl,x,8.7,2.2,4)}
+      else{sl.addText(A(x.bullets).map(b=>({text:b,options:{bullet:true,breakLine:true}})),{x:0.8,y:1.6,w:tw-0.2,h:4.9,fontSize:24,color:T.ink,valign:'top',paraSpaceAfter:10,...o});
+        if(has)pic(sl,x,8.7,2.0,4);else if(x.visual)sl.addText('Picture idea: '+x.visual,{x:0.8,y:6.5,w:11.7,h:0.5,fontSize:13,italic:true,color:'888888',fontFace:F})}
+      sl.addShape(p.ShapeType.rect,{x:0,y:7.38,w:W,h:0.12,fill:{color:T.acc}});
+    }
     if(x.notes)sl.addNotes(x.notes);
   });
   return p.write({outputType:'blob'});
@@ -800,8 +841,8 @@ plan:`{"title":"lesson title","unit":"","subject":"","grade":"","outcomes":["2 t
 This follows the school's Daily Lesson Plan template. WRITE SIMPLY AND BRIEFLY, like a busy teacher filling in a real plan: short plain sentences, at most 25 words in any one field, no long explanations or long lists of names, no hadith or reference numbers unless the lesson gives them. Learning outcomes: 3 short 'Students will…' lines. Every objective's student activity is differentiated into support, core and challenge (one short sentence each). Exactly 3 objectives. Starter + the 3 objectives + closure minutes must add up exactly to the lesson length.`,
 ws:`{"title":"","levels":[{"name":"Support","intro":"one-line instruction or word bank","questions":[{"type":"mcq|truefalse|fill|short|long","prompt":"","options":["only for mcq"],"answer":""}]}]}
 Exactly three levels named Support, Core and Challenge, in that order. 6 to 8 questions per level, mixing types. Support uses scaffolds such as word banks and simpler wording; Challenge asks students to apply and explain. A "fill" prompt contains ________. Every question has a correct answer.`,
-slides:`{"title":"","slides":[{"title":"","bullets":["max 5 bullets, max 12 words each"],"notes":"what the teacher says or does","visual":"short description of a picture to add, or empty"}]}
-9 to 12 slides: title slide (bullets = grade/subject line and a hook question), objectives, hook, the teaching content in clear steps, a quick check-for-understanding slide, the activity, a Qatar or real-life connection where it fits naturally, summary, exit ticket.`,
+slides:`{"title":"","theme":"maroon|teal|sand|night","slides":[{"layout":"title|bullets|cards|twocol|question|quote","title":"","bullets":["for title, bullets and question layouts: max 5, max 12 words each"],"cards":[{"head":"2-3 words","text":"max 12 words"}],"left":{"head":"","items":["max 4"]},"right":{"head":"","items":["max 4"]},"style":"dodont only for a Do / Don't twocol slide, else omit","question":"for question layout","quote":"for quote layout","source":"for quote layout","image":"one key from the picture list, or empty","notes":"what the teacher says or does"}]}
+9 to 12 slides that look varied and engaging: slide 1 uses layout "title" (bullets = grade/subject line and a hook question). Then mix layouts to suit the content: "cards" for 2 to 4 key ideas or stages, "twocol" for comparisons (style "dodont" for do's and don'ts), "question" for a hook or check-for-understanding, "quote" for a key verse, hadith (only well-known, with reference) or saying, "bullets" for steps. Include only the fields each layout needs. Give at least 6 slides a picture. End with a summary or exit-ticket slide. Picture list (use only these keys): ${Object.entries(ART_KEYS).map(([k,v])=>k+' = '+v).join('; ')}. If the teacher asks for more pictures, colour or creativity, use more pictures, more varied layouts and change the theme.`,
 games:`{"title":"short lesson title","quiz":[{"q":"question","options":["4 short options"],"answer":"exactly one of the options, copied exactly"}],"pairs":[{"a":"key word","b":"its short meaning (max 6 words)"}],"scramble":[{"word":"ONE KEY WORD IN CAPITALS","hint":"short clue"}],"order":{"title":"what to put in order","steps":["4 to 6 steps, events or stages in the CORRECT order"]},"truefalse":[{"s":"statement","answer":true,"why":"one short reason"}]}
 Classroom games about THIS lesson's content only, for the class's age. 8 quiz questions, 6 to 8 pairs, 6 to 8 scramble words (single words, max 12 letters, in the output language), one order activity, 8 true/false statements (a mix of true and false). Keep every text short and unambiguous so it reads well on a smart board.`,
 qid:`{"theme":"short title linking the lesson to Qatari identity","link":"2-3 sentences on how this lesson connects to Qatari national identity","activities":[{"name":"","lens":"Arabic language|Islamic values|Qatari heritage|Belonging & citizenship|QNV 2030|Respect for others","minutes":10,"grouping":"","steps":["3-4 steps"],"output":"what students produce","image":"one key from the picture list","arabicWords":[{"ar":"Arabic word","en":"meaning"}]}],"worksheet":{"title":"","image":"one key from the picture list","tasks":[{"type":"mcq|fill|short|long","prompt":"","options":["only for mcq"],"answer":""}]},"discussion":["3 questions"],"qnv":"which Qatar National Vision 2030 pillar fits and why, one sentence"}
@@ -991,6 +1032,7 @@ document.addEventListener('click',async e=>{
   if(t.dataset.g){gameAct(t);return}
   if(t.dataset.t){state.tab=t.dataset.t;state.slide=0;G={t:''};render();snap();return}
   if(t.dataset.lv){state.level=t.dataset.lv;render();return}
+  if(t.dataset.theme&&state.pack.slides){state.pack.slides={...state.pack.slides,theme:t.dataset.theme};render();snap();autoSave();return}
   if(t.dataset.go){goSlide(+t.dataset.go);return}
   if(t.dataset.open){const x=savedList.find(y=>y.id===t.dataset.open);if(x){try{state.pack=JSON.parse(x.pack);state.settings={...state.settings,...JSON.parse(x.settings||'{}')};state.title=x.title;state.packId=x.id;state.isSample=false;status={};G={t:''};state.tab='plan';fillForm();showView('app');render();snap()}catch{toast('That lesson could not be opened.')}}return}
   if(t.dataset.del){if(t.dataset.sure){try{await libDel(t.dataset.del);if(state.packId===t.dataset.del)state.packId=null;toast('Lesson deleted.')}catch{toast('Could not delete.')}}else{t.dataset.sure=1;t.textContent='Tap again to delete'}return}
