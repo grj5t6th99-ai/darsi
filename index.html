@@ -257,7 +257,8 @@ ul.ticks li::before{content:"✓";color:var(--teal);font-weight:700;margin-inlin
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A=x=>Array.isArray(x)?x:[];
-const use=n=>window.claude?.use?window.claude.use(n):Promise.resolve(null);
+const CL=()=>{try{if(typeof claude!=='undefined'&&claude)return claude}catch{}return window.claude||self.claude||null};
+const use=n=>{const c=CL();return c&&c.use?c.use(n):Promise.resolve(null)};
 const SECS=[{id:'plan',name:'Lesson plan'},{id:'ws',name:'Worksheets'},{id:'slides',name:'PowerPoint'},{id:'qid',name:'Qatar identity'}];
 const LV=['Support','Core','Challenge'];
 const GRADES=['KG1','KG2',...Array.from({length:12},(_,i)=>'Grade '+(i+1))];
@@ -510,7 +511,8 @@ ${(state.text||'').slice(0,40000)||'(The lesson is in the attached photo(s).)'}
 Rules: stay faithful to the lesson's content; wording suits ${s.grade}; culturally appropriate for Qatar; concrete text a teacher can use tomorrow, no placeholders or brackets to fill in; facts must be correct.
 Return ONLY valid JSON, no markdown fences, no commentary.`;
 }
-const inClaude=!!window.claude||/claude/i.test(location.hostname);
+let framed=true;try{framed=window.self!==window.top}catch{}
+const inClaude=framed||!!CL()||/claude/i.test(location.hostname);
 const getKey=()=>{try{return localStorage.getItem('darsi.key')||''}catch{return ''}};
 const toB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
 function parseJSON(t){t=String(t||'').replace(/```(?:json)?/g,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');try{return JSON.parse(t.slice(a,b+1))}catch{throw {message:'The answer could not be read. Press Generate to try again.'}}}
@@ -530,7 +532,7 @@ async function askApi(prompt){
 async function ask(id,extra){
   if(!inClaude){const prompt=ctx()+`\n\nMake the ${SECS.find(s=>s.id===id).name.toLowerCase()} as JSON in this shape:\n${SHAPES[id]}`+(extra||'');try{return await askApi(prompt)}catch(e){if(/Too many/.test(e?.message||'')){await new Promise(r=>setTimeout(r,8000));return askApi(prompt)}throw e}}
   const sample=await use('sample');
-  if(!sample)throw {code:'unavailable',message:window.claude?'Generating needs Claude, which isn\'t available in this view. Open the page in Claude while signed in.':'This copy of Darsi can\'t generate yet: AI generation works in the Claude version of the app. The sample pack and its downloads work here.'};
+  if(!sample)throw {code:'unavailable',message:inClaude?'Generating needs Claude, which isn\'t available in this view. Open the page in Claude while signed in.':'This copy of Darsi can\'t generate yet: AI generation works in the Claude version of the app. The sample pack and its downloads work here.'};
   const lim=await sample.limits?.().catch(()=>({}))||{};
   const prompt=ctx()+`\n\nMake the ${SECS.find(s=>s.id===id).name.toLowerCase()} as JSON in this shape:\n${SHAPES[id]}`+(extra||'');
   const opts={modelTier:'default'};if(images.length&&lim.images)opts.images=images;
@@ -561,7 +563,7 @@ async function generate(){
 /* ---------- actions ---------- */
 async function download(){
   const id=state.tab,d=state.pack[id];if(!d)return;
-  const dl=await use('downloads');if(!dl&&window.claude){toast('Downloads aren\'t available in this view. Use Copy text instead.');return}
+  const dl=await use('downloads');if(!dl&&inClaude){toast('Downloads aren\'t available in this view. Use Copy text instead.');return}
   const base=(d.title||d.theme||state.title||'Lesson').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,60)||'Lesson';
   const name={plan:' - Lesson plan',ws:' - Worksheets',slides:' - Slides',qid:' - Qatar identity'}[id];
   try{toast('Preparing your file…');
@@ -600,7 +602,7 @@ function fillForm(){
   for(const [k,el] of [['subject','#subject'],['grade','#grade'],['duration','#duration'],['lang','#lang'],['curr','#curr'],['profile','#profile']])if(s[k])$(el).value=s[k];
   $('#title').value=state.isSample&&!state.text?'':state.title||'';$('#text').value=state.text||'';
 }
-const snap=()=>window.claude?.hot?.snapshot?.(()=>({...state}));
+const snap=()=>CL()?.hot?.snapshot?.(()=>({...state}));
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
@@ -646,7 +648,7 @@ function start(saved){
   if(!state.settings.curr)state.settings.curr='Qatar national curriculum (MOEHE)';
   fillForm();readForm();render();initLib();
 }
-window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d)):start(window.claude?.hot?.data);
+{const c=CL();c?.hot?.ready?c.hot.ready(d=>start(d)):start(c?.hot?.data)}
 }
 </script>
 </body>
