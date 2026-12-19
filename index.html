@@ -71,6 +71,12 @@ textarea{min-height:150px;resize:vertical;line-height:1.45}
 .go{width:100%;margin-top:18px;background:var(--m);color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:600;min-height:52px}
 .go:disabled{opacity:.6;cursor:progress}
 .note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.key{margin-top:18px;border:2px solid var(--m);border-radius:14px;padding:14px;background:var(--bg)}
+.key b{color:var(--mi)}
+.key p{font-size:14px;margin:4px 0 0}
+.key a{color:var(--mi)}
+.kb{display:flex;gap:8px;margin-top:10px}
+.kb button{flex:1}
 </style>
 <main class="app">
 <section class="in" aria-label="Your lesson">
@@ -105,6 +111,17 @@ textarea{min-height:150px;resize:vertical;line-height:1.45}
     <label class="chk"><input type="checkbox" id="o-ws" checked>Worksheets</label>
     <label class="chk"><input type="checkbox" id="o-slides" checked>PowerPoint</label>
     <label class="chk"><input type="checkbox" id="o-qid" checked>Qatar identity</label>
+  </div>
+  <div class="key" id="keyBox" hidden>
+    <b>AI connection</b>
+    <p>To generate on this website, paste an Anthropic API key. It is saved only in this browser and sent only to Anthropic.</p>
+    <label for="apiKey">Anthropic API key</label>
+    <input type="password" id="apiKey" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+    <label for="model">AI model</label>
+    <select id="model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (recommended)</option><option value="claude-opus-5-5">Claude Opus 5.5 (best, slower)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (fastest, lowest cost)</option></select>
+    <div class="kb"><button class="tb pri" id="keySave" type="button">Save key</button><button class="tb" id="keyForget" type="button">Forget key</button></div>
+    <p class="note" id="keyStat"></p>
+    <p class="note">Get a key at <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a>. Usage is charged to that key's account.</p>
   </div>
   <button class="go" id="go" type="button">Generate lesson pack</button>
   <p class="note" id="aiNote">Takes about a minute. Each part appears as soon as it's ready.</p>
@@ -493,7 +510,25 @@ ${(state.text||'').slice(0,40000)||'(The lesson is in the attached photo(s).)'}
 Rules: stay faithful to the lesson's content; wording suits ${s.grade}; culturally appropriate for Qatar; concrete text a teacher can use tomorrow, no placeholders or brackets to fill in; facts must be correct.
 Return ONLY valid JSON, no markdown fences, no commentary.`;
 }
+const inClaude=!!window.claude||/claude/i.test(location.hostname);
+const getKey=()=>{try{return localStorage.getItem('darsi.key')||''}catch{return ''}};
+const toB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+function parseJSON(t){t=String(t||'').replace(/```(?:json)?/g,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');try{return JSON.parse(t.slice(a,b+1))}catch{throw {message:'The answer could not be read. Press Generate to try again.'}}}
+async function askApi(prompt){
+  const key=getKey();if(!key)throw {message:'Paste your Anthropic API key in "AI connection" on the left, press Save key, then generate.'};
+  const content=[];
+  for(const f of images.filter(f=>/^image\/(jpeg|png|gif|webp)$/.test(f.type)).slice(0,6))content.push({type:'image',source:{type:'base64',media_type:f.type,data:await toB64(f)}});
+  content.push({type:'text',text:prompt});
+  let r;
+  try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:$('#model').value||'claude-sonnet-5-5',max_tokens:12000,messages:[{role:'user',content}]})})}
+  catch{throw {message:'Could not reach Anthropic. Check your internet connection.'}}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw {message:r.status===401?'That API key was not accepted. Check it and save it again.':r.status===429?'Too many requests at once. Wait a minute and try again.':r.status===400&&/credit|billing/i.test(j.error?.message||'')?'The API account has no credit left. Add credit at console.anthropic.com.':(j.error?.message||'The AI service returned an error ('+r.status+').')};
+  if(j.stop_reason==='max_tokens')throw {message:'The answer was too long and got cut off. Try a shorter lesson.'};
+  return parseJSON((j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join(''));
+}
 async function ask(id,extra){
+  if(!inClaude){const prompt=ctx()+`\n\nMake the ${SECS.find(s=>s.id===id).name.toLowerCase()} as JSON in this shape:\n${SHAPES[id]}`+(extra||'');try{return await askApi(prompt)}catch(e){if(/Too many/.test(e?.message||'')){await new Promise(r=>setTimeout(r,8000));return askApi(prompt)}throw e}}
   const sample=await use('sample');
   if(!sample)throw {code:'unavailable',message:window.claude?'Generating needs Claude, which isn\'t available in this view. Open the page in Claude while signed in.':'This copy of Darsi can\'t generate yet: AI generation works in the Claude version of the app. The sample pack and its downloads work here.'};
   const lim=await sample.limits?.().catch(()=>({}))||{};
@@ -596,6 +631,13 @@ document.addEventListener('keydown',e=>{if(state.tab!=='slides'||/INPUT|TEXTAREA
 addEventListener('claude:export',e=>{const d=state.pack[state.tab];if(d)e.detail.setRows?.('#panel',toText(blocks(state.tab,d)).split('\n').filter(Boolean).map(l=>({Text:l})))});
 
 /* ---------- start ---------- */
+if(!inClaude){$('#keyBox').hidden=false;$('#aiNote').textContent='Each part appears as soon as it\'s ready, usually within a minute or two.';
+  const ks=()=>{$('#keyStat').textContent=getKey()?'Key saved in this browser.':'No key saved yet.'};ks();
+  try{const m=localStorage.getItem('darsi.model');if(m)$('#model').value=m}catch{}
+  $('#model').onchange=()=>{try{localStorage.setItem('darsi.model',$('#model').value)}catch{}};
+  $('#keySave').onclick=()=>{const v=$('#apiKey').value.trim();if(!/^sk-ant-/.test(v)){toast('That doesn\'t look like an Anthropic key. It starts with sk-ant-');return}try{localStorage.setItem('darsi.key',v)}catch{toast('This browser blocked saving the key.')}$('#apiKey').value='';ks();toast('Key saved. You can generate now.')};
+  $('#keyForget').onclick=()=>{try{localStorage.removeItem('darsi.key')}catch{}$('#apiKey').value='';ks();toast('Key removed from this browser.')};
+}
 $('#grade').innerHTML=GRADES.map(g=>`<option${g==='Grade 5'?' selected':''}>${g}</option>`).join('');
 const now=new Date();if(now.getMonth()===11&&now.getDate()===18)$('#nd').hidden=false;
 function start(saved){

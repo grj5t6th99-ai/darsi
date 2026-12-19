@@ -12,7 +12,7 @@ Teachers can ask for changes in plain words, download Word (.docx) and PowerPoin
 ## Status
 
 - **Live, working version:** runs inside Claude (claude.ai), which provides the AI generation, file downloads and the saved library.
-- **This repository / GitHub Pages:** the page opens and shows the sample pack (Grade 5 Science: The water cycle), but **Generate, downloads and the library do not work here yet**. They need a small server that connects to the Anthropic API; that is the planned next step.
+- **GitHub Pages:** works with an Anthropic API key. Paste it in the "AI connection" box on the left; it is saved only in that browser and sent only to Anthropic. Downloads work; the saved library is only in the Claude version. Never put an API key in this repository.
 
 ## Files
 
