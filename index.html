@@ -41,7 +41,7 @@ header .hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
     <div class="hr">
       <span class="nd" id="nd" hidden>Happy Qatar National Day</span>
       <button class="hbtn" id="profBtn">My profile</button>
-      <button class="hbtn" id="libBtn" hidden>My library</button>
+      <button class="hbtn" id="libBtn">My lessons</button>
     </div>
   </div>
 </header>
@@ -79,7 +79,12 @@ textarea{min-height:150px;resize:vertical;line-height:1.45}
 .kb{display:flex;gap:8px;margin-top:10px}
 .kb button{flex:1}
 </style>
-<main class="app">
+<section class="libv" id="libView" hidden aria-label="My lessons">
+  <div class="lhead"><h2>My lessons</h2><input type="search" id="libQ" placeholder="Search lessons" aria-label="Search lessons"></div>
+  <div class="lgrid" id="libGrid"></div>
+  <p class="note" id="libNote"></p>
+</section>
+<main class="app" id="appView">
 <section class="in" aria-label="Your lesson">
   <div class="pcard" id="profCard"></div>
   <h2>Your lesson</h2>
@@ -293,6 +298,21 @@ ul.ticks li::before{content:"✓";color:var(--teal);font-weight:700;margin-inlin
 .olist li{display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;counter-increment:o}
 .olist li::before{content:counter(o);flex:none;width:30px;height:30px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;font-weight:700}
 .olist li span{flex:1;font-size:17px}.olist li.right{border-color:#1e8e3e;background:#e6f6ea;color:#145a28}.olist li.wrong{border-color:#c0392b}
+.libv{max-width:1340px;margin:0 auto;padding:28px clamp(16px,3vw,32px) 60px}
+.lhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.lhead h2{font-size:clamp(26px,3.4vw,36px);color:var(--mi)}.lhead input{max-width:360px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.lcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.lcard:hover{border-color:var(--m)}
+.lopen{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
+.lopen:focus-visible{outline:3px solid var(--gold)}
+.lic{width:64px;height:44px}.lic svg{width:100%;height:100%;border-radius:8px}
+.lopen b{font-size:18px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lopen small{color:var(--mut);font-size:13px}
+.lmenu{display:flex;gap:6px;padding:0 12px 12px}.lmenu button{font-size:13px;min-height:36px;padding:6px 10px}
+.lnew{all:unset;cursor:pointer;border:2px dashed color-mix(in srgb,var(--m) 50%,transparent);border-radius:20px;display:grid;place-items:center;text-align:center;min-height:170px;color:var(--mi);font-weight:600;font-size:18px}
+.lnew span{display:block;font-size:40px;line-height:1}
+.lren{display:flex;gap:6px;padding:12px}.lren input{min-height:40px}
 .lib{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--bg);border-inline-start:1px solid var(--line);box-shadow:-12px 0 40px rgba(0,0,0,.18);z-index:20;padding:22px;overflow:auto}
 .lib h2{font-size:22px;display:flex;justify-content:space-between;align-items:center}
 .li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
@@ -418,7 +438,7 @@ function render(){
   if(st==='work'){$('#tools').innerHTML='';$('#panel').innerHTML=`<div class="wait"><b>Writing your ${sec.name.toLowerCase()}…</b>This usually takes under a minute.<div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:60%"></div></div>`;return}
   if(!d){$('#tools').innerHTML='';$('#panel').innerHTML=`<div class="wait"><b>${st==='err'?'That part didn\'t come through':'Not made yet'}</b>${st==='err'?esc(status[id+'Msg']||'Try again in a moment.'):'Tick it on the left and press Generate.'}${st==='err'&&status[id+'Code']==='unavailable'&&inClaude?'<br><br><a class="tb pri" style="display:inline-block;text-decoration:none" href="https://grj5t6th99-ai.github.io/darsi/">Open the Darsi website</a>':''}<br><br><button class="tb pri" data-act="one">Generate ${sec.name.toLowerCase()}</button></div>`;return}
   const dl=id==='slides'?'Download .pptx':'Download .docx';
-  $('#tools').innerHTML=`<button class="tb pri" data-act="dl">${dl}</button><button class="tb" data-act="copy">Copy text</button>${id==='plan'?'<button class="tb" data-act="tpl">School template…</button>':''}${db&&uid?'<button class="tb" data-act="save">Save to library</button>':''}
+  $('#tools').innerHTML=`<button class="tb pri" data-act="dl">${dl}</button><button class="tb" data-act="copy">Copy text</button>${id==='plan'?'<button class="tb" data-act="tpl">School template…</button>':''}
   <form class="refine" id="refine"><input type="text" id="ask" placeholder="Ask for a change, e.g. make it easier, add group work" aria-label="Change request"><button class="tb" type="submit">Update</button></form>`;
   $('#panel').innerHTML=({plan:vPlan,ws:vWs,slides:vSlides,qid:vQid,games:vGames})[id](d);
   if(id==='slides')goSlide(state.slide,false);
@@ -801,7 +821,7 @@ async function ask(id,extra){
 }
 async function run(id,extra){
   status[id]='work';render();
-  try{const v=await ask(id,extra);if(!v||typeof v!=='object')throw {message:'The answer was empty. Try again.'};state.pack[id]=v;status[id]='';if(id==='games')G={t:''};snap()}
+  try{const v=await ask(id,extra);if(!v||typeof v!=='object')throw {message:'The answer was empty. Try again.'};state.pack[id]=v;status[id]='';if(id==='games')G={t:''};snap();if(extra||!busy)autoSave()}
   catch(e){status[id]=state.pack[id]&&extra?'':'err';status[id+'Msg']=e?.message||'Something went wrong.';status[id+'Code']=e?.code||'';if(e?.code==='not_granted')toast('Claude access was not allowed, so nothing was generated.');else toast((SECS.find(s=>s.id===id).name)+': '+(e?.message||'something went wrong'))}
   render();
 }
@@ -812,11 +832,12 @@ async function generate(){
   if(!ids.length){toast('Tick at least one thing to make.');return}
   busy=true;$('#go').disabled=true;$('#go').textContent='Generating…';
   if(state.isSample){state.pack={};state.isSample=false}
+  state.packId='p'+Date.now().toString(36);
   ids.forEach(id=>{delete state.pack[id];status[id]='work'});
   if(!ids.includes(state.tab))state.tab=ids[0];state.slide=0;
   render();
   await Promise.all(ids.map(id=>run(id)));
-  busy=false;$('#go').disabled=false;$('#go').textContent='Generate lesson pack';
+  busy=false;$('#go').disabled=false;$('#go').textContent='Generate lesson pack';autoSave();
   const ok=ids.filter(id=>state.pack[id]).length;toast(ok===ids.length?'Your lesson pack is ready.':`${ok} of ${ids.length} parts are ready. Use Generate on the others to try again.`);
 }
 
@@ -885,22 +906,37 @@ async function saveProfile(){
   $('#prof').hidden=true;applyProfile(true);renderProf();toast('Profile saved. Your details will fill every lesson plan.');
 }
 
-/* ---------- library (private per teacher) ---------- */
+/* ---------- library: My lessons ---------- */
 const libPath=()=>'data/users/'+uid;
+const idb={p:null,open(){return this.p??=new Promise((ok,no)=>{try{const r=indexedDB.open('darsi',1);r.onupgradeneeded=()=>r.result.createObjectStore('packs',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})},
+  async run(mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('packs',mode),r=fn(t.objectStore('packs'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}};
+let libQ='',renaming=null;
+const SUBJ_ICON=[[/islam|quran|qur|fiqh|seerah|hadith|tawheed/i,'mosque'],[/arabic|english|language|reading|writing|literacy|french/i,'book'],[/science|biology|chemistry|physics/i,'water'],[/math/i,'star'],[/history|social|qatar|citizen/i,'fort'],[/geograph|environment/i,'palm'],[/art|design/i,'sadu'],[/ict|computing|technology/i,'people']];
+const iconFor=(pk,subj)=>{const q=A(pk?.qid?.activities).find(a=>ART[a.image]);return q?.image||SUBJ_ICON.find(([r])=>r.test(subj||''))?.[1]||'star'};
+async function libRefresh(){if(db&&uid)return;try{savedList=(await idb.run('readonly',s=>s.getAll())||[]).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))}catch{savedList=[]}renderLibView()}
+async function libPut(rec){if(db&&uid){await db.doc(libPath()+'/'+rec.id).set(rec)}else{await idb.run('readwrite',s=>s.put(rec));await libRefresh()}}
+async function libDel(id){if(db&&uid){await db.doc(libPath()+'/'+id).delete()}else{await idb.run('readwrite',s=>s.delete(id));await libRefresh()}}
 async function initLib(){
-  try{const u=await use('user');const d=await use('db');if(!u||!d)return;uid=await u.id();if(!uid)return;db=d;loadProfile();
-    $('#libBtn').hidden=false;render();
-    db.collection(libPath()).onSnapshot(s=>{savedList=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));$('#libBtn').textContent=`My library (${savedList.length})`;if(!$('#lib').hidden)renderLib()},()=>{})
-  }catch{}
+  try{const u=await use('user');const d=await use('db');if(!u||!d){libRefresh();return}uid=await u.id();if(!uid){libRefresh();return}db=d;loadProfile();
+    db.collection(libPath()).onSnapshot(s=>{savedList=s.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.pack).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));renderLibView()},()=>{})
+  }catch{libRefresh()}
 }
-async function savePack(){
-  if(!db||!uid)return;
-  const t=(state.pack.plan?.title||state.title||'Untitled lesson').slice(0,120);
-  try{await db.doc(libPath()+'/p'+Date.now().toString(36)).set({title:t,subject:state.settings.subject||state.pack.plan?.subject||'',grade:state.settings.grade||'',savedAt:Date.now(),pack:JSON.stringify(state.pack),settings:JSON.stringify(state.settings)});toast('Saved to your library.')}
-  catch(e){toast('Could not save: '+(e?.message||'try again'))}
+async function autoSave(){
+  if(state.isSample||!Object.keys(state.pack).length)return;
+  if(!state.packId)state.packId='p'+Date.now().toString(36);
+  const old=savedList.find(x=>x.id===state.packId);
+  const t=(old?.renamed&&old.title)||(state.pack.plan?.title||state.pack.games?.title||state.pack.slides?.title||state.title||'Untitled lesson').slice(0,120);
+  const rec={id:state.packId,title:t,renamed:!!old?.renamed,subject:state.settings.subject||state.pack.plan?.subject||'',grade:state.settings.grade||'',savedAt:Date.now(),icon:iconFor(state.pack,state.settings.subject),parts:SECS.filter(s=>state.pack[s.id]).length,pack:JSON.stringify(state.pack),settings:JSON.stringify(state.settings)};
+  try{await libPut(rec)}catch{toast('This lesson could not be saved to My lessons.')}
 }
-function renderLib(){
-  $('#lib').innerHTML=`<h2>My library <button class="tb" data-act="closeLib">Close</button></h2><p class="note">Only you can see the packs saved here.</p>${savedList.length?savedList.map(x=>`<div class="li"><b>${esc(x.title)}</b><small>${esc([x.subject,x.grade,new Date(x.savedAt).toLocaleDateString()].filter(Boolean).join(' · '))}</small><div><button class="tb pri" data-open="${esc(x.id)}">Open</button><button class="tb" data-del="${esc(x.id)}">Delete</button></div></div>`).join(''):'<p>No saved packs yet. Generate one and press Save to library.</p>'}`;
+function showView(v){state.view=v;$('#libView').hidden=v!=='lib';$('#appView').hidden=v==='lib';$('#libBtn').textContent=v==='lib'?'Back to lesson':'My lessons';if(v==='lib')renderLibView();scrollTo(0,0)}
+function renderLibView(){
+  if(state.view!=='lib')return;
+  const q=libQ.toLowerCase(),list=savedList.filter(x=>!q||[x.title,x.subject,x.grade].join(' ').toLowerCase().includes(q));
+  const fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  $('#libGrid').innerHTML=`<button class="lnew" data-act="newLesson"><div><span>+</span>New lesson</div></button>`+list.map(x=>{const id=esc(x.id);return renaming===x.id?`<div class="lcard"><form class="lren" data-ren="${id}"><input type="text" id="renIn" value="${esc(x.title)}" aria-label="Lesson name"><button class="tb pri" type="submit">Save</button></form></div>`:`<div class="lcard"><button class="lopen" data-open="${id}"><div class="lic">${ART[x.icon]||ART.star}</div><b dir="auto">${esc(x.title)}</b><small>${esc(fmt(x.savedAt))} · ${esc([x.subject,x.grade].filter(Boolean).join(' · '))}${x.parts?` · ${x.parts} parts`:''}</small></button><div class="lmenu"><button class="tb" data-rename="${id}">Rename</button><button class="tb" data-del="${id}">Delete</button></div></div>`}).join('');
+  $('#libNote').textContent=savedList.length?(db&&uid?'Saved privately to your account.':'Saved in this browser. Online accounts will keep them on every device.'):'Lessons you generate are saved here automatically.';
+  if(renaming)setTimeout(()=>{const i=$('#renIn');i?.focus();i?.select()},0);
 }
 
 /* ---------- form state ---------- */
@@ -923,10 +959,12 @@ document.addEventListener('click',async e=>{
   if(t.dataset.t){state.tab=t.dataset.t;state.slide=0;G={t:''};render();snap();return}
   if(t.dataset.lv){state.level=t.dataset.lv;render();return}
   if(t.dataset.go){goSlide(+t.dataset.go);return}
-  if(t.dataset.open){const x=savedList.find(y=>y.id===t.dataset.open);if(x){try{state.pack=JSON.parse(x.pack);state.settings={...state.settings,...JSON.parse(x.settings||'{}')};state.title=x.title;state.isSample=false;status={};fillForm();$('#lib').hidden=true;render();snap()}catch{toast('That pack could not be opened.')}}return}
-  if(t.dataset.del){if(t.dataset.sure){try{await db.doc(libPath()+'/'+t.dataset.del).delete();toast('Deleted.')}catch{toast('Could not delete.')}}else{t.dataset.sure=1;t.textContent='Tap again to delete'}return}
+  if(t.dataset.open){const x=savedList.find(y=>y.id===t.dataset.open);if(x){try{state.pack=JSON.parse(x.pack);state.settings={...state.settings,...JSON.parse(x.settings||'{}')};state.title=x.title;state.packId=x.id;state.isSample=false;status={};G={t:''};state.tab='plan';fillForm();showView('app');render();snap()}catch{toast('That lesson could not be opened.')}}return}
+  if(t.dataset.del){if(t.dataset.sure){try{await libDel(t.dataset.del);if(state.packId===t.dataset.del)state.packId=null;toast('Lesson deleted.')}catch{toast('Could not delete.')}}else{t.dataset.sure=1;t.textContent='Tap again to delete'}return}
+  if(t.dataset.rename){renaming=t.dataset.rename;renderLibView();return}
   const a=t.dataset.act;
-  if(a==='dl')download();else if(a==='copy')copy();else if(a==='save')savePack();
+  if(a==='dl')download();else if(a==='copy')copy();
+  else if(a==='newLesson'){state.packId=null;state.pack=JSON.parse(JSON.stringify(SAMPLE));state.isSample=true;state.title='';state.text='';images=[];$('#files').innerHTML='';status={};G={t:''};state.tab='plan';fillForm();showView('app');render();$('#title').focus()}
   else if(a==='prev')goSlide(state.slide-1);else if(a==='next')goSlide(state.slide+1);
   else if(a==='one'){readForm();if(!state.text.trim()&&!images.length){toast('Add your lesson first.');return}if(state.isSample){state.pack={};state.isSample=false}run(state.tab)}
   else if(a==='closeLib')$('#lib').hidden=true;
@@ -936,7 +974,8 @@ document.addEventListener('click',async e=>{
   else if(a==='rmrow'){t.closest('.prow').remove()}
   else if(a==='rmtpl')removeTemplate();
 });
-$('#libBtn').onclick=()=>{const l=$('#lib');l.hidden=!l.hidden;$('#prof').hidden=true;if(!l.hidden)renderLib()};
+$('#libBtn').onclick=()=>{$('#prof').hidden=true;showView(state.view==='lib'?'app':'lib')};
+$('#libQ').oninput=e=>{libQ=e.target.value;renderLibView()};
 $('#profBtn').onclick=()=>{$('#prof').hidden?openProf():$('#prof').hidden=true};
 $('#go').onclick=generate;
 $('#tplFile').onchange=e=>{const f=e.target.files[0];if(f)pickTemplate(f);e.target.value=''};
@@ -948,7 +987,8 @@ const dz=$('#drop');
 dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 document.addEventListener('change',e=>{if(e.target.id==='showAns'){state.answers=e.target.checked;render()}else if(e.target.closest('.in'))readForm()});
 document.addEventListener('input',e=>{if(e.target.closest('.in'))readForm()});
-document.addEventListener('submit',e=>{if(e.target.id==='scrForm'){e.preventDefault();const w=G.ws?.[G.i];if(!w)return;const v=$('#scrIn').value.trim().toLowerCase().replace(/\s+/g,' '),ans=String(w.word).trim().toLowerCase().replace(/\s+/g,' ');if(v===ans){G.ok=true;G.score++}else G.ok=false;render();setTimeout(()=>$('#scrIn')?.focus(),0);return}
+document.addEventListener('submit',async e=>{if(e.target.dataset?.ren){e.preventDefault();const x=savedList.find(y=>y.id===e.target.dataset.ren),v=$('#renIn').value.trim();renaming=null;if(x&&v){try{await libPut({...x,title:v.slice(0,120),renamed:true})}catch{toast('Could not rename.')}}renderLibView();return}
+  if(e.target.id==='scrForm'){e.preventDefault();const w=G.ws?.[G.i];if(!w)return;const v=$('#scrIn').value.trim().toLowerCase().replace(/\s+/g,' '),ans=String(w.word).trim().toLowerCase().replace(/\s+/g,' ');if(v===ans){G.ok=true;G.score++}else G.ok=false;render();setTimeout(()=>$('#scrIn')?.focus(),0);return}
   if(e.target.id==='profForm'){e.preventDefault();saveProfile();return}if(e.target.id!=='refine')return;e.preventDefault();const q=$('#ask').value.trim();if(!q)return;const id=state.tab;if(state.isSample){toast('Generate your own pack first, then ask for changes.');return}readForm();run(id,`\n\nHere is the current version:\n${JSON.stringify(state.pack[id])}\n\nThe teacher wants this change: "${q}". Return the complete revised JSON in exactly the same shape.`)});
 document.addEventListener('keydown',e=>{if(state.tab!=='slides'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')goSlide(state.slide+1);if(e.key==='ArrowLeft')goSlide(state.slide-1)});
 addEventListener('claude:export',e=>{const d=state.pack[state.tab];if(d)e.detail.setRows?.('#panel',toText(blocks(state.tab,d)).split('\n').filter(Boolean).map(l=>({Text:l})))});
@@ -967,7 +1007,7 @@ function start(saved){
   if(saved&&saved.pack)state={...state,...saved};
   else{const s=store.get('darsi.settings');if(s)state.settings=s}
   if(!state.settings.curr)state.settings.curr='Qatar national curriculum (MOEHE)';
-  fillForm();readForm();render();if(inClaude){initLib();setTimeout(()=>{if(!uid)loadProfile()},4000)}else loadProfile();getTemplate().then(t=>{if(t&&state.tab==='plan')render()});
+  fillForm();readForm();render();if(inClaude){initLib();setTimeout(()=>{if(!uid)loadProfile()},4000)}else{loadProfile();libRefresh().then(()=>{if(savedList.length&&!saved?.pack)showView('lib')})}getTemplate().then(t=>{if(t&&state.tab==='plan')render()});
 }
 {const c=CL();c?.hot?.ready?c.hot.ready(d=>start(d)):start(c?.hot?.data)}
 }
