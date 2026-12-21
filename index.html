@@ -33,14 +33,16 @@ header h1 span{font-weight:400;opacity:.75;font-size:.55em;display:block;letter-
 header .hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .hbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:10px 16px;min-height:44px}
 .hbtn:hover{background:rgba(255,255,255,.22)}
+.hbtn.on{background:#fff;color:#8a1538;border-color:#fff;font-weight:600}
 .nd{background:#fff;color:var(--m);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 </style>
 <header>
   <div class="flag" aria-hidden="true"><svg viewBox="0 0 22 180" preserveAspectRatio="none"><polygon fill="#8a1538" points="22,0 0,0 22,10 0,20 22,30 0,40 22,50 0,60 22,70 0,80 22,90 0,100 22,110 0,120 22,130 0,140 22,150 0,160 22,170 0,180 22,180"/></svg></div>
   <div class="hd">
-    <h1>Darsi <span>Upload a lesson. Get the whole pack.</span></h1>
+    <h1><a href="./" id="homeLink" style="color:inherit;text-decoration:none">Darsi</a> <span>Upload a lesson. Get the whole pack.</span></h1>
     <div class="hr">
       <span class="nd" id="nd" hidden>Happy Qatar National Day</span>
+      <button class="hbtn" id="homeBtn">Home</button>
       <button class="hbtn" id="planBtn" hidden>My plan</button>
       <button class="hbtn" id="admBtn" hidden>Admin</button>
       <button class="hbtn" id="profBtn">My profile</button>
@@ -1089,7 +1091,7 @@ async function autoSave(){
   const rec={id:state.packId,title:t,renamed:!!old?.renamed,subject:state.settings.subject||state.pack.plan?.subject||'',grade:state.settings.grade||'',savedAt:Date.now(),icon:iconFor(state.pack,state.settings.subject),parts:SECS.filter(s=>state.pack[s.id]).length,pack:JSON.stringify(state.pack),settings:JSON.stringify(state.settings)};
   try{await libPut(rec)}catch{toast('This lesson could not be saved to My lessons.')}
 }
-function showView(v){state.view=v;for(const [k,id] of [['lib','#libView'],['app','#appView'],['plan','#planView'],['admin','#adminView'],['auth','#authView']])$(id).hidden=v!==k;$('#libBtn').textContent=v==='lib'?'Back to lesson':'My lessons';if(v==='lib')renderLibView();if(v==='plan')renderPlan();if(v==='admin')renderAdmin();scrollTo(0,0)}
+function showView(v){state.view=v;for(const [k,id] of [['lib','#libView'],['app','#appView'],['plan','#planView'],['admin','#adminView'],['auth','#authView']])$(id).hidden=v!==k;$('#prof').hidden=true;for(const [k,b] of [['app','#homeBtn'],['lib','#libBtn'],['plan','#planBtn'],['admin','#admBtn']])$(b)?.classList.toggle('on',v===k);if(v==='lib')renderLibView();if(v==='plan')renderPlan();if(v==='admin')renderAdmin();scrollTo(0,0)}
 function renderLibView(){
   if(state.view!=='lib')return;
   const q=libQ.toLowerCase(),list=savedList.filter(x=>!q||[x.title,x.subject,x.grade].join(' ').toLowerCase().includes(q));
@@ -1146,10 +1148,12 @@ document.addEventListener('click',async e=>{
   else if(a==='rmPhoto'&&picker){setPhoto(picker.i,null);picker=null;render()}
   else if(a==='upPhoto')$('#photoFile').click();
 });
-$('#libBtn').onclick=()=>{$('#prof').hidden=true;showView(state.view==='lib'?'app':'lib')};
+$('#libBtn').onclick=()=>showView('lib');
+$('#homeBtn').onclick=()=>showView('app');
+$('#homeLink').onclick=e=>{if(state.view==='auth')return;e.preventDefault();showView('app')};
 $('#libQ').oninput=e=>{libQ=e.target.value;renderLibView()};
-$('#planBtn').onclick=()=>{planPick=null;showView(state.view==='plan'?'app':'plan')};
-$('#admBtn').onclick=()=>showView(state.view==='admin'?'app':'admin');
+$('#planBtn').onclick=()=>{planPick=null;showView('plan')};
+$('#admBtn').onclick=()=>showView('admin');
 $('#outBtn').onclick=async()=>{try{await sb.auth.signOut()}catch{}location.reload()};
 $('#profBtn').onclick=()=>{$('#prof').hidden?openProf():$('#prof').hidden=true};
 $('#go').onclick=generate;
@@ -1199,7 +1203,7 @@ async function sbInit(){
   if(session&&!/type=recovery/.test(location.hash))await afterLogin(session.user);else if(!session)showAuth('in');
 }
 function showAuth(m){
-  authMode=m;showView('auth');['#planBtn','#admBtn','#outBtn','#profBtn','#libBtn'].forEach(s=>$(s).hidden=true);
+  authMode=m;showView('auth');['#homeBtn','#planBtn','#admBtn','#outBtn','#profBtn','#libBtn'].forEach(s=>$(s).hidden=true);
   const T={in:['Sign in','Welcome back to Darsi.','Sign in'],up:['Create your account','Your first lesson pack is free.','Create account'],forgot:['Reset your password','We\'ll email you a link to choose a new password.','Send reset link'],reset:['Choose a new password','Use at least 8 characters.','Save new password'],check:['Check your email','We sent you a link. Open it on this device, then come back here.','']}[m];
   $('#authTitle').textContent=T[0];$('#authSub').textContent=T[1];$('#authGo').textContent=T[2];$('#authGo').hidden=m==='check';
   $('#aName').hidden=m!=='up';$('#aMail').hidden=m==='reset'||m==='check';$('#aPass').hidden=m==='forgot'||m==='check';
@@ -1226,7 +1230,7 @@ async function afterLogin(user){
   tplBuf=null;tplSrc='';
   payInfo=(await sb.from('settings').select('value').eq('key','payment').maybeSingle()).data?.value||{};
   await loadSub();
-  ['#planBtn','#outBtn','#profBtn','#libBtn'].forEach(s=>$(s).hidden=false);$('#admBtn').hidden=!isAdm;
+  ['#homeBtn','#planBtn','#outBtn','#profBtn','#libBtn'].forEach(s=>$(s).hidden=false);$('#admBtn').hidden=!isAdm;
   applyProfile(false);renderProf();await libRefresh();
   showView(savedList.length?'lib':'app');
   if(!profile||!myRow.country||!myRow.school_id||!myRow.phone)openProf();
