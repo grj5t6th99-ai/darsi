@@ -234,3 +234,11 @@ create policy "slips read" on storage.objects for select to authenticated using 
 
 -- ---------- starting data ----------
 insert into public.schools (name, country) values ('Hartford American School', 'Qatar') on conflict do nothing;
+
+-- ---------- table access for signed-in users (row security still applies) ----------
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+grant execute on all functions in schema public to authenticated, service_role;
+revoke all on all tables in schema public from anon;

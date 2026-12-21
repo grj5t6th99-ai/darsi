@@ -1013,7 +1013,17 @@ async function loadProfile(){
   applyProfile(false);renderProf();
   if(!profile&&!store.get('darsi.profAsked')){store.set('darsi.profAsked',1);openProf()}
 }
+const NATIONAL={'Qatar':['Qatar national curriculum (MOEHE)'],'United Arab Emirates':['UAE national curriculum (Ministry of Education)','UAE MoE curriculum with KHDA / ADEK requirements'],'Saudi Arabia':['Saudi national curriculum (Ministry of Education)'],'Kuwait':['Kuwait national curriculum (Ministry of Education)'],'Bahrain':['Bahrain national curriculum (Ministry of Education)'],'Oman':['Oman national curriculum (Ministry of Education)']};
+const INTL=['British (Cambridge / National Curriculum)','American (Common Core / NGSS)','IB (PYP / MYP / DP)','Indian (CBSE)','Indian (ICSE / CISCE)','Pakistani (Federal Board)','Filipino (DepEd K to 12)','French (Programme national)','Other / school\'s own'];
+function currOptions(country,cur){
+  const nat=country&&NATIONAL[country]?NATIONAL[country]:Object.values(NATIONAL).flat();
+  if(cur&&!nat.includes(cur)&&Object.values(NATIONAL).flat().includes(cur))cur='';
+  const all=[...nat,...INTL];if(cur&&!all.includes(cur))all.unshift(cur);
+  const v=cur&&all.includes(cur)?cur:all[0];
+  return `<optgroup label="${country&&NATIONAL[country]?esc(country)+' national':'National curricula'}">${nat.map(c=>`<option${c===v?' selected':''}>${esc(c)}</option>`).join('')}</optgroup><optgroup label="International">${INTL.map(c=>`<option${c===v?' selected':''}>${esc(c)}</option>`).join('')}</optgroup>${cur&&!nat.includes(cur)&&!INTL.includes(cur)?`<option selected>${esc(cur)}</option>`:''}`;
+}
 function applyProfile(force){
+  {const cur=(force&&profile?.curr)||$('#curr').value||profile?.curr;$('#curr').innerHTML=currOptions(profile?.country||(LIVE?myRow?.country:''),cur)}
   const P=profile;$('#subjects').innerHTML=[...new Set([...A(P?.subjects).map(x=>x.name).filter(Boolean),'Science','Mathematics','English','Arabic','Islamic Studies','Social Studies','Qatar History','ICT / Computing','Art','Physical Education','Biology','Chemistry','Physics','Geography'])].map(x=>`<option value="${esc(x)}">`).join('');
   if(P&&force){const f=A(P.subjects)[0];if(f?.name)$('#subject').value=f.name;if(A(P.grades).length)$('#grade').value=P.grades[0];for(const [k,id] of [['duration','#duration'],['lang','#lang'],['curr','#curr']])if(P[k])$(id).value=P[k]}
   readForm();render();
@@ -1034,12 +1044,12 @@ async function openProf(){await getTemplate();
   ${LIVE?`<label for="pCountry">Country</label><select id="pCountry"><option value="">Choose your country</option>${GCC.map(c=>`<option${(myRow?.country||'')===c?' selected':''}>${c}</option>`).join('')}</select>
   <label for="pSchoolSel">School</label><select id="pSchoolSel">${await schoolOptions(myRow?.country,myRow?.school_id)}</select>
   <div id="pSchoolNewBox" hidden><label for="pSchoolNew">School name</label><input type="text" id="pSchoolNew" placeholder="Full school name"></div>
-  <label for="pPhone">Mobile number <span style="color:var(--mut);font-weight:400">(optional, for payment questions)</span></label><input type="tel" id="pPhone" value="${esc(myRow?.phone||'')}" autocomplete="tel">`:`<label for="pSchool">School</label><input type="text" id="pSchool" value="${esc(P.school)}" placeholder="e.g. Hartford American School">`}
+  <label for="pPhone">Mobile number</label><input type="tel" id="pPhone" value="${esc(myRow?.phone||'')}" autocomplete="tel" placeholder="e.g. +974 5555 1234" required>`:`<label for="pSchool">School</label><input type="text" id="pSchool" value="${esc(P.school)}" placeholder="e.g. Hartford American School">`}
   <label>Subjects you teach and their main textbook</label><div id="pSubs">${(A(P.subjects).length?P.subjects:[{name:'',book:''}]).map(row).join('')}</div>
   <button type="button" class="tb" data-act="addrow" style="margin-top:8px">Add subject</button>
   <label>Grades you teach</label><div class="gchk">${GRADES.map(g=>`<label><input type="checkbox" value="${g}" ${A(P.grades).includes(g)?'checked':''}>${g}</label>`).join('')}</div>
   <div class="row"><div><label for="pDur">Usual lesson length</label><select id="pDur">${sel('#duration',P.duration||'40')}</select></div><div><label for="pLang">Language</label><select id="pLang">${sel('#lang',P.lang||'en')}</select></div></div>
-  <label for="pCurr">Curriculum</label><select id="pCurr">${sel('#curr',P.curr||$('#curr').value)}</select>
+  <label for="pCurr">Curriculum</label><select id="pCurr">${currOptions(LIVE?myRow?.country:'',P.curr||$('#curr').value)}</select>
   <label>School lesson plan template <span style="color:var(--mut);font-weight:400">(optional)</span></label>
   ${LIVE?`<p class="note" style="margin-top:0">${mySchool?.template_path?'Your school\'s template is on file and fills every lesson plan.':mySchool?'No template for '+esc(mySchool.name)+' yet. Add your school\'s Word file once and every teacher at your school will get it; until then Darsi uses its standard Daily Lesson Plan layout.':'Choose your school and save first.'}</p>${mySchool&&!mySchool.template_path?'<div class="kb"><button type="button" class="tb" data-act="tpl">Add school template (.docx)</button></div>':''}`:`<p class="note" style="margin-top:0">${tplSrc?'Using: '+esc(tplSrc):'Not added. Plans use the standard Daily Lesson Plan layout. Add your school\'s Word file to include its logos.'}</p>
   <div class="kb"><button type="button" class="tb" data-act="tpl">${tplSrc?'Replace template':'Add template (.docx)'}</button>${tplSrc?'<button type="button" class="tb" data-act="rmtpl">Remove</button>':''}</div>`}
@@ -1145,7 +1155,7 @@ $('#profBtn').onclick=()=>{$('#prof').hidden?openProf():$('#prof').hidden=true};
 $('#go').onclick=generate;
 $('#slipFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)requestPlan(f)};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(a){e.preventDefault();showAuth(a.dataset.auth)}});
-document.addEventListener('change',async e=>{if(e.target.id==='pCountry'){$('#pSchoolSel').innerHTML=await schoolOptions(e.target.value,'');$('#pSchoolNewBox').hidden=true}if(e.target.id==='pSchoolSel')$('#pSchoolNewBox').hidden=e.target.value!=='new'});
+document.addEventListener('change',async e=>{if(e.target.id==='pCountry'){const cv=$('#pCurr').value,nat=Object.values(NATIONAL).flat().includes(cv);$('#pCurr').innerHTML=currOptions(e.target.value,nat?'':cv);$('#pSchoolSel').innerHTML=await schoolOptions(e.target.value,'');$('#pSchoolNewBox').hidden=true}if(e.target.id==='pSchoolSel')$('#pSchoolNewBox').hidden=e.target.value!=='new'});
 $('#photoFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!picker)return;try{const r=await shrinkImage(f);setPhoto(picker.i,{url:r.url,w:r.w,h:r.h,credit:'',title:f.name});toast('Photo added to slide '+(picker.i+1)+'.');picker=null;render()}catch(err){toast(err.message)}};
 $('#tplFile').onchange=e=>{const f=e.target.files[0];if(f)pickTemplate(f);e.target.value=''};
 $('#pickBtn').onclick=()=>$('#file').click();
@@ -1219,7 +1229,7 @@ async function afterLogin(user){
   ['#planBtn','#outBtn','#profBtn','#libBtn'].forEach(s=>$(s).hidden=false);$('#admBtn').hidden=!isAdm;
   applyProfile(false);renderProf();await libRefresh();
   showView(savedList.length?'lib':'app');
-  if(!profile||!myRow.country||!myRow.school_id)openProf();
+  if(!profile||!myRow.country||!myRow.school_id||!myRow.phone)openProf();
 }
 async function loadSub(){
   if(!sb||!me)return;
@@ -1245,7 +1255,7 @@ function renderPlan(){
   const st=isAdm?'<div class="stat ok"><b>Admin account.</b> You can always generate.</div>':s.active?`<div class="stat ok"><b>Your plan is active until ${esc(fmtD(s.active.ends_at))}.</b> You can renew early; the new months are added after this date.</div>`:s.pending?`<div class="stat"><b>We're checking your payment</b> (${esc(s.pending.months)} months, QAR ${esc(s.pending.amount_qar)}). Your plan starts as soon as it's confirmed, usually within one working day.</div>`:s.freeUsed?'<div class="stat"><b>Your free lesson pack has been used.</b> Choose a plan below to keep creating lessons.</div>':'<div class="stat ok"><b>You have 1 free lesson pack.</b> Try Darsi first, then choose a plan.</div>';
   const cards=PLANS.map(([m,pm])=>`<button class="pc${planPick===m?' on':''}" data-plan="${m}"><b>${m} months</b><div class="pr">QAR ${pm}<small> / month</small></div><small>QAR ${m*pm} in total${m===6?' · save QAR 30':m===12?' · save QAR 120':''}</small></button>`).join('');
   const amt=planPick?planPick*PLANS.find(x=>x[0]===planPick)[1]:0;
-  const det=payMethod==='fawran'?[['Pay to',P.company],['Fawran number',P.fawran||'Ask us at '+(P.email||'hello@unityfacilities.qa')]]:[['Account name',P.account_name||P.company],['Bank',P.bank],['IBAN',P.iban]];
+  const det=payMethod==='fawran'?[['Pay to',P.company],['Fawran to',P.fawran||'Ask us at '+(P.email||'hello@unityfacilities.qa')]]:[['Account name',P.account_name||P.company],['Bank',P.bank],['IBAN',P.iban]];
   const pay=planPick?`<div class="paybox"><h3>Pay QAR ${amt} for ${planPick} months</h3>
     <div class="atabs"><button class="tb${payMethod==='fawran'?' pri':''}" data-pm="fawran">Fawran</button><button class="tb${payMethod==='bank'?' pri':''}" data-pm="bank">Bank transfer</button></div>
     <dl>${det.filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}<dt>Amount</dt><dd>QAR ${amt}</dd><dt>Your reference</dt><dd>${esc(ref)}</dd></dl>
@@ -1315,10 +1325,11 @@ async function liveUploadTemplate(buf,name,schoolId){
 async function liveSaveProfile(P){
   let sid=$('#pSchoolSel')?.value||'';const newName=$('#pSchoolNew')?.value.trim(),country=$('#pCountry').value;
   if(!country)throw {message:'Choose your country.'};
+  const phone=$('#pPhone').value.trim();if(phone.replace(/\D/g,'').length<8||!/^\+?[\d\s()-]+$/.test(phone))throw {message:'Add your mobile number, for example +974 5555 1234.'};
   if(sid==='new'){if(!newName)throw {message:'Type your school name.'};const ins=await sb.from('schools').insert({name:newName,country,created_by:me.id}).select().maybeSingle();if(ins.error){const ex=(await sb.from('schools').select('*').eq('country',country).ilike('name',newName).maybeSingle()).data;if(!ex)throw ins.error;sid=ex.id}else sid=ins.data.id}
   if(!sid)throw {message:'Choose your school.'};
-  const {error}=await sb.from('profiles').update({full_name:P.name,phone:$('#pPhone').value.trim(),country,school_id:sid,data:{name:P.name,subjects:P.subjects,grades:P.grades,duration:P.duration,lang:P.lang,curr:P.curr}}).eq('id',me.id);if(error)throw error;
-  myRow={...myRow,country,school_id:sid,phone:$('#pPhone').value.trim()};
+  const {error}=await sb.from('profiles').update({full_name:P.name,phone,country,school_id:sid,data:{name:P.name,subjects:P.subjects,grades:P.grades,duration:P.duration,lang:P.lang,curr:P.curr}}).eq('id',me.id);if(error)throw error;
+  myRow={...myRow,country,school_id:sid,phone};
   mySchool=(await sb.from('schools').select('*').eq('id',sid).maybeSingle()).data;tplBuf=null;tplSrc='';
   P.school=mySchool?.name||'';P.country=country;P.schoolId=sid;
 }
