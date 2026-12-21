@@ -166,6 +166,7 @@ AR = {
 "Support worksheet":"ورقة عمل الدعم","Core worksheet":"ورقة العمل الأساسية","Challenge worksheet":"ورقة عمل التحدي",
 "Name: ______________________   Class: ________   Date: ____________":"الاسم: ______________________   الصف: ________   التاريخ: ____________",
 "Memory Match: cut out the cards":"لعبة الذاكرة: قصّ البطاقات","Word":"الكلمة","Meaning":"المعنى","Learning resources":"مصادر التعلم",
+"Teacher's name":"اسم المعلم","Teacher's Name":"اسم المعلم",
 # kids/grades
 "KG1":"الروضة 1","KG2":"الروضة 2",
 }
