@@ -1500,9 +1500,10 @@ function trText(n){
   const en=n.nodeValue;n.__en=en;
   const v=trKey(en);if(v==null){n.__tr=undefined;return}
   if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',en.trim());
+  if(p.closest('#panel'))for(let x=p.closest('[dir=auto]');x&&x.closest('#panel');x=x.parentElement?.closest('[dir=auto]'))x.setAttribute('dir',getComputedStyle(x).direction);
   const out=en.replace(en.trim(),v);n.__tr=out;n.nodeValue=out;
 }
-function trAttrs(el){if(el.closest(I18N_SKIP))return;el.__enA=el.__enA||{};for(const a of I18N_ATTR){const cur=el.getAttribute(a);if(cur==null)continue;if(el.__enA['t_'+a]===cur)continue;const v=trKey(cur);el.__enA[a]=cur;if(v!=null){el.__enA['t_'+a]=v;el.setAttribute(a,v)}}}
+function trAttrs(el){if(el.closest('script,style,svg,.face,[data-noi18n],#vbox'))return;el.__enA=el.__enA||{};for(const a of I18N_ATTR){const cur=el.getAttribute(a);if(cur==null)continue;if(el.__enA['t_'+a]===cur)continue;const v=trKey(cur);el.__enA[a]=cur;if(v!=null){el.__enA['t_'+a]=v;el.setAttribute(a,v)}}}
 function trTree(root){
   if(UIL!=='ar'||!root)return;
   if(root.nodeType===3)return trText(root);
