@@ -1199,6 +1199,8 @@ async function sbInit(){
   try{await load(SUPA_JS)}catch{toast('Could not load the sign-in service. Check your connection and reload.');return}
   sb=window.supabase.createClient(LIVE_CFG.url,LIVE_CFG.key,{auth:{persistSession:true,detectSessionInUrl:true,autoRefreshToken:true}});
   sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')showAuth('reset');else if(ev==='SIGNED_OUT'){me=null;showAuth('in')}});
+  const hp=new URLSearchParams(location.hash.slice(1)),herr=hp.get('error_code')||hp.get('error');
+  if(herr){history.replaceState(null,'',location.pathname);setTimeout(()=>toast(herr==='otp_expired'?'That email link has already been used or has expired. If you have confirmed your email, just sign in. To reset a password, use Forgot password for a new link.':'That email link did not work. Please sign in, or ask for a new link.'),300)}
   const {data:{session}}=await sb.auth.getSession();
   if(session&&!/type=recovery/.test(location.hash))await afterLogin(session.user);else if(!session)showAuth('in');
 }
