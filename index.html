@@ -1174,7 +1174,7 @@ if(!inClaude){$('#keyBox').hidden=false;$('#aiNote').textContent='Each part appe
   $('#keyForget').onclick=()=>{try{localStorage.removeItem('darsi.key')}catch{}$('#apiKey').value='';ks();toast('Key removed from this browser.')};
 }
 /* ---------- live service: accounts, plans, admin ---------- */
-const LIVE_CFG={url:'',key:''};
+const LIVE_CFG={url:'https://zbdlvxibgwletablxmbj.supabase.co',key:'sb_publishable_TWe1ekEE2HOXWzn09zqKMg_5_cWA0rQ'};
 const LIVE=!!LIVE_CFG.url&&!inClaude;
 const SUPA_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
 const GCC=['Qatar','United Arab Emirates','Saudi Arabia','Kuwait','Bahrain','Oman'];

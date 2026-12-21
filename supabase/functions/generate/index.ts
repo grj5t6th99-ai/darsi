@@ -19,7 +19,9 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ code: "bad", message: "Use POST." }, 405);
   try {
-    const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    let secret = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+    if (!secret) { try { secret = Object.values(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}"))[0] as string || ""; } catch { /* none */ } }
+    const db = createClient(Deno.env.get("SUPABASE_URL")!, secret, { auth: { persistSession: false } });
     const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
     const { data: { user } } = await db.auth.getUser(jwt);
     if (!user) return json({ code: "auth", message: "Please sign in again." }, 401);
