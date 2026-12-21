@@ -41,8 +41,11 @@ header .hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
     <h1>Darsi <span>Upload a lesson. Get the whole pack.</span></h1>
     <div class="hr">
       <span class="nd" id="nd" hidden>Happy Qatar National Day</span>
+      <button class="hbtn" id="planBtn" hidden>My plan</button>
+      <button class="hbtn" id="admBtn" hidden>Admin</button>
       <button class="hbtn" id="profBtn">My profile</button>
       <button class="hbtn" id="libBtn">My lessons</button>
+      <button class="hbtn" id="outBtn" hidden>Sign out</button>
     </div>
   </div>
 </header>
@@ -80,6 +83,25 @@ textarea{min-height:150px;resize:vertical;line-height:1.45}
 .kb{display:flex;gap:8px;margin-top:10px}
 .kb button{flex:1}
 </style>
+<section class="authv" id="authView" hidden aria-label="Sign in">
+  <div class="authbox">
+    <h2 id="authTitle">Sign in</h2><p class="note" id="authSub"></p>
+    <form id="authForm">
+      <div id="aName"><label for="auName">Full name</label><input id="auName" type="text" autocomplete="name"></div>
+      <div id="aMail"><label for="auEmail">Email</label><input id="auEmail" type="email" autocomplete="email"></div>
+      <div id="aPass"><label for="auPass">Password</label><input id="auPass" type="password" autocomplete="current-password" minlength="8"></div>
+      <button class="go" type="submit" id="authGo">Sign in</button>
+    </form>
+    <p class="note" id="authLinks"></p>
+  </div>
+  <div class="authside">
+    <h3>Upload a lesson. Get the whole pack.</h3>
+    <ul><li>Lesson plan in your school's template</li><li>Support, Core and Challenge worksheets</li><li>PowerPoint with real photos</li><li>Qatar national identity activities</li><li>Smart board games</li></ul>
+    <p><b>Try 1 lesson pack free.</b> Then from QAR 65 a month.</p>
+  </div>
+</section>
+<section class="libv" id="planView" hidden aria-label="My plan"></section>
+<section class="libv" id="adminView" hidden aria-label="Admin"></section>
 <section class="libv" id="libView" hidden aria-label="My lessons">
   <div class="lhead"><h2>My lessons</h2><input type="search" id="libQ" placeholder="Search lessons" aria-label="Search lessons"></div>
   <div class="lgrid" id="libGrid"></div>
@@ -290,6 +312,7 @@ ul.ticks li::before{content:"✓";color:var(--teal);font-weight:700;margin-inlin
 </style>
 
 <style>
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
 </style><style id="gamecss">
 .gmenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .gcard{text-align:start;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:18px;min-height:130px;display:flex;flex-direction:column;gap:6px}
@@ -317,6 +340,19 @@ ul.ticks li::before{content:"✓";color:var(--teal);font-weight:700;margin-inlin
 .olist li::before{content:counter(o);flex:none;width:30px;height:30px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;font-weight:700}
 .olist li span{flex:1;font-size:17px}.olist li.right{border-color:#1e8e3e;background:#e6f6ea;color:#145a28}.olist li.wrong{border-color:#c0392b}
 </style><style>
+.authv{max-width:1100px;margin:0 auto;padding:40px clamp(16px,3vw,32px) 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:800px){.authv{grid-template-columns:minmax(0,1fr)}}
+.authbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}.authbox h2{font-size:30px;color:var(--mi)}
+.authbox a,.plan a{color:var(--mi);cursor:pointer;text-decoration:underline}
+.authside{padding:10px 6px}.authside h3{font-size:clamp(24px,3vw,32px);color:var(--mi);margin-bottom:12px}.authside li{margin:6px 0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.pc{border:2px solid var(--line);border-radius:18px;padding:18px;background:var(--card);text-align:start}.pc.on{border-color:var(--m)}
+.pc b{display:block;font-size:20px}.pc .pr{font-size:34px;font-weight:700;color:var(--mi);margin:6px 0}.pc small{color:var(--mut)}
+.paybox{border:2px solid var(--m);border-radius:18px;padding:18px;margin:12px 0;background:var(--bg)}
+.paybox dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:6px 12px;margin:10px 0}.paybox dt{color:var(--mut)}.paybox dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.stat{border-radius:14px;padding:14px 16px;margin:10px 0;background:color-mix(in srgb,var(--gold) 14%,var(--bg))}.stat.ok{background:color-mix(in srgb,var(--teal) 14%,var(--bg))}
+.atable{width:100%;border-collapse:collapse;font-size:15px}.atable th,.atable td{text-align:start;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.atable th{color:var(--mut);font-weight:500}
+.atabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
 .libv{max-width:1340px;margin:0 auto;padding:28px clamp(16px,3vw,32px) 60px}
 .lhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .lhead h2{font-size:clamp(26px,3.4vw,36px);color:var(--mi)}.lhead input{max-width:360px}
@@ -352,6 +388,7 @@ ul.ticks li::before{content:"✓";color:var(--teal);font-weight:700;margin-inlin
 <aside class="lib" id="prof" hidden aria-label="My profile"></aside>
 <input type="file" id="tplFile" accept=".docx" hidden>
 <input type="file" id="photoFile" accept="image/*" hidden>
+<input type="file" id="slipFile" accept="image/*,.pdf" hidden>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
@@ -724,6 +761,7 @@ async function genericTemplate(){
 }
 async function getTemplate(){
   if(tplBuf)return tplBuf;
+  if(LIVE){if(mySchool?.template_path){try{const {data,error}=await sb.storage.from('templates').download(mySchool.template_path);if(error)throw error;tplSrc=mySchool.name+' template';return tplBuf=await data.arrayBuffer()}catch{}}return null}
   try{const s=localStorage.getItem('darsi.tpl');if(s){tplSrc=localStorage.getItem('darsi.tplName')||'your school template';return tplBuf=b64ToBuf(s)}}catch{}
   return null;
 }
@@ -790,6 +828,7 @@ function removeTemplate(){tplBuf=null;tplSrc='';try{localStorage.removeItem('dar
 async function pickTemplate(f){
   try{await load(JSZIP);const buf=await f.arrayBuffer();const z=await JSZip.loadAsync(buf.slice(0));const x=z.file('word/document.xml');if(!x)throw 0;
     if(!tplOpen(await x.async('string')).ok){toast('That file doesn\'t match the Daily Lesson Plan layout, so it can\'t be filled automatically.');return}
+    if(LIVE){const sid=stplFor||mySchool?.id;if(!sid){toast('Choose your school in My profile first.');return}try{await liveUploadTemplate(buf,f.name,sid)}catch(e){toast(e?.message||'Could not save the template.');return}finally{const wasAdmin=!!stplFor;stplFor=null;if(wasAdmin){toast('Template saved for that school.');renderAdmin()}}if(sid===mySchool?.id){mySchool={...mySchool,template_path:sid+'/template.docx'};tplBuf=buf;tplSrc=mySchool.name+' template';toast('Template saved for '+mySchool.name+'. Every teacher at your school will get it.')}render();if(!$('#prof').hidden)openProf();return}
     tplBuf=buf;tplSrc=f.name;try{localStorage.setItem('darsi.tpl',bufToB64(buf));localStorage.setItem('darsi.tplName',f.name)}catch{toast('Template will be used until you close this page (this browser would not store it).')}
     toast('Template saved. Lesson plan downloads will fill it.');render();if(!$('#prof').hidden)openProf();
   }catch{toast('Could not read that Word file.')}
@@ -915,6 +954,7 @@ async function askApi(prompt){
   return parseJSON((j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join(''));
 }
 async function ask(id,extra){
+  if(LIVE)return liveAsk(ctx()+`\n\nMake the ${SECS.find(s=>s.id===id).name.toLowerCase()} as JSON in this shape:\n${SHAPES[id]}`+(extra||''),id);
   if(!inClaude){const prompt=ctx()+`\n\nMake the ${SECS.find(s=>s.id===id).name.toLowerCase()} as JSON in this shape:\n${SHAPES[id]}`+(extra||'');try{return await askApi(prompt)}catch(e){if(/Too many/.test(e?.message||'')){await new Promise(r=>setTimeout(r,8000));return askApi(prompt)}throw e}}
   const sample=await use('sample');
   if(!sample)throw {code:'unavailable',message:inClaude?'Generating isn\'t available to you in this shared Claude page. Use the Darsi website instead; it works for every teacher.':'This copy of Darsi can\'t generate yet: AI generation works in the Claude version of the app. The sample pack and its downloads work here.'};
@@ -967,6 +1007,7 @@ let profile=null;
 const profPath=()=>`data/users/${uid}/lists/profile/me`;
 const bookFor=s=>{const x=A(profile?.subjects).find(y=>y.name&&s&&y.name.trim().toLowerCase()===String(s).trim().toLowerCase());return x?.book||''};
 async function loadProfile(){
+  if(LIVE)return;
   profile=store.get('darsi.profile');
   if(db&&uid){try{const sn=await db.doc(profPath()).get();if(sn.exists){profile=JSON.parse(sn.data().json||'null');store.set('darsi.profile',profile)}}catch{}}
   applyProfile(false);renderProf();
@@ -987,25 +1028,29 @@ async function openProf(){await getTemplate();
   const row=x=>`<div class="prow"><input type="text" placeholder="Subject" value="${esc(x.name)}" list="subjects" aria-label="Subject"><input type="text" placeholder="Main textbook" value="${esc(x.book)}" aria-label="Main textbook"><button type="button" data-act="rmrow" aria-label="Remove subject">✕</button></div>`;
   const sel=(id,v)=>{const t=document.createElement('select');t.innerHTML=$(id).innerHTML;t.value=v;[...t.options].forEach(o=>o.toggleAttribute('selected',o.selected));return t.innerHTML};
   $('#prof').innerHTML=`<h2>My profile <button class="tb" data-act="closeProf">Close</button></h2>
-  <p class="note">${db&&uid?'Saved privately to your Claude account. Only you can see it.':'Saved in this browser only.'}</p>
+  <p class="note">${LIVE?'Saved to your Darsi account. '+esc(me?.email||''):db&&uid?'Saved privately to your Claude account. Only you can see it.':'Saved in this browser only.'}</p>
   <form id="profForm">
-  <label for="pName">Name on lesson plans</label><input type="text" id="pName" value="${esc(P.name)}" placeholder="e.g. Ms. Sara Ahmed" required>
-  <label for="pSchool">School</label><input type="text" id="pSchool" value="${esc(P.school)}" placeholder="e.g. Hartford American School">
+  <label for="pName">Name on lesson plans</label><input type="text" id="pName" value="${esc(P.name||(LIVE?myRow?.full_name:'')||'')}" placeholder="e.g. Ms. Sara Ahmed" required>
+  ${LIVE?`<label for="pCountry">Country</label><select id="pCountry"><option value="">Choose your country</option>${GCC.map(c=>`<option${(myRow?.country||'')===c?' selected':''}>${c}</option>`).join('')}</select>
+  <label for="pSchoolSel">School</label><select id="pSchoolSel">${await schoolOptions(myRow?.country,myRow?.school_id)}</select>
+  <div id="pSchoolNewBox" hidden><label for="pSchoolNew">School name</label><input type="text" id="pSchoolNew" placeholder="Full school name"></div>
+  <label for="pPhone">Mobile number <span style="color:var(--mut);font-weight:400">(optional, for payment questions)</span></label><input type="tel" id="pPhone" value="${esc(myRow?.phone||'')}" autocomplete="tel">`:`<label for="pSchool">School</label><input type="text" id="pSchool" value="${esc(P.school)}" placeholder="e.g. Hartford American School">`}
   <label>Subjects you teach and their main textbook</label><div id="pSubs">${(A(P.subjects).length?P.subjects:[{name:'',book:''}]).map(row).join('')}</div>
   <button type="button" class="tb" data-act="addrow" style="margin-top:8px">Add subject</button>
   <label>Grades you teach</label><div class="gchk">${GRADES.map(g=>`<label><input type="checkbox" value="${g}" ${A(P.grades).includes(g)?'checked':''}>${g}</label>`).join('')}</div>
   <div class="row"><div><label for="pDur">Usual lesson length</label><select id="pDur">${sel('#duration',P.duration||'40')}</select></div><div><label for="pLang">Language</label><select id="pLang">${sel('#lang',P.lang||'en')}</select></div></div>
   <label for="pCurr">Curriculum</label><select id="pCurr">${sel('#curr',P.curr||$('#curr').value)}</select>
   <label>School lesson plan template <span style="color:var(--mut);font-weight:400">(optional)</span></label>
-  <p class="note" style="margin-top:0">${tplSrc?'Using: '+esc(tplSrc):'Not added. Plans use the standard Daily Lesson Plan layout. Add your school\'s Word file to include its logos.'}</p>
-  <div class="kb"><button type="button" class="tb" data-act="tpl">${tplSrc?'Replace template':'Add template (.docx)'}</button>${tplSrc?'<button type="button" class="tb" data-act="rmtpl">Remove</button>':''}</div>
+  ${LIVE?`<p class="note" style="margin-top:0">${mySchool?.template_path?'Your school\'s template is on file and fills every lesson plan.':mySchool?'No template for '+esc(mySchool.name)+' yet. Add your school\'s Word file once and every teacher at your school will get it; until then Darsi uses its standard Daily Lesson Plan layout.':'Choose your school and save first.'}</p>${mySchool&&!mySchool.template_path?'<div class="kb"><button type="button" class="tb" data-act="tpl">Add school template (.docx)</button></div>':''}`:`<p class="note" style="margin-top:0">${tplSrc?'Using: '+esc(tplSrc):'Not added. Plans use the standard Daily Lesson Plan layout. Add your school\'s Word file to include its logos.'}</p>
+  <div class="kb"><button type="button" class="tb" data-act="tpl">${tplSrc?'Replace template':'Add template (.docx)'}</button>${tplSrc?'<button type="button" class="tb" data-act="rmtpl">Remove</button>':''}</div>`}
   <button class="go" type="submit">Save profile</button></form>`;
   $('#prof').hidden=false;$('#lib').hidden=true;$('#pName').focus();
 }
 async function saveProfile(){
   const subs=[...document.querySelectorAll('#pSubs .prow')].map(r=>{const i=r.querySelectorAll('input');return {name:i[0].value.trim(),book:i[1].value.trim()}}).filter(x=>x.name);
-  const P={name:$('#pName').value.trim(),school:$('#pSchool').value.trim(),subjects:subs,grades:[...document.querySelectorAll('.gchk input:checked')].map(x=>x.value),duration:$('#pDur').value,lang:$('#pLang').value,curr:$('#pCurr').value};
+  const P={name:$('#pName').value.trim(),school:LIVE?'':$('#pSchool').value.trim(),subjects:subs,grades:[...document.querySelectorAll('.gchk input:checked')].map(x=>x.value),duration:$('#pDur').value,lang:$('#pLang').value,curr:$('#pCurr').value};
   if(!P.name){toast('Add your name as it should appear on lesson plans.');return}
+  if(LIVE){try{await liveSaveProfile(P)}catch(e){toast(e?.message||'Could not save your profile.');return}profile=P;$('#prof').hidden=true;applyProfile(true);renderProf();toast('Profile saved.');return}
   profile=P;store.set('darsi.profile',P);
   if(db&&uid){try{await db.doc(profPath()).set({json:JSON.stringify(P),savedAt:Date.now()})}catch{toast('Saved on this device, but not to your account. Try again later.')}}
   $('#prof').hidden=true;applyProfile(true);renderProf();toast('Profile saved. Your details will fill every lesson plan.');
@@ -1018,9 +1063,9 @@ const idb={p:null,open(){return this.p??=new Promise((ok,no)=>{try{const r=index
 let libQ='',renaming=null;
 const SUBJ_ICON=[[/islam|quran|qur|fiqh|seerah|hadith|tawheed/i,'mosque'],[/arabic|english|language|reading|writing|literacy|french/i,'book'],[/science|biology|chemistry|physics/i,'water'],[/math/i,'star'],[/history|social|qatar|citizen/i,'fort'],[/geograph|environment/i,'palm'],[/art|design/i,'sadu'],[/ict|computing|technology/i,'people']];
 const iconFor=(pk,subj)=>{const q=A(pk?.qid?.activities).find(a=>ART[a.image]);return q?.image||SUBJ_ICON.find(([r])=>r.test(subj||''))?.[1]||'star'};
-async function libRefresh(){if(db&&uid)return;try{savedList=(await idb.run('readonly',s=>s.getAll())||[]).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))}catch{savedList=[]}renderLibView()}
-async function libPut(rec){if(db&&uid){await db.doc(libPath()+'/'+rec.id).set(rec)}else{await idb.run('readwrite',s=>s.put(rec));await libRefresh()}}
-async function libDel(id){if(db&&uid){await db.doc(libPath()+'/'+id).delete()}else{await idb.run('readwrite',s=>s.delete(id));await libRefresh()}}
+async function libRefresh(){if(LIVE){if(!sb||!me)return;const {data}=await sb.from('lessons').select('id,title,subject,grade,icon,parts,renamed,saved_at').order('saved_at',{ascending:false}).limit(500);savedList=A(data).map(x=>({...x,savedAt:Date.parse(x.saved_at)}));renderLibView();return}if(db&&uid)return;try{savedList=(await idb.run('readonly',s=>s.getAll())||[]).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))}catch{savedList=[]}renderLibView()}
+async function libPut(rec){if(LIVE){const row={id:rec.id,user_id:me.id,title:rec.title,subject:rec.subject,grade:rec.grade,icon:rec.icon,parts:rec.parts,renamed:!!rec.renamed,saved_at:new Date(rec.savedAt||Date.now()).toISOString()};if(rec.pack){row.pack=JSON.parse(rec.pack);row.settings=JSON.parse(rec.settings||'{}')}const {error}=rec.pack?await sb.from('lessons').upsert(row):await sb.from('lessons').update({title:rec.title,renamed:!!rec.renamed}).eq('id',rec.id);if(error)throw error;await libRefresh();return}if(db&&uid){await db.doc(libPath()+'/'+rec.id).set(rec)}else{await idb.run('readwrite',s=>s.put(rec));await libRefresh()}}
+async function libDel(id){if(LIVE){const {error}=await sb.from('lessons').delete().eq('id',id);if(error)throw error;await libRefresh();return}if(db&&uid){await db.doc(libPath()+'/'+id).delete()}else{await idb.run('readwrite',s=>s.delete(id));await libRefresh()}}
 async function initLib(){
   try{const u=await use('user');const d=await use('db');if(!u||!d){libRefresh();return}uid=await u.id();if(!uid){libRefresh();return}db=d;loadProfile();
     db.collection(libPath()).onSnapshot(s=>{savedList=s.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.pack).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));renderLibView()},()=>{})
@@ -1034,7 +1079,7 @@ async function autoSave(){
   const rec={id:state.packId,title:t,renamed:!!old?.renamed,subject:state.settings.subject||state.pack.plan?.subject||'',grade:state.settings.grade||'',savedAt:Date.now(),icon:iconFor(state.pack,state.settings.subject),parts:SECS.filter(s=>state.pack[s.id]).length,pack:JSON.stringify(state.pack),settings:JSON.stringify(state.settings)};
   try{await libPut(rec)}catch{toast('This lesson could not be saved to My lessons.')}
 }
-function showView(v){state.view=v;$('#libView').hidden=v!=='lib';$('#appView').hidden=v==='lib';$('#libBtn').textContent=v==='lib'?'Back to lesson':'My lessons';if(v==='lib')renderLibView();scrollTo(0,0)}
+function showView(v){state.view=v;for(const [k,id] of [['lib','#libView'],['app','#appView'],['plan','#planView'],['admin','#adminView'],['auth','#authView']])$(id).hidden=v!==k;$('#libBtn').textContent=v==='lib'?'Back to lesson':'My lessons';if(v==='lib')renderLibView();if(v==='plan')renderPlan();if(v==='admin')renderAdmin();scrollTo(0,0)}
 function renderLibView(){
   if(state.view!=='lib')return;
   const q=libQ.toLowerCase(),list=savedList.filter(x=>!q||[x.title,x.subject,x.grade].join(' ').toLowerCase().includes(q));
@@ -1064,10 +1109,13 @@ document.addEventListener('click',async e=>{
   if(t.dataset.t){state.tab=t.dataset.t;state.slide=0;G={t:''};picker=null;render();snap();return}
   if(t.dataset.photo!==undefined){const i=+t.dataset.photo,x=A(state.pack.slides?.slides)[i];picker={i,q:typeof x?.photo==='string'&&x.photo?x.photo:(x?.photo?.q||state.pack.slides?.title||state.pack.plan?.title||x?.title||''),res:null};render();$('#picker')?.scrollIntoView({behavior:'smooth',block:'nearest'});if(!inClaude&&picker.q)runPicker();return}
   if(t.dataset.pick!==undefined&&picker?.res){const r=picker.res[+t.dataset.pick];if(r){setPhoto(picker.i,{url:r.url,w:r.w,h:r.h,credit:r.credit,title:r.title,q:picker.q});toast('Photo added to slide '+(picker.i+1)+'.');picker=null;render()}return}
+  if(t.dataset.plan){planPick=+t.dataset.plan;renderPlan();$('.paybox')?.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(t.dataset.pm){payMethod=t.dataset.pm;renderPlan();return}
+  if(LIVE&&isAdm&&await adminAct(t))return;
   if(t.dataset.lv){state.level=t.dataset.lv;render();return}
   if(t.dataset.theme&&state.pack.slides){state.pack.slides={...state.pack.slides,theme:t.dataset.theme};render();snap();autoSave();return}
   if(t.dataset.go){goSlide(+t.dataset.go);return}
-  if(t.dataset.open){const x=savedList.find(y=>y.id===t.dataset.open);if(x){try{state.pack=JSON.parse(x.pack);state.settings={...state.settings,...JSON.parse(x.settings||'{}')};state.title=x.title;state.packId=x.id;state.isSample=false;status={};G={t:''};state.tab='plan';fillForm();showView('app');render();snap()}catch{toast('That lesson could not be opened.')}}return}
+  if(t.dataset.open){const x=savedList.find(y=>y.id===t.dataset.open);if(x&&LIVE&&!x.pack){const {data}=await sb.from('lessons').select('pack,settings').eq('id',x.id).maybeSingle();if(data){x.pack=JSON.stringify(data.pack);x.settings=JSON.stringify(data.settings)}}if(x){try{state.pack=JSON.parse(x.pack);state.settings={...state.settings,...JSON.parse(x.settings||'{}')};state.title=x.title;state.packId=x.id;state.isSample=false;status={};G={t:''};state.tab='plan';fillForm();showView('app');render();snap()}catch{toast('That lesson could not be opened.')}}return}
   if(t.dataset.del){if(t.dataset.sure){try{await libDel(t.dataset.del);if(state.packId===t.dataset.del)state.packId=null;toast('Lesson deleted.')}catch{toast('Could not delete.')}}else{t.dataset.sure=1;t.textContent='Tap again to delete'}return}
   if(t.dataset.rename){renaming=t.dataset.rename;renderLibView();return}
   const a=t.dataset.act;
@@ -1083,13 +1131,21 @@ document.addEventListener('click',async e=>{
   else if(a==='rmrow'){t.closest('.prow').remove()}
   else if(a==='rmtpl')removeTemplate();
   else if(a==='closePick'){picker=null;render()}
+  else if(a==='slipUp')$('#slipFile').click();
+  else if(a==='slipMail')requestPlan(null);
   else if(a==='rmPhoto'&&picker){setPhoto(picker.i,null);picker=null;render()}
   else if(a==='upPhoto')$('#photoFile').click();
 });
 $('#libBtn').onclick=()=>{$('#prof').hidden=true;showView(state.view==='lib'?'app':'lib')};
 $('#libQ').oninput=e=>{libQ=e.target.value;renderLibView()};
+$('#planBtn').onclick=()=>{planPick=null;showView(state.view==='plan'?'app':'plan')};
+$('#admBtn').onclick=()=>showView(state.view==='admin'?'app':'admin');
+$('#outBtn').onclick=async()=>{try{await sb.auth.signOut()}catch{}location.reload()};
 $('#profBtn').onclick=()=>{$('#prof').hidden?openProf():$('#prof').hidden=true};
 $('#go').onclick=generate;
+$('#slipFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)requestPlan(f)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(a){e.preventDefault();showAuth(a.dataset.auth)}});
+document.addEventListener('change',async e=>{if(e.target.id==='pCountry'){$('#pSchoolSel').innerHTML=await schoolOptions(e.target.value,'');$('#pSchoolNewBox').hidden=true}if(e.target.id==='pSchoolSel')$('#pSchoolNewBox').hidden=e.target.value!=='new'});
 $('#photoFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!picker)return;try{const r=await shrinkImage(f);setPhoto(picker.i,{url:r.url,w:r.w,h:r.h,credit:'',title:f.name});toast('Photo added to slide '+(picker.i+1)+'.');picker=null;render()}catch(err){toast(err.message)}};
 $('#tplFile').onchange=e=>{const f=e.target.files[0];if(f)pickTemplate(f);e.target.value=''};
 $('#pickBtn').onclick=()=>$('#file').click();
@@ -1100,7 +1156,9 @@ const dz=$('#drop');
 dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 document.addEventListener('change',e=>{if(e.target.id==='showAns'){state.answers=e.target.checked;render()}else if(e.target.closest('.in'))readForm()});
 document.addEventListener('input',e=>{if(e.target.closest('.in'))readForm()});
-document.addEventListener('submit',async e=>{if(e.target.id==='pform'){e.preventDefault();if(picker){picker.q=$('#pq').value.trim();if(picker.q)runPicker()}return}
+document.addEventListener('submit',async e=>{if(e.target.id==='authForm'){e.preventDefault();authSubmit();return}
+  if(e.target.id==='payForm'){e.preventDefault();const v={...payInfo};for(const k of ['company','fawran','account_name','bank','iban','email'])v[k]=$('#ps_'+k).value.trim();const {error}=await sb.from('settings').upsert({key:'payment',value:v});if(error){toast(error.message);return}payInfo=v;toast('Payment details saved.');return}
+  if(e.target.id==='pform'){e.preventDefault();if(picker){picker.q=$('#pq').value.trim();if(picker.q)runPicker()}return}
   if(e.target.dataset?.ren){e.preventDefault();const x=savedList.find(y=>y.id===e.target.dataset.ren),v=$('#renIn').value.trim();renaming=null;if(x&&v){try{await libPut({...x,title:v.slice(0,120),renamed:true})}catch{toast('Could not rename.')}}renderLibView();return}
   if(e.target.id==='scrForm'){e.preventDefault();const w=G.ws?.[G.i];if(!w)return;const v=$('#scrIn').value.trim().toLowerCase().replace(/\s+/g,' '),ans=String(w.word).trim().toLowerCase().replace(/\s+/g,' ');if(v===ans){G.ok=true;G.score++}else G.ok=false;render();setTimeout(()=>$('#scrIn')?.focus(),0);return}
   if(e.target.id==='profForm'){e.preventDefault();saveProfile();return}if(e.target.id!=='refine')return;e.preventDefault();const q=$('#ask').value.trim();if(!q)return;const id=state.tab;if(state.isSample){toast('Generate your own pack first, then ask for changes.');return}readForm();run(id,`\n\nHere is the current version:\n${JSON.stringify(state.pack[id])}\n\nThe teacher wants this change: "${q}". Return the complete revised JSON in exactly the same shape.`)});
@@ -1115,12 +1173,167 @@ if(!inClaude){$('#keyBox').hidden=false;$('#aiNote').textContent='Each part appe
   $('#keySave').onclick=()=>{const v=$('#apiKey').value.trim();if(!/^sk-ant-/.test(v)){toast('That doesn\'t look like an Anthropic key. It starts with sk-ant-');return}try{localStorage.setItem('darsi.key',v)}catch{toast('This browser blocked saving the key.')}$('#apiKey').value='';ks();toast('Key saved. You can generate now.')};
   $('#keyForget').onclick=()=>{try{localStorage.removeItem('darsi.key')}catch{}$('#apiKey').value='';ks();toast('Key removed from this browser.')};
 }
+/* ---------- live service: accounts, plans, admin ---------- */
+const LIVE_CFG={url:'',key:''};
+const LIVE=!!LIVE_CFG.url&&!inClaude;
+const SUPA_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
+const GCC=['Qatar','United Arab Emirates','Saudi Arabia','Kuwait','Bahrain','Oman'];
+const PLANS=[[3,75],[6,70],[12,65]];
+let sb=null,me=null,myRow=null,isAdm=false,mySchool=null,subState=null,payInfo={},planPick=null,payMethod='fawran',admTab='pay',admData={},authMode='in';
+const fmtD=t=>t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
+async function sbInit(){
+  try{await load(SUPA_JS)}catch{toast('Could not load the sign-in service. Check your connection and reload.');return}
+  sb=window.supabase.createClient(LIVE_CFG.url,LIVE_CFG.key,{auth:{persistSession:true,detectSessionInUrl:true,autoRefreshToken:true}});
+  sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')showAuth('reset');else if(ev==='SIGNED_OUT'){me=null;showAuth('in')}});
+  const {data:{session}}=await sb.auth.getSession();
+  if(session&&!/type=recovery/.test(location.hash))await afterLogin(session.user);else if(!session)showAuth('in');
+}
+function showAuth(m){
+  authMode=m;showView('auth');['#planBtn','#admBtn','#outBtn','#profBtn','#libBtn'].forEach(s=>$(s).hidden=true);
+  const T={in:['Sign in','Welcome back to Darsi.','Sign in'],up:['Create your account','Your first lesson pack is free.','Create account'],forgot:['Reset your password','We\'ll email you a link to choose a new password.','Send reset link'],reset:['Choose a new password','Use at least 8 characters.','Save new password'],check:['Check your email','We sent you a link. Open it on this device, then come back here.','']}[m];
+  $('#authTitle').textContent=T[0];$('#authSub').textContent=T[1];$('#authGo').textContent=T[2];$('#authGo').hidden=m==='check';
+  $('#aName').hidden=m!=='up';$('#aMail').hidden=m==='reset'||m==='check';$('#aPass').hidden=m==='forgot'||m==='check';
+  $('#auPass').autocomplete=m==='in'?'current-password':'new-password';
+  $('#authLinks').innerHTML=m==='in'?'New to Darsi? <a data-auth="up">Create an account</a> · <a data-auth="forgot">Forgot password?</a>':m==='up'?'Already have an account? <a data-auth="in">Sign in</a>':'<a data-auth="in">Back to sign in</a>';
+}
+async function authSubmit(){
+  const email=$('#auEmail').value.trim(),pass=$('#auPass').value,name=$('#auName').value.trim(),go=$('#authGo');go.disabled=true;
+  try{
+    if(authMode==='in'){const {data,error}=await sb.auth.signInWithPassword({email,password:pass});if(error)throw error;await afterLogin(data.user)}
+    else if(authMode==='up'){if(!name)throw {message:'Please enter your full name.'};if(pass.length<8)throw {message:'Use at least 8 characters for your password.'};const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session)await afterLogin(data.user);else showAuth('check')}
+    else if(authMode==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;showAuth('check')}
+    else if(authMode==='reset'){if(pass.length<8)throw {message:'Use at least 8 characters.'};const {data,error}=await sb.auth.updateUser({password:pass});if(error)throw error;history.replaceState(null,'',location.pathname);toast('Password saved.');await afterLogin(data.user)}
+  }catch(e){toast(/Invalid login/i.test(e?.message||'')?'Email or password is not right.':/Email not confirmed/i.test(e?.message||'')?'Please confirm your email first: open the link we sent you.':(e?.message||'Something went wrong.'))}
+  finally{go.disabled=false;$('#auPass').value=''}
+}
+async function afterLogin(user){
+  me=user;
+  isAdm=((await sb.from('admins').select('user_id').eq('user_id',user.id)).data||[]).length>0;
+  myRow=(await sb.from('profiles').select('*').eq('id',user.id).maybeSingle()).data||{};
+  mySchool=myRow.school_id?(await sb.from('schools').select('*').eq('id',myRow.school_id).maybeSingle()).data:null;
+  const d=myRow.data||{};
+  profile=d.name?{...d,school:mySchool?.name||'',country:myRow.country,schoolId:myRow.school_id,phone:myRow.phone}:null;
+  tplBuf=null;tplSrc='';
+  payInfo=(await sb.from('settings').select('value').eq('key','payment').maybeSingle()).data?.value||{};
+  await loadSub();
+  ['#planBtn','#outBtn','#profBtn','#libBtn'].forEach(s=>$(s).hidden=false);$('#admBtn').hidden=!isAdm;
+  applyProfile(false);renderProf();await libRefresh();
+  showView(savedList.length?'lib':'app');
+  if(!profile||!myRow.country||!myRow.school_id)openProf();
+}
+async function loadSub(){
+  if(!sb||!me)return;
+  const subs=(await sb.from('subscriptions').select('*').eq('user_id',me.id).order('requested_at',{ascending:false})).data||[];
+  const now=Date.now(),act=subs.filter(s=>s.status==='active'&&Date.parse(s.ends_at)>now).sort((a,b)=>Date.parse(b.ends_at)-Date.parse(a.ends_at))[0];
+  const {count}=await sb.from('usage').select('id',{count:'exact',head:true}).eq('user_id',me.id).eq('paid',false);
+  subState={active:act,pending:subs.find(s=>s.status==='pending'),freeUsed:(count||0)>0,list:subs};
+  $('#planBtn').textContent=act||isAdm?'My plan':subState.pending?'My plan · checking payment':'My plan · free trial';
+  const n=$('#aiNote');if(n)n.textContent=act||isAdm?`Plan active until ${fmtD(act?.ends_at)}. Each part appears as soon as it's ready.`.replace('until —','(admin)'):subState.freeUsed?'Your free lesson pack has been used. Choose a plan in My plan to keep going.':'Your first lesson pack is free. Each part appears as soon as it\'s ready.';
+}
+async function liveAsk(prompt,part){
+  const {data:{session}}=await sb.auth.getSession();if(!session){showAuth('in');throw {message:'Please sign in again.'}}
+  const imgs=[];for(const f of images.filter(f=>/^image\/(jpeg|png|gif|webp)$/.test(f.type)).slice(0,6))imgs.push({media_type:f.type,data:await toB64(f)});
+  let r;try{r=await fetch(LIVE_CFG.url+'/functions/v1/generate',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token,apikey:LIVE_CFG.key},body:JSON.stringify({prompt,images:imgs,pack_id:state.packId||'p'+Date.now().toString(36),part})})}catch{throw {message:'Could not reach Darsi. Check your internet connection.'}}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(j.code==='no_subscription'){planPick=null;showView('plan')}throw {code:j.code,message:j.message||'Server error ('+r.status+').'}}
+  if(j.stop==='max_tokens')throw {message:'The answer was too long and got cut off. Try a shorter lesson.'};
+  setTimeout(loadSub,1500);
+  return parseJSON(j.text);
+}
+function renderPlan(){
+  if(!LIVE)return;const s=subState||{},P=payInfo||{},ref=myRow?.ref_code||'';
+  const st=isAdm?'<div class="stat ok"><b>Admin account.</b> You can always generate.</div>':s.active?`<div class="stat ok"><b>Your plan is active until ${esc(fmtD(s.active.ends_at))}.</b> You can renew early; the new months are added after this date.</div>`:s.pending?`<div class="stat"><b>We're checking your payment</b> (${esc(s.pending.months)} months, QAR ${esc(s.pending.amount_qar)}). Your plan starts as soon as it's confirmed, usually within one working day.</div>`:s.freeUsed?'<div class="stat"><b>Your free lesson pack has been used.</b> Choose a plan below to keep creating lessons.</div>':'<div class="stat ok"><b>You have 1 free lesson pack.</b> Try Darsi first, then choose a plan.</div>';
+  const cards=PLANS.map(([m,pm])=>`<button class="pc${planPick===m?' on':''}" data-plan="${m}"><b>${m} months</b><div class="pr">QAR ${pm}<small> / month</small></div><small>QAR ${m*pm} in total${m===6?' · save QAR 30':m===12?' · save QAR 120':''}</small></button>`).join('');
+  const amt=planPick?planPick*PLANS.find(x=>x[0]===planPick)[1]:0;
+  const det=payMethod==='fawran'?[['Pay to',P.company],['Fawran number',P.fawran||'Ask us at '+(P.email||'hello@unityfacilities.qa')]]:[['Account name',P.account_name||P.company],['Bank',P.bank],['IBAN',P.iban]];
+  const pay=planPick?`<div class="paybox"><h3>Pay QAR ${amt} for ${planPick} months</h3>
+    <div class="atabs"><button class="tb${payMethod==='fawran'?' pri':''}" data-pm="fawran">Fawran</button><button class="tb${payMethod==='bank'?' pri':''}" data-pm="bank">Bank transfer</button></div>
+    <dl>${det.filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}<dt>Amount</dt><dd>QAR ${amt}</dd><dt>Your reference</dt><dd>${esc(ref)}</dd></dl>
+    <ol><li>Transfer exactly <b>QAR ${amt}</b> and write <b>${esc(ref)}</b> in the transfer note.</li><li>Upload the payment slip here, or email it to <b>${esc(P.email||'hello@unityfacilities.qa')}</b> with your reference.</li><li>We activate your plan as soon as we confirm the payment.</li></ol>
+    <div class="kb" style="max-width:560px"><button class="tb pri" data-act="slipUp">Upload payment slip</button><button class="tb" data-act="slipMail">I emailed the slip</button></div></div>`:'';
+  const hist=A(s.list).length?`<h3 style="margin-top:22px">My payments</h3><table class="atable stack"><thead><tr><th>Requested</th><th>Plan</th><th>Amount</th><th>Status</th><th>Valid until</th></tr></thead><tbody>${s.list.map(x=>`<tr><td>${esc(fmtD(x.requested_at))}</td><td>${esc(x.months)} months</td><td>QAR ${esc(x.amount_qar)}</td><td>${esc(x.status==='pending'?'Checking':x.status==='active'?'Active':'Not approved'+(x.note?': '+x.note:''))}</td><td>${esc(x.status==='active'?fmtD(x.ends_at):'—')}</td></tr>`).join('')}</tbody></table>`:'';
+  $('#planView').innerHTML=`<div class="lhead"><h2>My plan</h2></div>${st}<div class="plans">${cards}</div>${pay}${hist}<p class="note">Questions? Email ${esc(P.email||'hello@unityfacilities.qa')} with your reference ${esc(ref)}.</p>`;
+}
+async function requestPlan(file){
+  if(!planPick)return;const pm=PLANS.find(x=>x[0]===planPick)[1];
+  try{let slip=null;
+    if(file){if(file.size>8e6)throw {message:'That file is too big. Please use a photo or PDF under 8 MB.'};const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5);slip=`${me.id}/${Date.now()}.${ext}`;const {error}=await sb.storage.from('slips').upload(slip,file,{contentType:file.type||undefined});if(error)throw error}
+    const pend=subState?.pending;
+    if(pend&&pend.months===planPick){if(slip){const {error}=await sb.from('subscriptions').update({slip_path:slip,method:payMethod}).eq('id',pend.id);if(error)throw error}}
+    else{const {error}=await sb.from('subscriptions').insert({user_id:me.id,months:planPick,amount_qar:planPick*pm,method:payMethod,slip_path:slip});if(error)throw error}
+    toast(slip?'Slip received. We\'ll activate your plan once the payment is confirmed.':'Thanks. We\'ll activate your plan once we receive your slip by email and confirm the payment.');
+    planPick=null;await loadSub();renderPlan();
+  }catch(e){toast(e?.message||'Could not send your request.')}
+}
+async function renderAdmin(){
+  if(!LIVE||!isAdm)return;const v=$('#adminView');
+  const tabs=[['pay','Payments'],['teachers','Teachers'],['schools','Schools'],['settings','Payment details']];
+  let body='<p class="note">Loading…</p>';
+  v.innerHTML=`<div class="lhead"><h2>Admin</h2></div><div class="atabs">${tabs.map(([k,l])=>`<button class="tb${admTab===k?' pri':''}" data-adm="${k}">${l}</button>`).join('')}</div><div id="admBody">${body}</div>`;
+  try{
+    if(admTab==='pay'){
+      const subs=(await sb.from('subscriptions').select('*').order('requested_at',{ascending:false}).limit(200)).data||[];
+      const ids=[...new Set(subs.map(s=>s.user_id))],pr=ids.length?(await sb.from('profiles').select('id,full_name,email,phone,ref_code').in('id',ids)).data||[]:[];
+      const P=Object.fromEntries(pr.map(x=>[x.id,x]));admData.subs=subs;
+      const row=s=>{const t=P[s.user_id]||{};return `<tr><td>${esc(fmtD(s.requested_at))}</td><td><b>${esc(t.full_name||'')}</b><br><small>${esc(t.email||'')}${t.phone?' · '+esc(t.phone):''}</small></td><td>${esc(t.ref_code||'')}</td><td>${esc(s.months)} mo · QAR ${esc(s.amount_qar)}<br><small>${esc(s.method||'')}</small></td><td>${s.slip_path?`<button class="tb" data-slip="${esc(s.id)}">View slip</button>`:'<small>By email</small>'}</td><td>${s.status==='pending'?`<div class="kb"><button class="tb pri" data-activate="${esc(s.id)}">Activate</button><button class="tb" data-reject="${esc(s.id)}">Reject</button></div>`:esc(s.status==='active'?'Active until '+fmtD(s.ends_at):'Rejected'+(s.note?': '+s.note:''))}</td></tr>`};
+      const pend=subs.filter(s=>s.status==='pending'),done=subs.filter(s=>s.status!=='pending').slice(0,50);
+      body=`<h3>Waiting for activation (${pend.length})</h3>${pend.length?`<table class="atable stack"><thead><tr><th>Requested</th><th>Teacher</th><th>Reference</th><th>Plan</th><th>Slip</th><th>Action</th></tr></thead><tbody>${pend.map(row).join('')}</tbody></table>`:'<p class="note">Nothing waiting.</p>'}<h3 style="margin-top:22px">Recent decisions</h3>${done.length?`<table class="atable stack"><thead><tr><th>Requested</th><th>Teacher</th><th>Reference</th><th>Plan</th><th>Slip</th><th>Status</th></tr></thead><tbody>${done.map(row).join('')}</tbody></table>`:'<p class="note">None yet.</p>'}<p class="note">Check the money has arrived in the Unity Facilities account before you press Activate. Teachers who emailed their slip show "By email": match them by their reference code.</p>`;
+    }
+    if(admTab==='teachers'){
+      const t=(await sb.from('admin_teachers').select('*').order('created_at',{ascending:false}).limit(1000)).data||[];
+      const act=t.filter(x=>x.active_until&&Date.parse(x.active_until)>Date.now()).length;
+      body=`<p><b>${t.length}</b> teachers · <b>${act}</b> with an active plan</p><table class="atable stack"><thead><tr><th>Teacher</th><th>Reference</th><th>Country · School</th><th>Joined</th><th>Plan until</th><th>AI calls (30 days)</th></tr></thead><tbody>${t.map(x=>`<tr><td><b>${esc(x.full_name||'')}</b><br><small>${esc(x.email||'')}${x.phone?' · '+esc(x.phone):''}</small></td><td>${esc(x.ref_code)}</td><td>${esc([x.country,x.school].filter(Boolean).join(' · '))}</td><td>${esc(fmtD(x.created_at))}</td><td>${esc(x.active_until?fmtD(x.active_until):'Free trial')}</td><td>${esc(x.calls_30d)}</td></tr>`).join('')}</tbody></table>`;
+    }
+    if(admTab==='schools'){
+      const s=(await sb.from('schools').select('*').order('country').order('name')).data||[];admData.schools=s;
+      body=`<table class="atable stack"><thead><tr><th>School</th><th>Country</th><th>Lesson plan template</th><th></th></tr></thead><tbody>${s.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.country)}</td><td>${x.template_path?'On file':'Standard layout'}</td><td><button class="tb" data-stpl="${esc(x.id)}">${x.template_path?'Replace template':'Add template'}</button></td></tr>`).join('')}</tbody></table><p class="note">A school's template is filled automatically for every teacher who chooses that school.</p>`;
+    }
+    if(admTab==='settings'){
+      const P=payInfo||{};const f=(k,l,ph)=>`<label for="ps_${k}">${l}</label><input type="text" id="ps_${k}" value="${esc(P[k]||'')}" placeholder="${ph}">`;
+      body=`<form id="payForm" style="max-width:560px">${f('company','Company name','Unity Facilities Management & Services WLL')}${f('fawran','Fawran number or alias','Shown to teachers who pay by Fawran')}${f('account_name','Bank account name','')}${f('bank','Bank name','')}${f('iban','IBAN','QA..')}${f('email','Email for payment slips','hello@unityfacilities.qa')}<button class="go" type="submit">Save payment details</button></form><p class="note">These details are shown to teachers on the My plan page.</p>`;
+    }
+  }catch(e){body=`<p class="note">Could not load: ${esc(e?.message||'error')}</p>`}
+  if($('#admBody'))$('#admBody').innerHTML=body;
+}
+let stplFor=null;
+async function adminAct(t){
+  try{
+    if(t.dataset.adm){admTab=t.dataset.adm;renderAdmin();return true}
+    if(t.dataset.slip){const s=A(admData.subs).find(x=>x.id===t.dataset.slip);const {data,error}=await sb.storage.from('slips').createSignedUrl(s.slip_path,600);if(error)throw error;const a=document.createElement('a');a.href=data.signedUrl;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();return true}
+    if(t.dataset.activate){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Confirm: payment received';return true}const {error}=await sb.rpc('activate_subscription',{sub:t.dataset.activate});if(error)throw error;toast('Plan activated.');renderAdmin();return true}
+    if(t.dataset.reject){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Confirm reject';return true}const {error}=await sb.rpc('reject_subscription',{sub:t.dataset.reject,why:'Payment not found'});if(error)throw error;toast('Request rejected.');renderAdmin();return true}
+    if(t.dataset.stpl){stplFor=t.dataset.stpl;$('#tplFile').click();return true}
+  }catch(e){toast(e?.message||'That did not work.');return true}
+  return false;
+}
+async function liveUploadTemplate(buf,name,schoolId){
+  const path=`${schoolId}/template.docx`;
+  const {error}=await sb.storage.from('templates').upload(path,new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),{upsert:isAdm});
+  if(error)throw error;
+  const r=await sb.rpc('set_school_template',{school:schoolId,path});if(r.error)throw r.error;
+}
+async function liveSaveProfile(P){
+  let sid=$('#pSchoolSel')?.value||'';const newName=$('#pSchoolNew')?.value.trim(),country=$('#pCountry').value;
+  if(!country)throw {message:'Choose your country.'};
+  if(sid==='new'){if(!newName)throw {message:'Type your school name.'};const ins=await sb.from('schools').insert({name:newName,country,created_by:me.id}).select().maybeSingle();if(ins.error){const ex=(await sb.from('schools').select('*').eq('country',country).ilike('name',newName).maybeSingle()).data;if(!ex)throw ins.error;sid=ex.id}else sid=ins.data.id}
+  if(!sid)throw {message:'Choose your school.'};
+  const {error}=await sb.from('profiles').update({full_name:P.name,phone:$('#pPhone').value.trim(),country,school_id:sid,data:{name:P.name,subjects:P.subjects,grades:P.grades,duration:P.duration,lang:P.lang,curr:P.curr}}).eq('id',me.id);if(error)throw error;
+  myRow={...myRow,country,school_id:sid,phone:$('#pPhone').value.trim()};
+  mySchool=(await sb.from('schools').select('*').eq('id',sid).maybeSingle()).data;tplBuf=null;tplSrc='';
+  P.school=mySchool?.name||'';P.country=country;P.schoolId=sid;
+}
+async function schoolOptions(country,cur){
+  const list=country?(await sb.from('schools').select('id,name,template_path').eq('country',country).order('name')).data||[]:[];
+  return `<option value="">Choose your school</option>${list.map(s=>`<option value="${esc(s.id)}"${s.id===cur?' selected':''}>${esc(s.name)}${s.template_path?' (template on file)':''}</option>`).join('')}<option value="new">My school isn't listed</option>`;
+}
+
 $('#grade').innerHTML=GRADES.map(g=>`<option${g==='Grade 5'?' selected':''}>${g}</option>`).join('');
 const now=new Date();if(now.getMonth()===11&&now.getDate()===18)$('#nd').hidden=false;
 function start(saved){
   if(saved&&saved.pack)state={...state,...saved};
   else{const s=store.get('darsi.settings');if(s)state.settings=s}
   if(!state.settings.curr)state.settings.curr='Qatar national curriculum (MOEHE)';
+  if(LIVE){$('#keyBox').hidden=true;fillForm();readForm();render();showView('auth');sbInit();return}
   fillForm();readForm();render();if(inClaude){initLib();setTimeout(()=>{if(!uid)loadProfile()},4000)}else{loadProfile();libRefresh().then(()=>{if(savedList.length&&!saved?.pack)showView('lib')})}getTemplate().then(t=>{if(t&&state.tab==='plan')render()});
 }
 {const c=CL();c?.hot?.ready?c.hot.ready(d=>start(d)):start(c?.hot?.data)}
