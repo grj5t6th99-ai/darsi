@@ -1,5 +1,5 @@
-// Darsi: AI server function (Supabase Edge Function "generate").
-// Holds the Anthropic key, checks the teacher's subscription or free trial and the daily limit, then calls Claude.
+// Darsi / Paadam: AI server function (Supabase Edge Function "generate").
+// Holds the Anthropic keys (ANTHROPIC_API_KEY for Darsi, ANTHROPIC_API_KEY_LK for Paadam), checks the teacher's subscription or free trial and the daily limit, then calls Claude.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const DAILY_LIMIT = 60;          // AI calls per teacher per 24 hours (one lesson pack is about 5 calls)
@@ -31,6 +31,10 @@ Deno.serve(async (req) => {
     if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 200000)
       return json({ code: "bad", message: "The lesson is empty or too long." }, 400);
 
+    const prof = ((await db.from("profiles").select("edition").eq("id", user.id)).data || [])[0];
+    const edition = prof?.edition === "lk" ? "lk" : "gcc";
+    const brand = edition === "lk" ? "Paadam" : "Darsi";
+    const apiKey = (edition === "lk" && Deno.env.get("ANTHROPIC_API_KEY_LK")) || Deno.env.get("ANTHROPIC_API_KEY") || "";
     const now = new Date().toISOString();
     const isAdmin = ((await db.from("admins").select("user_id").eq("user_id", user.id)).data || []).length > 0;
     const subs = (await db.from("subscriptions").select("ends_at").eq("user_id", user.id).eq("status", "active")
@@ -55,7 +59,7 @@ Deno.serve(async (req) => {
       .map((i: any) => ({ type: "image", source: { type: "base64", media_type: i.media_type, data: i.data } }));
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": Deno.env.get("ANTHROPIC_API_KEY")!, "anthropic-version": "2023-06-01" },
+      headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: MODELS.includes(body.model) ? body.model : MODELS[0],
         max_tokens: 12000,
@@ -64,8 +68,8 @@ Deno.serve(async (req) => {
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
-      console.error("anthropic", r.status, JSON.stringify(j).slice(0, 500));
-      return json({ code: "ai", message: r.status === 429 ? "Darsi is busy right now. Please try again in a minute." : "The AI service had a problem. Please try again." }, 502);
+      console.error("anthropic", edition, r.status, JSON.stringify(j).slice(0, 500));
+      return json({ code: "ai", message: r.status === 429 ? `${brand} is busy right now. Please try again in a minute.` : "The AI service had a problem. Please try again." }, 502);
     }
     await db.from("usage").insert({ user_id: user.id, pack_id: packId, part, paid, tokens_in: j.usage?.input_tokens, tokens_out: j.usage?.output_tokens });
     const text = (j.content || []).filter((c: any) => c.type === "text").map((c: any) => c.text).join("");
