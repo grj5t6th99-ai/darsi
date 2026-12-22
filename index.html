@@ -61,6 +61,7 @@ header .hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .comp{border-inline-start:4px solid var(--gold);padding:6px 12px;margin:0 0 14px;background:var(--card);border-radius:8px}.comp p{margin:4px 0}
 body.ed-lk header .flag{width:28px;background:linear-gradient(90deg,#00534e 0 50%,#eb7400 50% 100%)}body.ed-lk header .flag svg{display:none}body.ed-lk header{border-bottom:5px solid #ffbe29}
 body.ed-lk{font-family:"Readex Pro","Noto Sans Sinhala","Noto Sans Tamil",system-ui,sans-serif}
+.hsel{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 12px;min-height:40px;font:inherit;font-size:15px}.hsel option{color:#1f1418;background:#fff}
 .hbtn.on{background:#fff;color:#8a1538;border-color:#fff;font-weight:600}
 .nd{background:#fff;color:var(--m);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 </style>
@@ -448,7 +449,7 @@ const EDITIONS={
   subjects:['Science','Mathematics','English','Arabic','Islamic Studies','Social Studies','#History','ICT / Computing','Art','Physical Education','Biology','Chemistry','Physics','Geography']},
  lk:{key:'lk',name:'Paadam',cur:'LKR',priceStyle:'total',plans:[[3,1000],[6,1500],[12,2000]],countries:['Sri Lanka'],
   live:null,
-  company:'viibe.store',email:'hello@viibe.store',phoneEx:'+94 77 123 4567',privacy:'privacy-lk.html',terms:'terms-lk.html',uiLangs:['en'],
+  company:'viibe.store',email:'hello@viibe.store',phoneEx:'+94 77 123 4567',privacy:'privacy-lk.html',terms:'terms-lk.html',uiLangs:['en','si','ta'],
   methods:[['bank','Bank transfer',[['Account name','account_name'],['Bank','bank'],['Branch','branch'],['Account number','account_no']]],['qr','LankaQR / mobile wallet',[['Pay to','company'],['LankaQR or wallet number','qr']]]],
   payFields:[['company','Business name','viibe.store'],['account_name','Bank account name',''],['bank','Bank name',''],['branch','Branch',''],['account_no','Account number',''],['qr','LankaQR merchant or wallet number (optional)','e.g. eZ Cash 077 123 4567'],['email','Email for payment slips','hello@viibe.store']],
   langs:[['en','English'],['si','Sinhala'],['ta','Tamil'],['en_si','English + Sinhala terms'],['en_ta','English + Tamil terms'],['both_si','English and Sinhala (every line)'],['both_ta','English and Tamil (every line)']],
@@ -557,8 +558,9 @@ scramble:[{word:'EVAPORATION',hint:'Liquid water becomes vapour'},{word:'CLOUD',
 order:{title:'Put the water cycle in order',steps:['The sun heats water in the sea','Water evaporates and rises as vapour','Vapour cools and condenses into clouds','Droplets join and fall as rain','Rain collects back in the sea']},
 truefalse:[{s:'Clouds are made of smoke.',answer:false,why:'Clouds are made of tiny water droplets.'},{s:'The sun gives water energy to evaporate.',answer:true,why:'Heat from the sun turns liquid water into vapour.'},{s:'Water in the water cycle gets used up.',answer:false,why:'The same water is recycled again and again.'},{s:'Qatar gets a lot of rain every year.',answer:false,why:'Qatar gets very little rain, so it desalinates seawater.'},{s:'Hail is a kind of precipitation.',answer:true,why:'Rain, hail and snow are all precipitation.'}]}};
 
-const SAMPLE_PACK=ED.key==='lk'?{}:SAMPLE;
-let state={settings:{},title:ED.key==='lk'?'':'The water cycle',text:'',pack:JSON.parse(JSON.stringify(SAMPLE_PACK)),isSample:true,tab:'plan',level:'Core',answers:false,slide:0};
+const SAMPLE_LK={"plan":{"title":"The water cycle","unit":"Water: a precious resource","subject":"Science","grade":"Grade 6","duration":40,"outcomes":["Name and describe the four stages of the water cycle","Explain how the sun's energy drives evaporation","Explain how the monsoons bring rain to Sri Lanka and why ancient kings built tanks (wewa) to store it"],"supportingResources":["Clear bowl, cling film, ice cubes and warm water","Picture cards of the four stages","Mini whiteboards"],"mainResources":"Grade 6 Science textbook: The water cycle","resources":{"smartBoard":true,"worksheet":true,"presentations":true,"dataShow":true,"photoCards":true,"manipulative":true},"strategies":["Direct Teaching","Cooperative Learning","Modeling","Hands-on Activity","Discussion"],"starter":{"minutes":5,"text":"Put a cold water bottle on the desk and let it \"sweat\". Students write a prediction on mini whiteboards: where did the drops come from?"},"objectives":[{"objective":"Name and describe the four stages of the water cycle","teacher":"Explain each stage with slides 4 to 7 and model it with the bowl experiment: warm water under cling film with ice on top.","students":{"support":"Label the diagram using the word bank.","core":"Label the four stages and add one fact for each.","challenge":"Explain in a sentence how each stage leads to the next."},"assessment":"Cold-call: what gives water the energy to evaporate?","minutes":10},{"objective":"Explain how condensation forms clouds","teacher":"Link the sweating bottle to cloud formation, then give each pair a set of picture cards.","students":{"support":"Put the picture cards in order with a partner.","core":"Sequence the cards and explain each arrow.","challenge":"Add what would happen if the sun stopped heating the sea."},"assessment":"Circulate and ask every pair to justify one arrow.","minutes":10},{"objective":"Explain how the monsoons bring rain and why ancient tanks store it","teacher":"Show a rainfall map of the wet and dry zones, explain the two monsoons, then hand out the Support, Core and Challenge worksheets.","students":{"support":"Support worksheet with a word bank.","core":"Core worksheet in full sentences.","challenge":"Challenge worksheet: explain how a tank (wewa) uses the water cycle."},"assessment":"Mark question 2 live and regroup anyone who is unsure.","minutes":10}],"closure":{"minutes":5,"text":"Exit ticket: explain the wet bottle in two sentences using the word \"condensation\"."},"assignment":"Ask an elder at home how your family got water in the past. Write three sentences and one way to save water today.","reflection":"Which stage did students find hardest to explain? Did the rainfall map help them link the water cycle to their own district?","integration":"Reading: students read the textbook paragraph on evaporation aloud. Links to Geography (wet and dry zones on the map of Sri Lanka), Mathematics (reading a monthly rainfall bar chart) and languages (water words in Sinhala, Tamil and English).","nationalIdentity":"Water is shared by everyone: students learn how ancient Sri Lankans stored monsoon rain in tanks and pledge to use water carefully, building respect for our heritage and our environment.","competency":"Competency 3: Uses the environment and its resources wisely","competencyLevel":"3.2 Explains the water cycle and how water reaches us","periods":"1"},"ws":{"title":"The water cycle","levels":[{"name":"Support","intro":"Word bank: evaporation, condensation, precipitation, collection.","questions":[{"type":"fill","prompt":"When the sun heats seawater, it turns into vapour. This is called ________.","answer":"evaporation"},{"type":"mcq","prompt":"What are clouds made of?","options":["Smoke","Tiny water droplets","Sand"],"answer":"Tiny water droplets"},{"type":"truefalse","prompt":"Rain is a kind of precipitation.","answer":"True"},{"type":"fill","prompt":"Water gathering in the sea is called ________.","answer":"collection"},{"type":"short","prompt":"Write the two missing stages: evaporation → ________ → ________ → collection.","answer":"condensation, precipitation"},{"type":"mcq","prompt":"What gives water the energy to evaporate?","options":["The moon","The sun","The wind"],"answer":"The sun"}]},{"name":"Core","intro":"Answer in full sentences and use the key vocabulary.","questions":[{"type":"mcq","prompt":"Which stage needs heat energy from the sun?","options":["Condensation","Evaporation","Collection","Precipitation"],"answer":"Evaporation"},{"type":"short","prompt":"Explain why a cold bottle gets wet on the outside on a hot day.","answer":"Water vapour in the air touches the cold bottle, cools down and condenses into droplets."},{"type":"truefalse","prompt":"Water in the water cycle gets used up and disappears.","answer":"False: the same water is recycled again and again."},{"type":"fill","prompt":"Water falling from clouds as rain or hail is called ________.","answer":"precipitation"},{"type":"short","prompt":"Why do clouds form high in the sky rather than near the ground?","answer":"Air is colder higher up, so the rising vapour cools and condenses there."},{"type":"long","prompt":"Describe the journey of one drop of water from the Indian Ocean to a cloud over the hill country and back again.","answer":"Names all four stages in order and mentions the sun as the energy source."}]},{"name":"Challenge","intro":"Use what you know to explain new situations.","questions":[{"type":"mcq","prompt":"What happens when water vapour cools?","options":["Evaporation","Condensation","Melting","Freezing"],"answer":"Condensation"},{"type":"short","prompt":"The south-west of Sri Lanka gets far more rain than the north and east. Suggest a reason.","answer":"The south-west monsoon winds bring moist air from the ocean; it rises over the hills, cools and condenses into rain on that side."},{"type":"short","prompt":"Ancient kings built large tanks (wewa) in the dry zone. Which stage of the water cycle do tanks help people use?","answer":"Collection: tanks gather and store monsoon rain so it can be used in the dry months for drinking and farming."},{"type":"truefalse","prompt":"Sri Lanka gets most of its rain from the monsoons.","answer":"True: the south-west and north-east monsoons bring most of the island's rain."},{"type":"long","prompt":"Write a rule for a school poster about saving water. Explain why saving water still matters in a country with monsoon rains.","answer":"Mentions the dry months, the dry zone, or that clean drinking water needs effort and energy to supply."}]}]},"slides":{"title":"The water cycle","theme":"teal","slides":[{"layout":"title","title":"The water cycle","bullets":["Grade 6 Science","Where does the water in your tap come from?"],"image":"water","photo":"water drop","notes":"Welcome students and display the question while they settle."},{"layout":"bullets","title":"Today we will…","bullets":["Name the four stages of the water cycle","Explain how the sun powers evaporation","Explain how the monsoons bring rain to Sri Lanka"],"image":"book","notes":"Read the objectives aloud; students rate their confidence 1 to 3."},{"layout":"question","title":"Hook: the sweating bottle","question":"Where did the drops on the cold bottle come from?","bullets":["Write your prediction on your whiteboard"],"image":"water","notes":"Accept all answers. Note the \"leaking bottle\" idea to revisit later."},{"layout":"cards","title":"The four stages","cards":[{"head":"Evaporation","text":"The sun heats water and it rises as vapour"},{"head":"Condensation","text":"Vapour cools into tiny droplets: clouds"},{"head":"Precipitation","text":"Droplets join and fall as rain or hail"},{"head":"Collection","text":"Water gathers in seas, lakes and underground"}],"notes":"Point to each card as you say it; students repeat the word."},{"layout":"bullets","title":"Evaporation","bullets":["The sun heats water in seas and lakes","Liquid water becomes water vapour","The vapour rises into the air"],"image":"water","photo":"Indian Ocean sunrise","notes":"Start the bowl experiment now so it has time to work."},{"layout":"twocol","title":"Condensation or precipitation?","left":{"head":"Condensation","items":["Vapour cools as it rises","Tiny droplets form","Clouds appear"]},"right":{"head":"Precipitation","items":["Droplets join and get heavy","They fall from the cloud","Rain, hail or snow"]},"notes":"Ask students to add one example to each side."},{"layout":"twocol","style":"dodont","title":"Saving water at school","left":{"head":"Do","items":["Turn the tap off while soaping","Report a dripping tap","Use a cup when brushing"]},"right":{"head":"Don't","items":["Leave taps running","Play with water","Throw rubbish into canals and tanks"]},"notes":"Link to the Sri Lankan identity activity on our ancient tanks."},{"layout":"quote","title":"A value to remember","quote":"Let not even a drop of rain water go to the sea without being made useful to man.","source":"Attributed to King Parakramabahu I (12th century)","image":"water","notes":"Explain that this king built the Parakrama Samudra tank in Polonnaruwa. Ask: what does this tell us about how our ancestors valued water?"},{"layout":"bullets","title":"Rain in Sri Lanka","bullets":["Two monsoons bring most of our rain","The wet zone gets much more rain than the dry zone","Tanks (wewa) store rain for the dry months"],"image":"palm","photo":"Parakrama Samudra","notes":"Show the rainfall map and ask: which zone is our school in?"},{"layout":"question","title":"Exit ticket","question":"Why did the cold bottle get wet? Use the word \"condensation\".","bullets":["Two sentences","Hand it in at the door"],"image":"book","notes":"Collect tickets and sort them for next lesson."}]},"qid":{"theme":"Water: a heritage we share","link":"The lesson shows water as a precious resource that keeps being recycled. Sri Lanka's ancient tank and canal system, built to store monsoon rain, is one of our proudest achievements and a reminder that every community depends on sharing water fairly and using it carefully.","activities":[{"name":"Water in three languages","lens":"Sinhala, Tamil and English","image":"book","minutes":8,"grouping":"Pairs","steps":["Introduce the words for water, rain, clouds and evaporation in Sinhala, Tamil and English","Pairs label the class diagram in all three languages","Each pair says one sentence aloud in a language that is not their home language"],"output":"A trilingual labelled water-cycle diagram","arabicWords":[{"ar":"ජලය · நீர்","en":"water"},{"ar":"වැස්ස · மழை","en":"rain"},{"ar":"වලාකුළු · மேகம்","en":"clouds"},{"ar":"වාෂ්පීකරණය · ஆவியாதல்","en":"evaporation"}]},{"name":"Builders of the tanks","lens":"Sri Lankan heritage","image":"water","minutes":12,"grouping":"Groups of 4","steps":["Show pictures of an ancient tank such as Parakrama Samudra or Kala Wewa","Explain how tanks and canals stored monsoon rain for farming in the dry zone","Groups draw a simple tank and label where the water comes from and where it goes"],"output":"A labelled drawing of a village tank","arabicWords":[{"ar":"වැව · குளம்","en":"tank / reservoir"}]},{"name":"Sharing water fairly","lens":"Citizenship and unity","image":"people","minutes":10,"grouping":"Whole class","steps":["Explain that farmers downstream depend on water from tanks upstream","Ask: what happens to everyone if one village wastes or blocks the water?","Agree three class rules for sharing water fairly"],"output":"Three class rules on a poster","arabicWords":[]},{"name":"Water guardians","lens":"Environment and nature","image":"palm","minutes":10,"grouping":"Groups of 4","steps":["Discuss how rubbish in canals and tanks harms water and wildlife","Groups write a water-saving slogan in Sinhala, Tamil or English","The class votes and displays the winner near the wash area"],"output":"A campaign poster","arabicWords":[]}],"worksheet":{"title":"My Sri Lanka water passport","image":"water","tasks":[{"type":"fill","prompt":"An ancient reservoir built to store rain is called a ________ (wewa).","answer":"tank"},{"type":"mcq","prompt":"Where does most of Sri Lanka's rain come from?","options":["The monsoons","Melting snow","Desalination"],"answer":"The monsoons"},{"type":"short","prompt":"Why did ancient kings build tanks in the dry zone?","answer":"To store monsoon rain for drinking and farming in the dry months."},{"type":"long","prompt":"My pledge: one way I will save or protect water this week, and why it matters.","answer":"Personal answer that names a real action and a reason."}]},"discussion":["Why do we say the ancient tanks are part of our heritage?","How can one family's water use affect the whole village?","What would you tell a visitor to Sri Lanka about our tanks?"],"qnv":"Care for the environment and national cohesion: the tanks show how communities across Sri Lanka shared and protected water together."},"games":{"title":"The water cycle","quiz":[{"q":"What gives water the energy to evaporate?","options":["The moon","The sun","The wind","The sand"],"answer":"The sun"},{"q":"What are clouds made of?","options":["Smoke","Tiny water droplets","Cotton","Dust only"],"answer":"Tiny water droplets"},{"q":"Rain, hail and snow are kinds of…","options":["Evaporation","Collection","Precipitation","Condensation"],"answer":"Precipitation"},{"q":"What happens when water vapour cools?","options":["It condenses","It evaporates","It disappears","It melts"],"answer":"It condenses"},{"q":"Where does most of Sri Lanka's rain come from?","options":["The monsoons","Melting snow","Desalination","Rivers"],"answer":"The monsoons"},{"q":"Water gathering in seas, lakes and tanks is called…","options":["Collection","Evaporation","Precipitation","Condensation"],"answer":"Collection"}],"pairs":[{"a":"Evaporation","b":"Water turns into vapour"},{"a":"Condensation","b":"Vapour cools into droplets"},{"a":"Precipitation","b":"Water falls from clouds"},{"a":"Collection","b":"Water gathers in the sea"},{"a":"Monsoon","b":"Seasonal wind that brings rain"},{"a":"Tank (wewa)","b":"Reservoir that stores rain"}],"scramble":[{"word":"EVAPORATION","hint":"Liquid water becomes vapour"},{"word":"CLOUD","hint":"Made of tiny water droplets"},{"word":"RAIN","hint":"Water falling from the sky"},{"word":"VAPOUR","hint":"Water as a gas"},{"word":"MONSOON","hint":"Seasonal wind that brings our rain"},{"word":"SUN","hint":"Our source of heat and light"}],"order":{"title":"Put the water cycle in order","steps":["The sun heats water in the sea","Water evaporates and rises as vapour","Vapour cools and condenses into clouds","Droplets join and fall as rain","Rain collects back in the sea"]},"truefalse":[{"s":"Clouds are made of smoke.","answer":false,"why":"Clouds are made of tiny water droplets."},{"s":"The sun gives water energy to evaporate.","answer":true,"why":"Heat from the sun turns liquid water into vapour."},{"s":"Water in the water cycle gets used up.","answer":false,"why":"The same water is recycled again and again."},{"s":"The dry zone gets more rain than the wet zone.","answer":false,"why":"The wet zone in the south-west gets much more rain."},{"s":"Hail is a kind of precipitation.","answer":true,"why":"Rain, hail and snow are all precipitation."}]}};
+const SAMPLE_PACK=ED.key==='lk'?SAMPLE_LK:SAMPLE;
+let state={settings:{},title:'The water cycle',text:'',pack:JSON.parse(JSON.stringify(SAMPLE_PACK)),isSample:true,tab:'plan',level:'Core',answers:false,slide:0};
 let status={},images=[],busy=false,uid=null,db=null,savedList=[];
 
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,4200)}
@@ -568,7 +570,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return 
 function renderTabs(){
   $('#tabs').innerHTML=SECS.map(s=>`<button class="tab" role="tab" data-t="${s.id}" aria-selected="${state.tab===s.id}"><i class="dot ${status[s.id]||(state.pack[s.id]?'done':'')}"></i>${s.name}</button>`).join('');
   const b=$('#banner');b.hidden=!state.isSample;
-  b.textContent=ED.key==='lk'?'Upload your lesson on the left and press Generate. Your lesson plan, worksheets, slides, identity activities and games appear here.':'This is a sample pack (Grade 5 Science: The water cycle). Upload your own lesson on the left and press Generate to make yours.';
+  b.textContent=`This is a sample pack (${ED.key==='lk'?'Grade 6':'Grade 5'} Science: The water cycle). Upload your own lesson on the left and press Generate to make yours.`;
 }
 function render(){
   renderTabs();
@@ -680,7 +682,7 @@ function goSlide(i,smooth=true){
 function vQid(q){
   const w=q.worksheet||{};
   return `<div dir="auto"><div class="qhero"><small>${esc(cc().short)} national identity link</small><h2>${esc(q.theme)}</h2><p>${esc(q.link)}</p></div>
-  <div class="acts">${A(q.activities).map(a=>`<div class="act" style="--c:${lensC(a.lens)}">${ART[a.image]?`<div class="art" role="img" aria-label="${esc(ART_KEYS[a.image])}">${ART[a.image]}</div>`:''}<div class="lens">${esc(a.lens)}</div><h4>${esc(a.name)}</h4><div class="mt">${esc(a.minutes)} min · ${esc(a.grouping)}</div><ol>${A(a.steps).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${a.output?`<div class="op"><b>Students produce:</b> ${esc(a.output)}</div>`:''}${A(a.arabicWords).length?`<div class="ar">${A(a.arabicWords).map(x=>`<span><b dir="rtl">${esc(x.ar)}</b>${esc(x.en)}</span>`).join('')}</div>`:''}</div>`).join('')}</div>
+  <div class="acts">${A(q.activities).map(a=>`<div class="act" style="--c:${lensC(a.lens)}">${ART[a.image]?`<div class="art" role="img" aria-label="${esc(ART_KEYS[a.image])}">${ART[a.image]}</div>`:''}<div class="lens">${esc(a.lens)}</div><h4>${esc(a.name)}</h4><div class="mt">${esc(a.minutes)} min · ${esc(a.grouping)}</div><ol>${A(a.steps).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${a.output?`<div class="op"><b>Students produce:</b> ${esc(a.output)}</div>`:''}${A(a.arabicWords).length?`<div class="ar">${A(a.arabicWords).map(x=>`<span><b dir="auto">${esc(x.ar)}</b>${esc(x.en)}</span>`).join('')}</div>`:''}</div>`).join('')}</div>
   <div class="doc two"><div><h3>Discussion questions</h3><ul>${A(q.discussion).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${esc(cc().vision)}</h3><p>${esc(q.qnv)}</p></div></div>
   <div class="qws"><div class="tools"><label class="chk" style="display:inline-flex"><input type="checkbox" id="showAns" ${state.answers?'checked':''}>Show answers</label></div>
   <div class="paper">${ART[w.image]?`<div class="art wsart" role="img" aria-label="${esc(ART_KEYS[w.image])}">${ART[w.image]}</div>`:''}<h2>${esc(w.title||'Identity worksheet')}</h2><span class="lvl">${esc(idName())}</span><div class="nm"><span>Name:</span><span>Class:</span><span>Date:</span></div>${A(w.tasks).map((t,i)=>qHTML(t,i,state.answers)).join('')}</div></div></div>`;
@@ -824,7 +826,7 @@ function blocks(id,d){
   const qs=(arr)=>A(arr).forEach((q,i)=>{B.push(['q',`${i+1}. ${q.prompt}`]);(q.type==='mcq'?A(q.options):q.type==='truefalse'?['True','False']:[]).forEach(o=>B.push(['li','○  '+o]));for(let k=0;k<(q.type==='long'?4:q.type==='short'?2:0);k++)B.push(['line'])});
   if(id==='plan'){d=normPlan(d);const s=state.settings,r=d.resources||{};h1(d.title);B.push(['meta',[d.subject||s.subject,s.grade||d.grade,s.teacher,s.ldate,s.unit||d.unit].filter(Boolean).join('  ·  ')]);if(d.competency)B.push(['p','Competency: '+d.competency]);if(d.competencyLevel)B.push(['p','Competency level: '+d.competencyLevel]);if(d.periods)B.push(['p','Periods: '+d.periods]);h2('Learning outcomes');li(d.outcomes);h2('Learning resources');p('Main: '+(d.mainResources||''));p('Supporting: '+A(d.supportingResources).join(', '));h2('Resources');p(RES.map(([k,l])=>(r[k]?'☑ ':'☐ ')+l).join('    '));h2('Teaching and learning strategies');p(STRAT.map(x=>(hasStrat(d,x)?'☑ ':'☐ ')+x).join('    '));h2(`Starter (${d.starter?.minutes||''} min)`);p(d.starter?.text);h2('Main teaching and learning activities');B.push(['tbl',[['#','Learning objective','Strategies for the teacher','Student learning activities','Assessment for learning','Time'],...A(d.objectives).map((o,i)=>[String(i+1),o.objective,o.teacher,sccText(o.students),o.assessment,o.minutes+' min'])]]);h2(`Closure (${d.closure?.minutes||''} min)`);p(d.closure?.text);h2('Assignment');p(d.assignment);h2('Self-reflection');p(d.reflection);h2('Integration: 3R (Reading, Reciting, Reflecting)');p(d.integration);h2('Promoting national identity and educational values');p(d.nationalIdentity)}
   if(id==='ws'){A(d.levels).forEach(l=>{h1(d.title);B.push(['meta',l.name+' worksheet']);B.push(['p','Name: ______________________   Class: ________   Date: ____________']);p(l.intro);qs(l.questions);B.push(['br'])});h1('Answer key');A(d.levels).forEach(l=>{h2(l.name);A(l.questions).forEach((q,i)=>B.push(['li',`${i+1}. ${q.answer}`]))})}
-  if(id==='qid'){const w=d.worksheet||{};h1(d.theme);B.push(['meta',cc().short+' national identity activities']);p(d.link);A(d.activities).forEach(a=>{h2(`${a.name} (${a.lens}, ${a.minutes} min, ${a.grouping})`);if(ART[a.image])B.push(['img',a.image]);A(a.steps).forEach((s,i)=>B.push(['li',`${i+1}. ${s}`]));p('Students produce: '+(a.output||''));if(A(a.arabicWords).length)p('Arabic words: '+A(a.arabicWords).map(x=>`${x.ar} (${x.en})`).join('،  '))});h2('Discussion questions');li(d.discussion);h2(cc().vision);p(d.qnv);B.push(['br']);if(ART[w.image])B.push(['img',w.image]);h1(w.title||'Identity worksheet');B.push(['p','Name: ______________________   Class: ________   Date: ____________']);qs(w.tasks);h2('Answer key');A(w.tasks).forEach((t,i)=>B.push(['li',`${i+1}. ${t.answer}`]))}
+  if(id==='qid'){const w=d.worksheet||{};h1(d.theme);B.push(['meta',cc().short+' national identity activities']);p(d.link);A(d.activities).forEach(a=>{h2(`${a.name} (${a.lens}, ${a.minutes} min, ${a.grouping})`);if(ART[a.image])B.push(['img',a.image]);A(a.steps).forEach((s,i)=>B.push(['li',`${i+1}. ${s}`]));p('Students produce: '+(a.output||''));if(A(a.arabicWords).length)p((ED.key==='lk'?'Key words: ':'Arabic words: ')+A(a.arabicWords).map(x=>`${x.ar} (${x.en})`).join(ED.key==='lk'?';  ':'،  '))});h2('Discussion questions');li(d.discussion);h2(cc().vision);p(d.qnv);B.push(['br']);if(ART[w.image])B.push(['img',w.image]);h1(w.title||'Identity worksheet');B.push(['p','Name: ______________________   Class: ________   Date: ____________']);qs(w.tasks);h2('Answer key');A(w.tasks).forEach((t,i)=>B.push(['li',`${i+1}. ${t.answer}`]))}
   if(id==='games'){h1((d.title||'Lesson')+': classroom games');
     h2('Quiz Battle');A(d.quiz).forEach((q,i)=>{B.push(['q',`${i+1}. ${q.q}`]);A(q.options).forEach((o,j)=>B.push(['li',`${'ABCD'[j]||'•'}.  ${o}`]))});
     h2('Memory Match: cut out the cards');B.push(['tbl',[['Word','Meaning'],...shuf(A(d.pairs)).map(x=>[x.a,x.b])]]);
@@ -833,8 +835,8 @@ function blocks(id,d){
     h2('True or False');A(d.truefalse).forEach((q,i)=>B.push(['li',`${i+1}. ${q.s}   True / False`]));
     B.push(['br']);h1('Answer key');h2('Quiz Battle');A(d.quiz).forEach((q,i)=>B.push(['li',`${i+1}. ${q.answer}`]));h2('Word Scramble');A(d.scramble).forEach((w,i)=>B.push(['li',`${i+1}. ${w.word}`]));h2('Put It in Order');A(d.order?.steps).forEach((s,i)=>B.push(['li',`${i+1}. ${s}`]));h2('True or False');A(d.truefalse).forEach((q,i)=>B.push(['li',`${i+1}. ${q.answer?'True':'False'}: ${q.why}`]))}
   if(id==='slides'){h1(d.title);A(d.slides).forEach((s,i)=>{h2(`Slide ${i+1}: ${s.title}`);p(s.question);li(s.bullets);A(s.cards).forEach(c=>B.push(['li',`${c.head}: ${c.text}`]));if(s.left){p(s.left.head+':');li(s.left.items)}if(s.right){p(s.right.head+':');li(s.right.items)}if(s.quote)p(`“${s.quote}” ${s.source||''}`);p('Notes: '+(s.notes||''))})}
-  const lg=state.settings?.lang,LH=t=>{if(lg!=='ar'&&lg!=='both')return t;const a=trKey(t);return a==null?t:lg==='ar'?a:t+'\n'+a};
-  if(lg==='ar'||lg==='both')B.forEach(b=>{if(['h1','h2','meta','p'].includes(b[0]))b[1]=LH(b[1]);if(b[0]==='tbl')b[1][0]=b[1][0].map(LH)});
+  const lg=state.settings?.lang,xl={ar:'ar',both:'ar',si:'si',both_si:'si',ta:'ta',both_ta:'ta'}[lg],LH=t=>{if(!xl)return t;const a=trIn(xl,t);return a==null?t:isBoth(lg)?t+'\n'+a:a};
+  if(xl)B.forEach(b=>{if(['h1','h2','meta','p'].includes(b[0]))b[1]=LH(b[1]);if(b[0]==='tbl')b[1][0]=b[1][0].map(LH)});
   return B;
 }
 function toText(B){return B.map(([t,x])=>t==='img'?'':t==='h1'?'\n'+x.toUpperCase():t==='h2'?'\n'+x:t==='li'?'  • '+x:t==='line'?'  ________________________________':t==='br'?'\n----------':t==='tbl'?x.map(r=>r.join(' | ')).join('\n'):x).join('\n').trim()}
@@ -1046,7 +1048,7 @@ get slides(){return `{"title":"","theme":"maroon|teal|sand|night","slides":[{"la
 9 to 12 slides that look varied and engaging: slide 1 uses layout "title" (bullets = grade/subject line and a hook question). Then mix layouts to suit the content: "cards" for 2 to 4 key ideas or stages, "twocol" for comparisons (style "dodont" for do's and don'ts), "question" for a hook or check-for-understanding, "quote" for a key verse, hadith (only well-known, with reference) or saying, "bullets" for steps. Include only the fields each layout needs. Give at least 6 slides a picture. End with a summary or exit-ticket slide. Picture list (use only these keys): ${artList()}. If the teacher asks for more pictures, colour or creativity, use more pictures, more varied layouts and change the theme. Photo searches must never ask for images of prophets, companions or other revered religious figures, or for anything unsuitable for children.`},
 games:`{"title":"short lesson title","quiz":[{"q":"question","options":["4 short options"],"answer":"exactly one of the options, copied exactly"}],"pairs":[{"a":"key word","b":"its short meaning (max 6 words)"}],"scramble":[{"word":"ONE KEY WORD IN CAPITALS","hint":"short clue"}],"order":{"title":"what to put in order","steps":["4 to 6 steps, events or stages in the CORRECT order"]},"truefalse":[{"s":"statement","answer":true,"why":"one short reason"}]}
 Classroom games about THIS lesson's content only, for the class's age. 8 quiz questions, 6 to 8 pairs, 6 to 8 scramble words (single words, max 12 letters, in the output language), one order activity, 8 true/false statements (a mix of true and false). Keep every text short and unambiguous so it reads well on a smart board.`,
-get qid(){const c=cc();return `{"theme":"short title linking the lesson to ${c.adj} identity","link":"2-3 sentences on how this lesson connects to ${c.adj} national identity","activities":[{"name":"","lens":"${(c.lenses||['Arabic language','Islamic values',c.adj+' heritage','Belonging & citizenship',c.visionShort,'Respect for others']).join('|')}","minutes":10,"grouping":"","steps":["3-4 steps"],"output":"what students produce","image":"one key from the picture list","arabicWords":[{"ar":"Arabic word","en":"meaning"}]}],"worksheet":{"title":"","image":"one key from the picture list","tasks":[{"type":"mcq|fill|short|long","prompt":"","options":["only for mcq"],"answer":""}]},"discussion":["3 questions"],"qnv":"which ${c.vision} goal or pillar fits and why, one sentence"}
+get qid(){const c=cc();return `{"theme":"short title linking the lesson to ${c.adj} identity","link":"2-3 sentences on how this lesson connects to ${c.adj} national identity","activities":[{"name":"","lens":"${(c.lenses||['Arabic language','Islamic values',c.adj+' heritage','Belonging & citizenship',c.visionShort,'Respect for others']).join('|')}","minutes":10,"grouping":"","steps":["3-4 steps"],"output":"what students produce","image":"one key from the picture list","arabicWords":[{"ar":"${ED.key==='lk'?'the word in Sinhala and Tamil, written as Sinhala · Tamil':'Arabic word'}","en":"meaning"}]}],"worksheet":{"title":"","image":"one key from the picture list","tasks":[{"type":"mcq|fill|short|long","prompt":"","options":["only for mcq"],"answer":""}]},"discussion":["3 questions"],"qnv":"which ${c.vision} goal or pillar fits and why, one sentence"}
 4 activities using at least 4 different lenses, each genuinely tied to this lesson's topic and doable in a normal classroom. Align with ${c.values}. This is for a school in ${c.short==='UAE'?'the UAE':c.short==='Saudi'?'Saudi Arabia':c.short}: use only accurate facts about ${c.short==='UAE'?'the UAE':c.short==='Saudi'?'Saudi Arabia':c.short} (e.g. ${c.facts}) and only where relevant. Do not mention other countries' national days, visions or symbols. Never invent Quran verses or hadith; describe the value, or cite only a well-known text with its reference. The worksheet has 4 to 6 tasks. Keep wording simple and short. Picture list (use only these keys): ${artList()}. Pick the picture that best fits each activity.`}};
 function ctx(){
   const s=state.settings;
@@ -1332,7 +1334,7 @@ const SUPA_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/u
 const GCC=ED.countries;
 const PLANS=ED.plans; /* [months, total price] */
 let sb=null,me=null,myRow=null,isAdm=false,mySchool=null,subState=null,payInfo={},planPick=null,payMethod='fawran',admTab='pay',admData={},authMode='in';
-const fmtD=t=>t?new Date(t).toLocaleDateString(typeof UIL!=='undefined'&&UIL==='ar'?'ar-QA-u-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
+const fmtD=t=>t?new Date(t).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'}):'—';
 async function sbInit(){
   try{await load(SUPA_JS)}catch{toast('Could not load the sign-in service. Check your connection and reload.');return}
   sb=window.supabase.createClient(LIVE_CFG.url,LIVE_CFG.key,{auth:{persistSession:true,detectSessionInUrl:true,autoRefreshToken:true}});
@@ -1340,6 +1342,7 @@ async function sbInit(){
   const hp=new URLSearchParams(location.hash.slice(1)),herr=hp.get('error_code')||hp.get('error');
   if(herr){history.replaceState(null,'',location.pathname);setTimeout(()=>toast(herr==='otp_expired'?'That email link has already been used or has expired. If you have confirmed your email, just sign in. To reset a password, use Forgot password for a new link.':'That email link did not work. Please sign in, or ask for a new link.'),300)}
   const {data:{session}}=await sb.auth.getSession();
+  if(location.href.includes('#')&&!/type=recovery/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
   if(session&&!/type=recovery/.test(location.hash))await afterLogin(session.user);else if(!session)showAuth('in');
 }
 function showAuth(m){
@@ -1361,7 +1364,7 @@ async function authSubmit(){
   finally{go.disabled=false;$('#auPass').value=''}
 }
 async function afterLogin(user){
-  me=user;
+  me=user;if(location.href.includes('#')&&!/type=recovery/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
   {const ad=((await sb.from('admins').select('user_id,edition').eq('user_id',user.id)).data||[])[0];isAdm=!!ad&&(ad.edition||'gcc')===ED.key}
   myRow=(await sb.from('profiles').select('*').eq('id',user.id).maybeSingle()).data||{};
   if(!isAdm&&myRow.edition&&myRow.edition!==ED.key){const other=EDITIONS[myRow.edition];await sb.auth.signOut();me=null;myRow=null;showAuth('in');toast(`This account was made on ${other.name}. Please sign in at ${other.key==='lk'?'teach.viibe.store':'darsi.unityfacilities.qa'}.`);return}
@@ -1400,7 +1403,7 @@ async function liveAsk(prompt,part){
   return parseJSON(j.text);
 }
 const daysLeft=t=>Math.max(0,Math.ceil((t-Date.now())/864e5));
-const fmtLong=t=>new Date(t).toLocaleDateString(typeof UIL!=='undefined'&&UIL==='ar'?'ar-QA-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fmtLong=t=>new Date(t).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 let cdTimer=null;
 function cdTick(){
   const el=document.querySelector('.cd[data-end]');if(!el){clearInterval(cdTimer);cdTimer=null;return}
@@ -1456,7 +1459,7 @@ async function requestPlan(file){
 const FIN={mode:'month',off:0,data:null};
 const qar=n=>ED.cur+' '+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
 function finRange(mode,off){const n=new Date();if(mode==='week'){const s=new Date(n.getFullYear(),n.getMonth(),n.getDate()-n.getDay()+off*7);return [s,new Date(s.getFullYear(),s.getMonth(),s.getDate()+7)]}return [new Date(n.getFullYear(),n.getMonth()+off,1),new Date(n.getFullYear(),n.getMonth()+off+1,1)]}
-function finLabel(mode,[s,e]){const L=typeof UIL!=='undefined'&&UIL==='ar'?'ar-QA-u-nu-latn':'en-GB';return mode==='week'?`${s.toLocaleDateString(L,{day:'numeric',month:'short'})} – ${new Date(e-864e5).toLocaleDateString(L,{day:'numeric',month:'short',year:'numeric'})}`:s.toLocaleDateString(L,{month:'long',year:'numeric'})}
+function finLabel(mode,[s,e]){const L=LOC();return mode==='week'?`${s.toLocaleDateString(L,{day:'numeric',month:'short'})} – ${new Date(e-864e5).toLocaleDateString(L,{day:'numeric',month:'short',year:'numeric'})}`:s.toLocaleDateString(L,{month:'long',year:'numeric'})}
 function finCalc(subs,[s,e]){
   const S=+s,E=+e,got=x=>Date.parse(x.decided_at||x.starts_at||x.requested_at);
   const rows=subs.filter(x=>{const t=got(x);return t>=S&&t<E}).sort((a,b)=>got(a)-got(b));
@@ -1474,7 +1477,7 @@ async function finBody(){
   const all=subs.data||[],ids=[...new Set(all.map(x=>x.user_id))],pr=ids.length?(await sb.from('profiles').select('id,full_name,email,ref_code').in('id',ids)).data||[]:[];
   const P=Object.fromEntries(pr.map(x=>[x.id,x])),rng=finRange(FIN.mode,FIN.off),cur=finCalc(all,rng),prev=finCalc(all,finRange(FIN.mode,FIN.off-1));
   const pc=(pend.data||[]),pendSum=pc.reduce((t,x)=>t+(+x.amount_qar||0),0);
-  const L=typeof UIL!=='undefined'&&UIL==='ar'?'ar-QA-u-nu-latn':'en-GB';
+  const L=LOC();
   const diff=prev.total?Math.round((cur.total-prev.total)/prev.total*100):null;
   // breakdown: days of the week, or weeks of the month
   const [s,e]=rng,parts=[];
@@ -1591,7 +1594,6 @@ function start(saved){
   fillForm();readForm();render();if(inClaude){initLib();setTimeout(()=>{if(!uid)loadProfile()},4000)}else{loadProfile();libRefresh().then(()=>{if(savedList.length&&!saved?.pack)showView('lib')})}getTemplate().then(t=>{if(t&&state.tab==='plan')render()});
 }
 /* ---------- Arabic interface (English / العربية) ---------- */
-const AR_CI=Object.fromEntries(Object.entries(AR).map(([k,v])=>[k.toLowerCase(),v]));
 const IDN={Qatar:'الهوية القطرية',UAE:'الهوية الإماراتية',Saudi:'الهوية السعودية',Kuwait:'الهوية الكويتية',Bahrain:'الهوية البحرينية',Oman:'الهوية العُمانية'};
 const NDN={Qatar:'اليوم الوطني القطري سعيد',UAE:'عيد الاتحاد سعيد',Saudi:'اليوم الوطني السعودي سعيد',Kuwait:'العيد الوطني الكويتي سعيد',Bahrain:'العيد الوطني البحريني سعيد',Oman:'العيد الوطني العُماني سعيد'};
 const arMon=n=>+n>10?'شهرًا':'أشهر';
@@ -1602,17 +1604,17 @@ const PATS=[
  [/^Pay QAR (\d+) for (\d+) months$/,m=>`ادفع ${m[1]} ر.ق مقابل ${m[2]} ${arMon(m[2])}`],
  [/^Grade (\d+)$/,m=>`الصف ${m[1]}`],
  [/^(\d+) min$/,m=>`${m[1]} دقيقة`],
- [/^(.+) \((\d+) min\)$/,m=>`${trKey(m[1])||m[1]} (${m[2]} دقيقة)`],
+ [/^(.+) \((\d+) min\)$/,m=>`${trIn('ar',m[1])||m[1]} (${m[2]} دقيقة)`],
  [/^Your plan is active until (.+)\.$/,m=>`اشتراكك نشط حتى ${m[1]}.`],
  [/^Plan active until (.+?)\. Each part appears as soon as it's ready\.$/,m=>`الاشتراك نشط حتى ${m[1]}. يظهر كل جزء فور جاهزيته.`],
  [/^Plan active \(admin\)\. Each part appears as soon as it's ready\.$/,()=>'حساب إداري. يظهر كل جزء فور جاهزيته.'],
  [/^\((\d+) months, QAR (\d+)\)\. Your plan starts as soon as it's confirmed, usually within one working day\.$/,m=>`(${m[1]} ${arMon(m[1])}، ${m[2]} ر.ق). يبدأ اشتراكك فور التأكيد، عادةً خلال يوم عمل واحد.`],
- [/^Writing your (.+)…$/,m=>`جارٍ إعداد ${trKey(m[1])||m[1]}…`],
+ [/^Writing your (.+)…$/,m=>`جارٍ إعداد ${trIn('ar',m[1])||m[1]}…`],
  [/^Saved to your Darsi account\.\s*(.*)$/,m=>`محفوظ في حسابك على درسي. ${m[1]}`],
  [/^No template for (.+?) yet\..*$/,m=>`لا يوجد قالب لـ ${m[1]} بعد. أضف ملف Word الخاص بمدرستك مرة واحدة ليحصل عليه كل معلمي مدرستك؛ وحتى ذلك الحين يستخدم درسي تخطيط خطة الدرس اليومية القياسي.`],
  [/^Template saved for (.+)\.$/,m=>`تم حفظ القالب لـ ${m[1]}.`],
  [/^Active until (.+)$/,m=>`نشط حتى ${m[1]}`],
- [/^Rejected(?:: (.*))?$/,m=>'مرفوض'+(m[1]?`: ${trKey(m[1])||m[1]}`:'')],
+ [/^Rejected(?:: (.*))?$/,m=>'مرفوض'+(m[1]?`: ${trIn('ar',m[1])||m[1]}`:'')],
  [/^Happy (.+) National Day$/,m=>NDN[m[1]]||'يوم وطني سعيد'],
  [/^(Qatar|UAE|Saudi|Kuwait|Bahrain|Oman) identity$/,m=>IDN[m[1]]],
  [/^(Qatar|UAE|Saudi|Kuwait|Bahrain|Oman) national identity link$/,()=>'الارتباط بالهوية الوطنية'],
@@ -1631,13 +1633,84 @@ const PATS=[
  [/^The new months will be added after (.+)\.$/,m=>`ستُضاف الأشهر الجديدة بعد ${m[1]}.`],
  [/^Started (.+)$/,m=>`بدأ في ${m[1]}`],[/^Ends (.+)$/,m=>`ينتهي في ${m[1]}`],[/^Ended (.+)$/,m=>`انتهى في ${m[1]}`],
  [/^(Weekly|Monthly) statement · Generated (.+)$/,m=>`${m[1]==='Weekly'?'كشف أسبوعي':'كشف شهري'} · أُنشئ في ${m[2]}`],
- [/^([▲▼]) (\d+)% vs previous (week|month) \((.+)\)$/,m=>`${m[1]} ${m[2]}% مقارنةً ${m[3]==='week'?'بالأسبوع':'بالشهر'} السابق (${trKey(m[4])||m[4]})`],
+ [/^([▲▼]) (\d+)% vs previous (week|month) \((.+)\)$/,m=>`${m[1]} ${m[2]}% مقارنةً ${m[3]==='week'?'بالأسبوع':'بالشهر'} السابق (${trIn('ar',m[4])||m[4]})`],
  [/^(.+) · Darsi subscriptions$/,m=>`${m[1]} · اشتراكات درسي`],
  [/^(\d+) · QAR ([\d,.]+)$/,m=>`${m[1]} · ${m[2]} ر.ق`],
  [/^(\d+) teachers · (\d+) with an active plan$/,m=>`${m[1]} معلمًا · ${m[2]} باشتراك نشط`],
 ];
-function trKey(k){k=String(k).trim();if(!k)return null;let v=AR[k]??AR_CI[k.toLowerCase()];if(v!=null)return v;for(const [re,f] of PATS){const m=k.match(re);if(m)return f(m)}return null}
-let UIL=(()=>{try{return localStorage.getItem('darsi.ui')}catch{return null}})()||(/^ar/i.test(navigator.language||'')?'ar':'en');
+const PATS_SI=[
+ [/^(\d+) months$/,m=>`මාස ${m[1]}`],
+ [/^Grade (\d+)$/,m=>`${m[1]} ශ්‍රේණිය`],[/^Grade (\d+) \(O\/L\)$/,m=>`${m[1]} ශ්‍රේණිය (සා.පෙ.)`],[/^Grade (\d+) \(A\/L\)$/,m=>`${m[1]} ශ්‍රේණිය (උ.පෙ.)`],
+ [/^(\d+) min$/,m=>`මිනිත්තු ${m[1]}`],[/^(.+) \((\d+) min\)$/,m=>`${trIn('si',m[1])||m[1]} (මිනිත්තු ${m[2]})`],
+ [/^about (LKR [\d,]+) a month(?: · save (LKR [\d,]+))?$/,m=>`මසකට ආසන්න වශයෙන් ${m[1]}`+(m[2]?` · ${m[2]} ඉතිරියි`:'')],
+ [/^Pay (LKR [\d,]+) for (\d+) months$/,m=>`මාස ${m[2]} සඳහා ${m[1]} ගෙවන්න`],
+ [/^Then plans from (LKR [\d,]+) for (\d+) months\.$/,m=>`ඉන්පසු මාස ${m[2]} සඳහා ${m[1]} සිට සැලසුම්.`],
+ [/^Your plan is active until (.+)\.$/,m=>`ඔබේ සැලසුම ${m[1]} දක්වා සක්‍රියයි.`],
+ [/^Plan active until (.+?) · (\d+) days? left\. Each part appears as soon as it's ready\.$/,m=>`සැලසුම ${m[1]} දක්වා සක්‍රියයි · ඉතිරි දින ${m[2]}. සෑම කොටසක්ම සූදානම් වූ වහාම දිස්වේ.`],
+ [/^Plan active \(admin\)\. Each part appears as soon as it's ready\.$/,()=>'පරිපාලක ගිණුම. සෑම කොටසක්ම සූදානම් වූ වහාම දිස්වේ.'],
+ [/^\((\d+) months, (LKR [\d,]+)\)\. Your plan starts as soon as it's confirmed, usually within one working day\.$/,m=>`(මාස ${m[1]}, ${m[2]}). තහවුරු වූ වහාම, සාමාන්‍යයෙන් එක් වැඩ දිනයක් ඇතුළත ඔබේ සැලසුම ආරම්භ වේ.`],
+ [/^\((\d+) months, (LKR [\d,]+)\)\. The new months will be added after (.+)\.$/,m=>`(මාස ${m[1]}, ${m[2]}). නව මාස ${m[3]} න් පසු එකතු වේ.`],
+ [/^Writing your (.+)…$/,m=>`ඔබේ ${trIn('si',m[1])||m[1]} සකසමින්…`],
+ [/^Saved to your Darsi account\.\s*(.*)$/,m=>`ඔබේ පාඩම ගිණුමේ සුරැකේ. ${m[1]}`],
+ [/^No template for (.+?) yet\..*$/,m=>`${m[1]} සඳහා තවම ආකෘතියක් නැත. ඔබේ පාසලේ Word ගොනුව එක් වරක් එක් කළ විට සියලු ගුරුවරුන්ට එය ලැබේ; එතෙක් සම්මත දෛනික පාඩම් සැලසුම් ආකෘතිය භාවිත වේ.`],
+ [/^Template saved for (.+)\.$/,m=>`${m[1]} සඳහා ආකෘතිය සුරැකිණි.`],
+ [/^Active until (.+)$/,m=>`${m[1]} දක්වා සක්‍රියයි`],[/^Rejected(?:: (.*))?$/,m=>'ප්‍රතික්ෂේපිතයි'+(m[1]?`: ${trIn('si',m[1])||m[1]}`:'')],
+ [/^Sri Lanka identity$/,()=>'ශ්‍රී ලාංකේය අනන්‍යතාව'],[/^Sri Lanka national identity link$/,()=>'ජාතික අනන්‍යතාවට සම්බන්ධය'],
+ [/^Photo for slide (\d+): (.*)$/,m=>`${m[1]} කදාව සඳහා ඡායාරූපය: ${m[2]}`],[/^Photo added to slide (\d+)\.?$/,m=>`${m[1]} කදාවට ඡායාරූපය එක් කළා.`],
+ [/^Tap a photo to put it on slide (\d+)\..*$/,m=>`${m[1]} කදාවට දැමීමට ඡායාරූපයක් ඔබන්න. ඡායාරූප Wikimedia Commons වෙතින්; හිමිකම් සටහන ස්වයංක්‍රීයව එක් වේ.`],
+ [/^Server error \((\d+)\)\.$/,m=>`සේවාදායක දෝෂය (${m[1]}).`],
+ [/^Questions\? Email (\S+) with your reference ?(.*?)\.?$/,m=>`ප්‍රශ්න තිබේද? ඔබේ යොමු අංකය ${m[2]} සමඟ ${m[1]} වෙත ඊමේල් කරන්න.`],
+ [/^(\d+) days? left$/,m=>`ඉතිරි දින: ${m[1]}`],[/^My plan · (\d+) days? left$/,m=>`මගේ සැලසුම · ඉතිරි දින ${m[1]}`],
+ [/^Your plan ends in (\d+) days?\.$/,m=>`ඔබේ සැලසුම දින ${m[1]} කින් අවසන් වේ.`],[/^Your plan ended on (.+)\.$/,m=>`ඔබේ සැලසුම ${m[1]} දින අවසන් විය.`],
+ [/^Started (.+)$/,m=>`ආරම්භය ${m[1]}`],[/^Ends (.+)$/,m=>`අවසානය ${m[1]}`],[/^Ended (.+)$/,m=>`අවසන් විය ${m[1]}`],
+ [/^(Weekly|Monthly) statement · Generated (.+)$/,m=>`${m[1]==='Weekly'?'සතිපතා වාර්තාව':'මාසික වාර්තාව'} · සකස් කළේ ${m[2]}`],
+ [/^([▲▼]) (\d+)% vs previous (week|month) \((.+)\)$/,m=>`${m[1]} ${m[2]}% පෙර ${m[3]==='week'?'සතියට':'මාසයට'} සාපේක්ෂව (${m[4]})`],
+ [/^(.+) · Darsi subscriptions$/,m=>`${m[1]} · පාඩම දායකත්ව`],[/^(\d+) · (LKR [\d,.]+)$/,m=>`${m[1]} · ${m[2]}`],
+ [/^(\d+) teachers · (\d+) with an active plan$/,m=>`ගුරුවරු ${m[1]} · සක්‍රිය සැලසුම් සහිත ${m[2]}`],
+ [/^Ask us at (.+)$/,m=>`${m[1]} වෙත අපෙන් අසන්න`],
+ [/^This account was made on (.+)\. Please sign in at (.+)\.$/,m=>`මෙම ගිණුම ${m[1]} හි සාදන ලදී. කරුණාකර ${m[2]} හි පිවිසෙන්න.`],
+];
+const PATS_TA=[
+ [/^(\d+) months$/,m=>`${m[1]} மாதங்கள்`],
+ [/^Grade (\d+)$/,m=>`தரம் ${m[1]}`],[/^Grade (\d+) \(O\/L\)$/,m=>`தரம் ${m[1]} (சா.த.)`],[/^Grade (\d+) \(A\/L\)$/,m=>`தரம் ${m[1]} (உ.த.)`],
+ [/^(\d+) min$/,m=>`${m[1]} நிமிடம்`],[/^(.+) \((\d+) min\)$/,m=>`${trIn('ta',m[1])||m[1]} (${m[2]} நிமிடம்)`],
+ [/^about (LKR [\d,]+) a month(?: · save (LKR [\d,]+))?$/,m=>`மாதத்திற்குச் சுமார் ${m[1]}`+(m[2]?` · ${m[2]} சேமிப்பு`:'')],
+ [/^Pay (LKR [\d,]+) for (\d+) months$/,m=>`${m[2]} மாதங்களுக்கு ${m[1]} செலுத்துங்கள்`],
+ [/^Then plans from (LKR [\d,]+) for (\d+) months\.$/,m=>`பின்னர் ${m[2]} மாதங்களுக்கு ${m[1]} முதல் திட்டங்கள்.`],
+ [/^Your plan is active until (.+)\.$/,m=>`உங்கள் திட்டம் ${m[1]} வரை செயலில் உள்ளது.`],
+ [/^Plan active until (.+?) · (\d+) days? left\. Each part appears as soon as it's ready\.$/,m=>`திட்டம் ${m[1]} வரை செயலில் · மீதமுள்ள நாட்கள் ${m[2]}. ஒவ்வொரு பகுதியும் தயாரானதும் தோன்றும்.`],
+ [/^Plan active \(admin\)\. Each part appears as soon as it's ready\.$/,()=>'நிர்வாகக் கணக்கு. ஒவ்வொரு பகுதியும் தயாரானதும் தோன்றும்.'],
+ [/^\((\d+) months, (LKR [\d,]+)\)\. Your plan starts as soon as it's confirmed, usually within one working day\.$/,m=>`(${m[1]} மாதங்கள், ${m[2]}). உறுதியானதும், பொதுவாக ஒரு வேலை நாளுக்குள் உங்கள் திட்டம் தொடங்கும்.`],
+ [/^\((\d+) months, (LKR [\d,]+)\)\. The new months will be added after (.+)\.$/,m=>`(${m[1]} மாதங்கள், ${m[2]}). புதிய மாதங்கள் ${m[3]} க்குப் பின் சேர்க்கப்படும்.`],
+ [/^Writing your (.+)…$/,m=>`உங்கள் ${trIn('ta',m[1])||m[1]} தயாராகிறது…`],
+ [/^Saved to your Darsi account\.\s*(.*)$/,m=>`உங்கள் பாடம் கணக்கில் சேமிக்கப்பட்டது. ${m[1]}`],
+ [/^No template for (.+?) yet\..*$/,m=>`${m[1]} க்கு இன்னும் வார்ப்புரு இல்லை. உங்கள் பாடசாலையின் Word கோப்பை ஒருமுறை சேர்த்தால் அனைத்து ஆசிரியர்களுக்கும் கிடைக்கும்; அதுவரை நிலையான தினசரி பாடத் திட்ட அமைப்பு பயன்படும்.`],
+ [/^Template saved for (.+)\.$/,m=>`${m[1]} க்கு வார்ப்புரு சேமிக்கப்பட்டது.`],
+ [/^Active until (.+)$/,m=>`${m[1]} வரை செயலில்`],[/^Rejected(?:: (.*))?$/,m=>'நிராகரிக்கப்பட்டது'+(m[1]?`: ${trIn('ta',m[1])||m[1]}`:'')],
+ [/^Sri Lanka identity$/,()=>'இலங்கை அடையாளம்'],[/^Sri Lanka national identity link$/,()=>'தேசிய அடையாளத்துடனான தொடர்பு'],
+ [/^Photo for slide (\d+): (.*)$/,m=>`நழுவம் ${m[1]} க்கான படம்: ${m[2]}`],[/^Photo added to slide (\d+)\.?$/,m=>`நழுவம் ${m[1]} இல் படம் சேர்க்கப்பட்டது.`],
+ [/^Tap a photo to put it on slide (\d+)\..*$/,m=>`நழுவம் ${m[1]} இல் வைக்க ஒரு படத்தை அழுத்துங்கள். படங்கள் Wikimedia Commons இலிருந்து; உரிமைக் குறிப்பு தானாகச் சேர்க்கப்படும்.`],
+ [/^Server error \((\d+)\)\.$/,m=>`சேவையகப் பிழை (${m[1]}).`],
+ [/^Questions\? Email (\S+) with your reference ?(.*?)\.?$/,m=>`கேள்விகளா? உங்கள் குறிப்பு இலக்கம் ${m[2]} உடன் ${m[1]} க்கு மின்னஞ்சல் செய்யுங்கள்.`],
+ [/^(\d+) days? left$/,m=>`மீதமுள்ள நாட்கள்: ${m[1]}`],[/^My plan · (\d+) days? left$/,m=>`என் திட்டம் · ${m[1]} நாட்கள் மீதம்`],
+ [/^Your plan ends in (\d+) days?\.$/,m=>`உங்கள் திட்டம் ${m[1]} நாட்களில் முடிவடையும்.`],[/^Your plan ended on (.+)\.$/,m=>`உங்கள் திட்டம் ${m[1]} அன்று முடிவடைந்தது.`],
+ [/^Started (.+)$/,m=>`தொடக்கம் ${m[1]}`],[/^Ends (.+)$/,m=>`முடிவு ${m[1]}`],[/^Ended (.+)$/,m=>`முடிந்தது ${m[1]}`],
+ [/^(Weekly|Monthly) statement · Generated (.+)$/,m=>`${m[1]==='Weekly'?'வாராந்த அறிக்கை':'மாதாந்த அறிக்கை'} · தயாரித்தது ${m[2]}`],
+ [/^([▲▼]) (\d+)% vs previous (week|month) \((.+)\)$/,m=>`${m[1]} முந்தைய ${m[3]==='week'?'வாரத்துடன்':'மாதத்துடன்'} ஒப்பிடுகையில் ${m[2]}% (${m[4]})`],
+ [/^(.+) · Darsi subscriptions$/,m=>`${m[1]} · பாடம் சந்தாக்கள்`],[/^(\d+) · (LKR [\d,.]+)$/,m=>`${m[1]} · ${m[2]}`],
+ [/^(\d+) teachers · (\d+) with an active plan$/,m=>`${m[1]} ஆசிரியர்கள் · செயலில் உள்ள திட்டத்துடன் ${m[2]}`],
+ [/^Ask us at (.+)$/,m=>`${m[1]} இல் எங்களிடம் கேளுங்கள்`],
+ [/^This account was made on (.+)\. Please sign in at (.+)\.$/,m=>`இந்தக் கணக்கு ${m[1]} இல் உருவாக்கப்பட்டது. ${m[2]} இல் உள்நுழையுங்கள்.`],
+];
+
+const DICTS={ar:AR},PATS_BY={ar:PATS,si:PATS_SI,ta:PATS_TA},CIS={};
+function trIn(lang,k){k=String(k??'').trim();if(!k||lang==='en')return null;const d=DICTS[lang];if(!d)return null;const ci=CIS[lang]||(CIS[lang]=Object.fromEntries(Object.entries(d).map(([a,b])=>[a.toLowerCase(),b])));
+  const look=s=>{let v=d[s]??ci[s.toLowerCase()];if(v!=null)return v;for(const [re,f] of PATS_BY[lang]||[]){const m=s.match(re);if(m)return f(m)}return null};
+  let v=look(k);if(v==null&&ED.name!=='Darsi'&&k.includes(ED.name))v=look(k.split(ED.name).join('Darsi'));return v}
+function trKey(k){return trIn(UIL,k)}
+async function loadDict(l){if(DICTS[l]||l==='en'||l==='ar')return;try{DICTS[l]=await (await fetch(`i18n/${l}.json`,{cache:'force-cache'})).json()}catch{}}
+const LOC=()=>typeof UIL==='undefined'?'en-GB':UIL==='ar'?'ar-QA-u-nu-latn':UIL==='si'?'si-LK':UIL==='ta'?'ta-LK':'en-GB';
+let UIL=(()=>{try{return localStorage.getItem('darsi.ui')}catch{return null}})()||(/^ar/i.test(navigator.language||'')?'ar':/^si/i.test(navigator.language||'')?'si':/^ta/i.test(navigator.language||'')?'ta':'en');
 const I18N_SKIP='script,style,textarea,svg,code,.face,[data-noi18n],#vbox';
 const I18N_ATTR=['placeholder','aria-label','title'];
 function trText(n){
@@ -1651,7 +1724,7 @@ function trText(n){
 }
 function trAttrs(el){if(el.closest('script,style,svg,.face,[data-noi18n],#vbox'))return;el.__enA=el.__enA||{};for(const a of I18N_ATTR){const cur=el.getAttribute(a);if(cur==null)continue;if(el.__enA['t_'+a]===cur)continue;const v=trKey(cur);el.__enA[a]=cur;if(v!=null){el.__enA['t_'+a]=v;el.setAttribute(a,v)}}}
 function trTree(root){
-  if(UIL!=='ar'||!root)return;
+  if(UIL==='en'||!DICTS[UIL]||!root)return;
   if(root.nodeType===3)return trText(root);
   if(root.nodeType!==1)return;
   trAttrs(root);root.querySelectorAll?.('[placeholder],[aria-label],[title]').forEach(trAttrs);
@@ -1673,18 +1746,22 @@ function bilFix(root){
 const i18nObs=new MutationObserver(ms=>{
   const pack=[];
   for(const m of ms){
-    if(m.type==='characterData'){const t=m.target;if(ED.name!=='Darsi'&&/Darsi/.test(t.nodeValue))t.nodeValue=t.nodeValue.replace(/Darsi/g,ED.name);if(UIL==='ar'&&!(t.__tr!==undefined&&t.nodeValue===t.__tr))trText(t);if(t.parentElement?.closest('#panel,#vbox')&&t.nodeValue.trim().includes('\n'))pack.push(t.parentElement);continue}
-    if(m.type==='attributes'){if(UIL==='ar')trAttrs(m.target);continue}
-    m.addedNodes.forEach(nd=>{brandTree(nd);const el=nd.nodeType===1?nd:nd.parentElement;if(el?.closest?.('#panel,#vbox'))pack.push(nd.nodeType===1?nd:el);if(UIL==='ar')trTree(nd)});
+    if(m.type==='characterData'){const t=m.target;if(ED.name!=='Darsi'&&/Darsi/.test(t.nodeValue))t.nodeValue=t.nodeValue.replace(/Darsi/g,ED.name);if(UIL!=='en'&&!(t.__tr!==undefined&&t.nodeValue===t.__tr))trText(t);if(t.parentElement?.closest('#panel,#vbox')&&t.nodeValue.trim().includes('\n'))pack.push(t.parentElement);continue}
+    if(m.type==='attributes'){if(UIL!=='en')trAttrs(m.target);continue}
+    m.addedNodes.forEach(nd=>{brandTree(nd);const el=nd.nodeType===1?nd:nd.parentElement;if(el?.closest?.('#panel,#vbox'))pack.push(nd.nodeType===1?nd:el);if(UIL!=='en')trTree(nd)});
   }
   pack.forEach(bilFix);
 });
-function setUI(l,first){
+async function setUI(l,first){
+  if(!ED.uiLangs.includes(l))l='en';
+  if(l!=='en')await loadDict(l);if(!DICTS[l])l='en';
+  if(!first)untrAll();
   UIL=l;try{localStorage.setItem('darsi.ui',l)}catch{}
-  const h=document.documentElement;h.lang=l==='ar'?'ar':'en';h.dir=l==='ar'?'rtl':'ltr';
+  const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
   const b=$('#uiBtn');if(b){b.textContent=l==='ar'?'English':'العربية';b.lang=l==='ar'?'en':'ar'}
-  document.title=l==='ar'?'درسي · ارفع الدرس واحصل على الحزمة كاملة':ED.name+' lesson pack builder';
-  if(l==='ar')trTree(document.body);else if(!first)untrAll();
+  const s=$('#uiSel');if(s)s.value=l;
+  document.title=l==='ar'?'درسي · ارفع الدرس واحصل على الحزمة كاملة':l==='si'?'පාඩම · පාඩම් කට්ටල සාදන්නා':l==='ta'?'பாடம் · பாடத் தொகுப்பு உருவாக்கி':ED.name+' lesson pack builder';
+  if(l!=='en')trTree(document.body);
   if(!first){try{render();renderProf();if(state.view&&state.view!=='app'&&state.view!=='auth')showView(state.view)}catch{}}
 }
 i18nObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18N_ATTR});
@@ -1697,7 +1774,10 @@ function applyEdition(){
   $('#priceLine').innerHTML=ED.priceStyle==='total'?`<b>Try 1 lesson pack free.</b> Then plans from ${esc(money(p0[1]))} for ${p0[0]} months.`:`<b>Try 1 lesson pack free.</b> Then from ${esc(money(per))} a month.`;
   $('#footCo').textContent=`${ED.name} · ${ED.company}`;$('#footPriv').href=ED.privacy;$('#footTerms').href=ED.terms;
   if(ED.email){$('#footMail').href='mailto:'+ED.email;$('#footMail').textContent=ED.email}else $('#footMail').hidden=true;
-  if(!ED.uiLangs.includes('ar')){$('#uiBtn').hidden=true;UIL='en'}
+  if(!ED.uiLangs.includes('ar')){$('#uiBtn').hidden=true;if(!ED.uiLangs.includes(UIL))UIL='en'}
+  if(ED.uiLangs.length>2){const s=document.createElement('select');s.id='uiSel';s.className='hsel';s.setAttribute('data-noi18n','');s.setAttribute('aria-label','Language / භාෂාව / மொழி');
+    s.innerHTML=ED.uiLangs.map(l=>`<option value="${l}">${({en:'English',si:'සිංහල',ta:'தமிழ்',ar:'العربية'})[l]}</option>`).join('');s.value=UIL;s.onchange=()=>setUI(s.value);$('#uiBtn').after(s);
+    loadDict('si');loadDict('ta')}
   if(ED.key==='lk'){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap';document.head.append(l);
     document.querySelector('meta[name=description]')?.setAttribute('content','Paadam turns any lesson into a full pack for Sri Lankan teachers: lesson plan, differentiated worksheets, PowerPoint, Sri Lankan identity activities and smart board games, in English, Sinhala or Tamil.')}
   brandTree(document.body);
