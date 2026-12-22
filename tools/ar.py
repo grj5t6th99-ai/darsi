@@ -167,6 +167,16 @@ AR = {
 "Name: ______________________   Class: ________   Date: ____________":"الاسم: ______________________   الصف: ________   التاريخ: ____________",
 "Memory Match: cut out the cards":"لعبة الذاكرة: قصّ البطاقات","Word":"الكلمة","Meaning":"المعنى","Learning resources":"مصادر التعلم",
 "Teacher's name":"اسم المعلم","Teacher's Name":"اسم المعلم",
+"Statements":"الكشوف المالية","Weekly":"أسبوعي","Monthly":"شهري","‹ Previous":"‹ السابق","This week":"هذا الأسبوع","This month":"هذا الشهر",
+"Previous period":"الفترة السابقة","Next period":"الفترة التالية","Download Excel (.csv)":"تنزيل Excel ‏(.csv)","Print / Save PDF":"طباعة / حفظ PDF",
+"Statement of payments received":"كشف المدفوعات المستلمة","Total received":"إجمالي المستلم","By plan":"حسب الاشتراك","By day":"حسب اليوم","By week":"حسب الأسبوع","Total":"الإجمالي",
+"Revenue for the week":"إيرادات الأسبوع","Revenue for the month":"إيرادات الشهر","Cash received":"النقد المستلم","Revenue earned (plan days used in this period)":"الإيراد المكتسب (أيام الاشتراك المستخدمة في هذه الفترة)",
+"Paid in advance, not yet earned, at period end":"مدفوع مقدمًا ولم يُكتسب بعد في نهاية الفترة","Awaiting confirmation now":"بانتظار التأكيد حاليًا","Date received":"تاريخ الاستلام","Method":"طريقة الدفع","Plan period":"فترة الاشتراك",
+"No payments were confirmed in this period.":"لم تُؤكد أي مدفوعات في هذه الفترة.",
+"Payments count on the day you pressed Activate. \"Revenue earned\" spreads each plan's price evenly over its days, so a 12-month plan earns about one twelfth each month.":"تُحتسب الدفعة في يوم الضغط على «تفعيل». ويوزّع «الإيراد المكتسب» سعر كل اشتراك بالتساوي على أيامه، فيكتسب اشتراك 12 شهرًا نحو جزء من اثني عشر كل شهر.",
+"Your plan is active":"اشتراكك نشط","Expires on":"ينتهي في","Days":"أيام","Hours":"ساعات","Minutes":"دقائق","Seconds":"ثوانٍ","Time left on your plan":"الوقت المتبقي في اشتراكك",
+"Renew now: the new months start after this date, so you lose nothing.":"جدّد الآن: تبدأ الأشهر الجديدة بعد هذا التاريخ، فلن تخسر شيئًا.",
+"Choose a plan below to keep creating lessons.":"اختر اشتراكًا أدناه لمتابعة إنشاء الدروس.",
 # kids/grades
 "KG1":"الروضة 1","KG2":"الروضة 2",
 }
