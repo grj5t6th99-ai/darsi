@@ -1362,7 +1362,7 @@ async function authSubmit(){
 }
 async function afterLogin(user){
   me=user;
-  isAdm=((await sb.from('admins').select('user_id').eq('user_id',user.id)).data||[]).length>0;
+  {const ad=((await sb.from('admins').select('user_id,edition').eq('user_id',user.id)).data||[])[0];isAdm=!!ad&&(ad.edition||'gcc')===ED.key}
   myRow=(await sb.from('profiles').select('*').eq('id',user.id).maybeSingle()).data||{};
   if(!isAdm&&myRow.edition&&myRow.edition!==ED.key){const other=EDITIONS[myRow.edition];await sb.auth.signOut();me=null;myRow=null;showAuth('in');toast(`This account was made on ${other.name}. Please sign in at ${other.key==='lk'?'teach.viibe.store':'darsi.unityfacilities.qa'}.`);return}
   mySchool=myRow.school_id?(await sb.from('schools').select('*').eq('id',myRow.school_id).maybeSingle()).data:null;
