@@ -197,7 +197,7 @@ drop policy if exists "settings admin write" on public.settings;
 create policy "settings admin write" on public.settings for all using (public.is_admin()) with check (public.is_admin());
 insert into public.settings (key, value) values ('payment', jsonb_build_object(
   'company', 'viibe.store', 'account_name', '', 'bank', '', 'branch', '', 'account_no', '', 'qr', '',
-  'email', ''))
+  'email', 'hello@viibe.store'))
   on conflict (key) do nothing;
 
 -- ---------- admin overview ----------

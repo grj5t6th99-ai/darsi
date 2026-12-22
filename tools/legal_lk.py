@@ -96,7 +96,7 @@ terms='''
 
 
 import re
-EMAIL='__EMAIL__'
+EMAIL='hello@viibe.store'
 def lk(t):
     t=t.replace('Unity Facilities Management &amp; Services WLL, Doha, Qatar','viibe.store, Sri Lanka')
     t=t.replace('Darsi is a lesson pack builder for teachers','Paadam is a lesson pack builder for teachers')

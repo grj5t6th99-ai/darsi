@@ -447,15 +447,16 @@ const EDITIONS={
   grades:['KG1','KG2',...Array.from({length:12},(_,i)=>'Grade '+(i+1))],
   subjects:['Science','Mathematics','English','Arabic','Islamic Studies','Social Studies','#History','ICT / Computing','Art','Physical Education','Biology','Chemistry','Physics','Geography']},
  lk:{key:'lk',name:'Paadam',cur:'LKR',priceStyle:'total',plans:[[3,1000],[6,1500],[12,2000]],countries:['Sri Lanka'],
-  live:{url:'',key:''},
-  company:'viibe.store',email:'',phoneEx:'+94 77 123 4567',privacy:'privacy-lk.html',terms:'terms-lk.html',uiLangs:['en'],
+  live:null,
+  company:'viibe.store',email:'hello@viibe.store',phoneEx:'+94 77 123 4567',privacy:'privacy-lk.html',terms:'terms-lk.html',uiLangs:['en'],
   methods:[['bank','Bank transfer',[['Account name','account_name'],['Bank','bank'],['Branch','branch'],['Account number','account_no']]],['qr','LankaQR / mobile wallet',[['Pay to','company'],['LankaQR or wallet number','qr']]]],
-  payFields:[['company','Business name','viibe.store'],['account_name','Bank account name',''],['bank','Bank name',''],['branch','Branch',''],['account_no','Account number',''],['qr','LankaQR merchant or wallet number (optional)','e.g. eZ Cash 077 123 4567'],['email','Email for payment slips','']],
+  payFields:[['company','Business name','viibe.store'],['account_name','Bank account name',''],['bank','Bank name',''],['branch','Branch',''],['account_no','Account number',''],['qr','LankaQR merchant or wallet number (optional)','e.g. eZ Cash 077 123 4567'],['email','Email for payment slips','hello@viibe.store']],
   langs:[['en','English'],['si','Sinhala'],['ta','Tamil'],['en_si','English + Sinhala terms'],['en_ta','English + Tamil terms'],['both_si','English and Sinhala (every line)'],['both_ta','English and Tamil (every line)']],
   grades:Array.from({length:13},(_,i)=>'Grade '+(i+1)+(i===9||i===10?' (O/L)':i>=11?' (A/L)':'')),
   subjects:['Mathematics','Science','English','Sinhala','Tamil','Buddhism','Hinduism','Islam','Christianity','History','Geography','Civic Education','Health and Physical Education','ICT','Commerce','Accounting','Business Studies','Economics','Biology','Chemistry','Physics','Combined Mathematics','Art','Music','Dancing','Drama and Theatre','Agriculture','Design and Technology','Entrepreneurship Studies']}
 };
-const ED=EDITIONS[(()=>{const q=new URLSearchParams(location.search).get('ed');if(q&&EDITIONS[q])return q;return /(^|\.)viibe\.store$/i.test(location.hostname)?'lk':'gcc'})()];
+const ED0=EDITIONS[(()=>{const q=new URLSearchParams(location.search).get('ed');if(q&&EDITIONS[q])return q;return /(^|\.)viibe\.store$/i.test(location.hostname)?'lk':'gcc'})()];
+const ED={...ED0,live:ED0.live||EDITIONS.gcc.live,payKey:ED0.key==='lk'?'payment_lk':'payment'};
 const money=n=>ED.cur+' '+Math.round(+n||0).toLocaleString('en-US');
 const lkNat=()=>ED.key==='lk'&&/^Sri Lanka national/.test(state?.settings?.curr||'');
 const isBoth=l=>l==='both'||/^both_/.test(l||'');
@@ -1308,7 +1309,7 @@ dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 document.addEventListener('change',e=>{if(e.target.id==='showAns'){state.answers=e.target.checked;render()}else if(e.target.closest('.in'))readForm()});
 document.addEventListener('input',e=>{if(e.target.closest('.in'))readForm()});
 document.addEventListener('submit',async e=>{if(e.target.id==='authForm'){e.preventDefault();authSubmit();return}
-  if(e.target.id==='payForm'){e.preventDefault();const v={...payInfo};for(const k of ED.payFields.map(x=>x[0]))v[k]=$('#ps_'+k).value.trim();const {error}=await sb.from('settings').upsert({key:'payment',value:v});if(error){toast(error.message);return}payInfo=v;toast('Payment details saved.');return}
+  if(e.target.id==='payForm'){e.preventDefault();const v={...payInfo};for(const k of ED.payFields.map(x=>x[0]))v[k]=$('#ps_'+k).value.trim();const {error}=await sb.from('settings').upsert({key:ED.payKey,value:v});if(error){toast(error.message);return}payInfo=v;toast('Payment details saved.');return}
   if(e.target.id==='pform'){e.preventDefault();if(picker){picker.q=$('#pq').value.trim();if(picker.q)runPicker()}return}
   if(e.target.dataset?.ren){e.preventDefault();const x=savedList.find(y=>y.id===e.target.dataset.ren),v=$('#renIn').value.trim();renaming=null;if(x&&v){try{await libPut({...x,title:v.slice(0,120),renamed:true})}catch{toast('Could not rename.')}}renderLibView();return}
   if(e.target.id==='scrForm'){e.preventDefault();const w=G.ws?.[G.i];if(!w)return;const v=$('#scrIn').value.trim().toLowerCase().replace(/\s+/g,' '),ans=String(w.word).trim().toLowerCase().replace(/\s+/g,' ');if(v===ans){G.ok=true;G.score++}else G.ok=false;render();setTimeout(()=>$('#scrIn')?.focus(),0);return}
@@ -1353,7 +1354,7 @@ async function authSubmit(){
   const email=$('#auEmail').value.trim(),pass=$('#auPass').value,name=$('#auName').value.trim(),go=$('#authGo');go.disabled=true;
   try{
     if(authMode==='in'){const {data,error}=await sb.auth.signInWithPassword({email,password:pass});if(error)throw error;await afterLogin(data.user)}
-    else if(authMode==='up'){if(!name)throw {message:'Please enter your full name.'};if(pass.length<8)throw {message:'Use at least 8 characters for your password.'};const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session)await afterLogin(data.user);else showAuth('check')}
+    else if(authMode==='up'){if(!name)throw {message:'Please enter your full name.'};if(pass.length<8)throw {message:'Use at least 8 characters for your password.'};const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name,edition:ED.key},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session)await afterLogin(data.user);else showAuth('check')}
     else if(authMode==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;showAuth('check')}
     else if(authMode==='reset'){if(pass.length<8)throw {message:'Use at least 8 characters.'};const {data,error}=await sb.auth.updateUser({password:pass});if(error)throw error;history.replaceState(null,'',location.pathname);toast('Password saved.');await afterLogin(data.user)}
   }catch(e){toast(/Invalid login/i.test(e?.message||'')?'Email or password is not right.':/Email not confirmed/i.test(e?.message||'')?'Please confirm your email first: open the link we sent you.':(e?.message||'Something went wrong.'))}
@@ -1363,11 +1364,12 @@ async function afterLogin(user){
   me=user;
   isAdm=((await sb.from('admins').select('user_id').eq('user_id',user.id)).data||[]).length>0;
   myRow=(await sb.from('profiles').select('*').eq('id',user.id).maybeSingle()).data||{};
+  if(!isAdm&&myRow.edition&&myRow.edition!==ED.key){const other=EDITIONS[myRow.edition];await sb.auth.signOut();me=null;myRow=null;showAuth('in');toast(`This account was made on ${other.name}. Please sign in at ${other.key==='lk'?'teach.viibe.store':'darsi.unityfacilities.qa'}.`);return}
   mySchool=myRow.school_id?(await sb.from('schools').select('*').eq('id',myRow.school_id).maybeSingle()).data:null;
   const d=myRow.data||{};
   profile=d.name?{...d,school:mySchool?.name||'',country:myRow.country,schoolId:myRow.school_id,phone:myRow.phone}:null;
   tplBuf=null;tplSrc='';
-  payInfo=(await sb.from('settings').select('value').eq('key','payment').maybeSingle()).data?.value||{};
+  payInfo=(await sb.from('settings').select('value').eq('key',ED.payKey).maybeSingle()).data?.value||{};
   await loadSub();
   ['#homeBtn','#planBtn','#outBtn','#profBtn','#libBtn','#fbBtn'].forEach(s=>$(s).hidden=false);$('#admBtn').hidden=!isAdm;
   applyProfile(false);renderProf();await libRefresh();
@@ -1467,7 +1469,7 @@ function finCalc(subs,[s,e]){
     plans:[3,6,12].map(m=>[m,rows.filter(x=>x.months===m).length,sum(rows.filter(x=>x.months===m))]),earned,unearned,got};
 }
 async function finBody(){
-  const [subs,pend]=await Promise.all([sb.from('subscriptions').select('*').eq('status','active').limit(10000),sb.from('subscriptions').select('amount_qar').eq('status','pending').limit(1000)]);
+  const [subs,pend]=await Promise.all([sb.from('subscriptions').select('*').eq('edition',ED.key).eq('status','active').limit(10000),sb.from('subscriptions').select('amount_qar').eq('edition',ED.key).eq('status','pending').limit(1000)]);
   if(subs.error)throw subs.error;
   const all=subs.data||[],ids=[...new Set(all.map(x=>x.user_id))],pr=ids.length?(await sb.from('profiles').select('id,full_name,email,ref_code').in('id',ids)).data||[]:[];
   const P=Object.fromEntries(pr.map(x=>[x.id,x])),rng=finRange(FIN.mode,FIN.off),cur=finCalc(all,rng),prev=finCalc(all,finRange(FIN.mode,FIN.off-1));
@@ -1510,7 +1512,7 @@ async function renderAdmin(){
   v.innerHTML=`<div class="lhead"><h2>Admin</h2></div><div class="atabs">${tabs.map(([k,l])=>`<button class="tb${admTab===k?' pri':''}" data-adm="${k}">${l}</button>`).join('')}</div><div id="admBody">${body}</div>`;
   try{
     if(admTab==='pay'){
-      const subs=(await sb.from('subscriptions').select('*').order('requested_at',{ascending:false}).limit(200)).data||[];
+      const subs=(await sb.from('subscriptions').select('*').eq('edition',ED.key).order('requested_at',{ascending:false}).limit(200)).data||[];
       const ids=[...new Set(subs.map(s=>s.user_id))],pr=ids.length?(await sb.from('profiles').select('id,full_name,email,phone,ref_code').in('id',ids)).data||[]:[];
       const P=Object.fromEntries(pr.map(x=>[x.id,x]));admData.subs=subs;
       const row=s=>{const t=P[s.user_id]||{};return `<tr><td>${esc(fmtD(s.requested_at))}</td><td><b>${esc(t.full_name||'')}</b><br><small>${esc(t.email||'')}${t.phone?' · '+esc(t.phone):''}</small></td><td>${esc(t.ref_code||'')}</td><td>${esc(s.months)} mo · ${money(s.amount_qar)}<br><small>${esc(s.method||'')}</small></td><td>${s.slip_path?`<button class="tb" data-slip="${esc(s.id)}">View slip</button>`:'<small>By email</small>'}</td><td>${s.status==='pending'?`<div class="kb"><button class="tb pri" data-activate="${esc(s.id)}">Activate</button><button class="tb" data-reject="${esc(s.id)}">Reject</button></div>`:esc(s.status==='active'?'Active until '+fmtD(s.ends_at):'Rejected'+(s.note?': '+s.note:''))}</td></tr>`};
@@ -1519,16 +1521,16 @@ async function renderAdmin(){
     }
     if(admTab==='fin')body=await finBody();
     if(admTab==='teachers'){
-      const t=(await sb.from('admin_teachers').select('*').order('created_at',{ascending:false}).limit(1000)).data||[];
+      const t=(await sb.from('admin_teachers').select('*').eq('edition',ED.key).order('created_at',{ascending:false}).limit(1000)).data||[];
       const act=t.filter(x=>x.active_until&&Date.parse(x.active_until)>Date.now()).length;
       body=`<p><b>${t.length}</b> teachers · <b>${act}</b> with an active plan</p><table class="atable stack"><thead><tr><th>Teacher</th><th>Reference</th><th>Country · School</th><th>Joined</th><th>Plan until</th><th>AI calls (30 days)</th></tr></thead><tbody>${t.map(x=>`<tr><td><b>${esc(x.full_name||'')}</b><br><small>${esc(x.email||'')}${x.phone?' · '+esc(x.phone):''}</small></td><td>${esc(x.ref_code)}</td><td>${esc([x.country,x.school].filter(Boolean).join(' · '))}</td><td>${esc(fmtD(x.created_at))}</td><td>${x.active_until?(Date.parse(x.active_until)>Date.now()?`${esc(fmtD(x.active_until))}<br><small>${daysLeft(Date.parse(x.active_until))} days left</small>`:`<small>Ended ${esc(fmtD(x.active_until))}</small>`):'Free trial'}</td><td>${esc(x.calls_30d)}</td></tr>`).join('')}</tbody></table>`;
     }
     if(admTab==='schools'){
-      const s=(await sb.from('schools').select('*').order('country').order('name')).data||[];admData.schools=s;
+      const s=(await sb.from('schools').select('*').in('country',ED.countries).order('country').order('name')).data||[];admData.schools=s;
       body=`<table class="atable stack"><thead><tr><th>School</th><th>Country</th><th>Lesson plan template</th><th></th></tr></thead><tbody>${s.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.country)}</td><td>${x.template_path?'On file':'Standard layout'}</td><td><button class="tb" data-stpl="${esc(x.id)}">${x.template_path?'Replace template':'Add template'}</button></td></tr>`).join('')}</tbody></table><p class="note">A school's template is filled automatically for every teacher who chooses that school.</p>`;
     }
     if(admTab==='feedback'){
-      const f=(await sb.from('feedback').select('*').order('created_at',{ascending:false}).limit(300)).data||[];
+      const f=(await sb.from('feedback').select('*').eq('edition',ED.key).order('created_at',{ascending:false}).limit(300)).data||[];
       const ids=[...new Set(f.map(x=>x.user_id).filter(Boolean))],pr=ids.length?(await sb.from('profiles').select('id,full_name,email,phone').in('id',ids)).data||[]:[];const P=Object.fromEntries(pr.map(x=>[x.id,x]));
       const rated=f.filter(x=>x.rating),avg=rated.length?(rated.reduce((s,x)=>s+x.rating,0)/rated.length).toFixed(1):'—';
       const PART={general:'General',plan:'Lesson plan',ws:'Worksheets',slides:'PowerPoint',qid:'National identity',games:'Games',payment:'Plan and payment',bug:'Problem',idea:'Idea'};
