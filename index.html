@@ -1177,7 +1177,7 @@ async function openProf(){await getTemplate();
   ${LIVE?`<label for="pCountry">Country</label><select id="pCountry"><option value="">Choose your country</option>${GCC.map(c=>`<option${(myRow?.country||'')===c?' selected':''}>${c}</option>`).join('')}</select>
   <label for="pSchoolSel">School</label><select id="pSchoolSel">${await schoolOptions(myRow?.country,myRow?.school_id)}</select>
   <div id="pSchoolNewBox" hidden><label for="pSchoolNew">School name</label><input type="text" id="pSchoolNew" placeholder="Full school name"></div>
-  <label for="pPhone">Mobile number</label><input type="tel" id="pPhone" value="${esc(myRow?.phone||'')}" autocomplete="tel" placeholder="e.g. ${esc(ED.phoneEx)}" required>`:`<label for="pSchool">School</label><input type="text" id="pSchool" value="${esc(P.school)}" placeholder="e.g. Hartford American School">`}
+  <label for="pPhone">Mobile number</label><input type="tel" id="pPhone" value="${esc(myRow?.phone||'')}" autocomplete="tel" placeholder="e.g. ${esc(ED.phoneEx)}" required>`:`<label for="pSchool">School</label><input type="text" id="pSchool" value="${esc(P.school)}" placeholder="Full school name">`}
   <label>Subjects you teach and their main textbook</label><div id="pSubs">${(A(P.subjects).length?P.subjects:[{name:'',book:''}]).map(row).join('')}</div>
   <button type="button" class="tb" data-act="addrow" style="margin-top:8px">Add subject</button>
   <label>Grades you teach</label><div class="gchk">${GRADES.map(g=>`<label><input type="checkbox" value="${g}" ${A(P.grades).includes(g)?'checked':''}>${g}</label>`).join('')}</div>
