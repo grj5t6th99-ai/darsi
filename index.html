@@ -1578,9 +1578,12 @@ async function liveSaveProfile(P){
   mySchool=(await sb.from('schools').select('*').eq('id',sid).maybeSingle()).data;tplBuf=null;tplSrc='';
   P.school=mySchool?.name||'';P.country=country;P.schoolId=sid;
 }
+// Schools kept in the database (with their templates) but not offered to new teachers.
+const HIDDEN_SCHOOLS=/hartford/i;
 async function schoolOptions(country,cur){
   const list=country?(await sb.from('schools').select('id,name,template_path').eq('country',country).order('name')).data||[]:[];
-  return `<option value="">Choose your school</option>${list.map(s=>`<option value="${esc(s.id)}"${s.id===cur?' selected':''}>${esc(s.name)}${s.template_path?' (template on file)':''}</option>`).join('')}<option value="new">My school isn't listed</option>`;
+  const shown=list.filter(s=>s.id===cur||!HIDDEN_SCHOOLS.test(s.name||''));
+  return `<option value="">Choose your school</option>${shown.map(s=>`<option value="${esc(s.id)}"${s.id===cur?' selected':''}>${esc(s.name)}${s.template_path?' (template on file)':''}</option>`).join('')}<option value="new">My school isn't listed</option>`;
 }
 
 $('#grade').innerHTML=GRADES.map(g=>`<option${g==='Grade 5'?' selected':''}>${g}</option>`).join('');
