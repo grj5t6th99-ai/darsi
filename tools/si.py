@@ -133,4 +133,17 @@ SI = {
 "Awaiting confirmation now":"තහවුරු කිරීමට බලාපොරොත්තුවෙන්","Date received":"ලැබුණු දිනය","Method":"ක්‍රමය","Plan period":"සැලසුම් කාලය","No payments were confirmed in this period.":"මෙම කාලයේ කිසිදු ගෙවීමක් තහවුරු කර නැත.",
 "Your plan is active":"ඔබේ සැලසුම සක්‍රියයි","Expires on":"කල් ඉකුත් වන්නේ","Days":"දින","Hours":"පැය","Minutes":"මිනිත්තු","Seconds":"තත්පර","Time left on your plan":"ඔබේ සැලසුමේ ඉතිරි කාලය",
 "Renew now: the new months start after this date, so you lose nothing.":"දැන් අලුත් කරන්න: නව මාස මෙම දිනයෙන් පසු ආරම්භ වන නිසා ඔබට කිසිවක් අහිමි නොවේ.",
+# admin free pack
+"teachers ·":"ගුරුවරු ·",
+"with an active plan ·":"සක්‍රිය සැලසුමක් සහිත ·",
+"used their free pack":"නොමිලේ කට්ටලය භාවිත කළා",
+"No plan":"සැලසුමක් නැත",
+"Not used yet":"තවම භාවිත කර නැත",
+"Used":"භාවිත කළා",
+"Used up":"අවසන්",
+"Free pack":"නොමිලේ කට්ටලය",
+"Paid packs":"ගෙවූ කට්ටල",
+"12 of 12 AI calls":"AI ඉල්ලීම් 12 න් 12",
+"Each account gets one free lesson pack (up to 12 AI calls for its parts and changes). After that the site asks the teacher to choose a plan. Admin accounts are not counted.":"සෑම ගිණුමකටම නොමිලේ පාඩම් කට්ටලයක් ලැබේ (එහි කොටස් සහ වෙනස්කම් සඳහා AI ඉල්ලීම් 12 ක් දක්වා). ඉන්පසු සැලසුමක් තෝරා ගන්නා ලෙස අඩවිය ගුරුවරයාගෙන් ඉල්ලයි. පරිපාලක ගිණුම් ගණන් නොගැනේ.",
+"AI calls (30 days)":"AI ඉල්ලීම් (දින 30)",
 }

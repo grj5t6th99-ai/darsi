@@ -133,4 +133,17 @@ TA = {
 "Awaiting confirmation now":"உறுதிப்படுத்தலுக்குக் காத்திருப்பவை","Date received":"பெற்ற திகதி","Method":"முறை","Plan period":"திட்டக் காலம்","No payments were confirmed in this period.":"இக்காலத்தில் எந்தக் கட்டணமும் உறுதிப்படுத்தப்படவில்லை.",
 "Your plan is active":"உங்கள் திட்டம் செயலில் உள்ளது","Expires on":"காலாவதியாகும் திகதி","Days":"நாட்கள்","Hours":"மணி","Minutes":"நிமிடம்","Seconds":"விநாடி","Time left on your plan":"உங்கள் திட்டத்தில் மீதமுள்ள நேரம்",
 "Renew now: the new months start after this date, so you lose nothing.":"இப்போதே புதுப்பியுங்கள்: புதிய மாதங்கள் இந்தத் திகதிக்குப் பின் தொடங்குவதால் எதையும் இழக்க மாட்டீர்கள்.",
+# admin free pack
+"teachers ·":"ஆசிரியர்கள் ·",
+"with an active plan ·":"செயலில் உள்ள திட்டத்துடன் ·",
+"used their free pack":"இலவசத் தொகுப்பைப் பயன்படுத்தினர்",
+"No plan":"திட்டம் இல்லை",
+"Not used yet":"இன்னும் பயன்படுத்தவில்லை",
+"Used":"பயன்படுத்தப்பட்டது",
+"Used up":"முடிந்தது",
+"Free pack":"இலவசத் தொகுப்பு",
+"Paid packs":"கட்டணத் தொகுப்புகள்",
+"12 of 12 AI calls":"12 இல் 12 AI கோரிக்கைகள்",
+"Each account gets one free lesson pack (up to 12 AI calls for its parts and changes). After that the site asks the teacher to choose a plan. Admin accounts are not counted.":"ஒவ்வொரு கணக்கிற்கும் ஒரு இலவசப் பாடத் தொகுப்பு கிடைக்கும் (அதன் பகுதிகள் மற்றும் மாற்றங்களுக்கு 12 AI கோரிக்கைகள் வரை). அதன் பின் ஒரு திட்டத்தைத் தேர்வு செய்யுமாறு தளம் கேட்கும். நிர்வாகக் கணக்குகள் கணக்கிடப்படுவதில்லை.",
+"AI calls (30 days)":"AI கோரிக்கைகள் (30 நாட்கள்)",
 }

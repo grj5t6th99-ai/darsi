@@ -179,4 +179,16 @@ AR = {
 "Choose a plan below to keep creating lessons.":"اختر اشتراكًا أدناه لمتابعة إنشاء الدروس.",
 # kids/grades
 "KG1":"الروضة 1","KG2":"الروضة 2",
+# admin free pack
+"with an active plan ·":"باشتراك نشط ·",
+"used their free pack":"استخدموا الحزمة المجانية",
+"No plan":"لا يوجد اشتراك",
+"Not used yet":"لم تُستخدم بعد",
+"Used":"مستخدمة",
+"Used up":"انتهت",
+"Free pack":"الحزمة المجانية",
+"Paid packs":"الحزم المدفوعة",
+"12 of 12 AI calls":"12 من 12 طلبًا للذكاء الاصطناعي",
+"Each account gets one free lesson pack (up to 12 AI calls for its parts and changes). After that the site asks the teacher to choose a plan. Admin accounts are not counted.":"لكل حساب حزمة دروس مجانية واحدة (حتى 12 طلبًا للذكاء الاصطناعي لأجزائها وتعديلاتها). بعد ذلك يطلب الموقع من المعلم اختيار اشتراك. حسابات الإدارة غير محتسبة.",
+"AI calls (30 days)":"طلبات الذكاء الاصطناعي (30 يومًا)",
 }
