@@ -146,4 +146,7 @@ SI = {
 "12 of 12 AI calls":"AI ඉල්ලීම් 12 න් 12",
 "Each account gets one free lesson pack (up to 12 AI calls for its parts and changes). After that the site asks the teacher to choose a plan. Admin accounts are not counted.":"සෑම ගිණුමකටම නොමිලේ පාඩම් කට්ටලයක් ලැබේ (එහි කොටස් සහ වෙනස්කම් සඳහා AI ඉල්ලීම් 12 ක් දක්වා). ඉන්පසු සැලසුමක් තෝරා ගන්නා ලෙස අඩවිය ගුරුවරයාගෙන් ඉල්ලයි. පරිපාලක ගිණුම් ගණන් නොගැනේ.",
 "AI calls (30 days)":"AI ඉල්ලීම් (දින 30)",
+"This mobile number is already registered to another account. Sign in with that account, or use a different number.":"මෙම ජංගම අංකය දැනටමත් වෙනත් ගිණුමක ලියාපදිංචි කර ඇත. එම ගිණුමෙන් පිවිසෙන්න, නැතහොත් වෙනත් අංකයක් භාවිත කරන්න.",
+"Please add your mobile number in your profile to use your free lesson pack.":"ඔබේ නොමිලේ පාඩම් කට්ටලය භාවිත කිරීමට කරුණාකර ඔබේ පැතිකඩට ජංගම අංකය එක් කරන්න.",
+"The free lesson pack for this mobile number has already been used. Choose a plan to keep creating lessons.":"මෙම ජංගම අංකය සඳහා නොමිලේ පාඩම් කට්ටලය දැනටමත් භාවිත කර ඇත. තවත් පාඩම් සෑදීමට සැලසුමක් තෝරන්න.",
 }

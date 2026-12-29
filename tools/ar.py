@@ -191,4 +191,7 @@ AR = {
 "12 of 12 AI calls":"12 من 12 طلبًا للذكاء الاصطناعي",
 "Each account gets one free lesson pack (up to 12 AI calls for its parts and changes). After that the site asks the teacher to choose a plan. Admin accounts are not counted.":"لكل حساب حزمة دروس مجانية واحدة (حتى 12 طلبًا للذكاء الاصطناعي لأجزائها وتعديلاتها). بعد ذلك يطلب الموقع من المعلم اختيار اشتراك. حسابات الإدارة غير محتسبة.",
 "AI calls (30 days)":"طلبات الذكاء الاصطناعي (30 يومًا)",
+"This mobile number is already registered to another account. Sign in with that account, or use a different number.":"رقم الجوال هذا مسجل بالفعل في حساب آخر. سجّل الدخول بذلك الحساب أو استخدم رقمًا آخر.",
+"Please add your mobile number in your profile to use your free lesson pack.":"يرجى إضافة رقم جوالك في ملفك الشخصي لاستخدام حزمة الدروس المجانية.",
+"The free lesson pack for this mobile number has already been used. Choose a plan to keep creating lessons.":"تم استخدام حزمة الدروس المجانية لرقم الجوال هذا من قبل. اختر اشتراكًا لمتابعة إنشاء الدروس.",
 }

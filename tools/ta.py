@@ -146,4 +146,7 @@ TA = {
 "12 of 12 AI calls":"12 இல் 12 AI கோரிக்கைகள்",
 "Each account gets one free lesson pack (up to 12 AI calls for its parts and changes). After that the site asks the teacher to choose a plan. Admin accounts are not counted.":"ஒவ்வொரு கணக்கிற்கும் ஒரு இலவசப் பாடத் தொகுப்பு கிடைக்கும் (அதன் பகுதிகள் மற்றும் மாற்றங்களுக்கு 12 AI கோரிக்கைகள் வரை). அதன் பின் ஒரு திட்டத்தைத் தேர்வு செய்யுமாறு தளம் கேட்கும். நிர்வாகக் கணக்குகள் கணக்கிடப்படுவதில்லை.",
 "AI calls (30 days)":"AI கோரிக்கைகள் (30 நாட்கள்)",
+"This mobile number is already registered to another account. Sign in with that account, or use a different number.":"இந்த கைபேசி எண் ஏற்கனவே வேறொரு கணக்கில் பதிவு செய்யப்பட்டுள்ளது. அந்தக் கணக்கில் உள்நுழையுங்கள் அல்லது வேறு எண்ணைப் பயன்படுத்துங்கள்.",
+"Please add your mobile number in your profile to use your free lesson pack.":"உங்கள் இலவசப் பாடத் தொகுப்பைப் பயன்படுத்த உங்கள் சுயவிவரத்தில் கைபேசி எண்ணைச் சேர்க்கவும்.",
+"The free lesson pack for this mobile number has already been used. Choose a plan to keep creating lessons.":"இந்த கைபேசி எண்ணுக்கான இலவசப் பாடத் தொகுப்பு ஏற்கனவே பயன்படுத்தப்பட்டுவிட்டது. மேலும் பாடங்களை உருவாக்க ஒரு திட்டத்தைத் தேர்வு செய்யுங்கள்.",
 }

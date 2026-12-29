@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 200000)
       return json({ code: "bad", message: "The lesson is empty or too long." }, 400);
 
-    const prof = ((await db.from("profiles").select("edition").eq("id", user.id)).data || [])[0];
+    const prof: any = ((await db.from("profiles").select("*").eq("id", user.id)).data || [])[0];
     const edition = prof?.edition === "lk" ? "lk" : "gcc";
     const brand = edition === "lk" ? "Paadam" : "Darsi";
     const apiKey = (edition === "lk" && Deno.env.get("ANTHROPIC_API_KEY_LK")) || Deno.env.get("ANTHROPIC_API_KEY") || "";
@@ -41,6 +41,15 @@ Deno.serve(async (req) => {
       .lte("starts_at", now).gt("ends_at", now).limit(1)).data || [];
     const paid = subs.length > 0 || isAdmin;
 
+    if (!paid && prof && "phone_key" in prof) {
+      // one free pack per mobile number on each site, even if the number moves to another account
+      if (!prof.phone_key)
+        return json({ code: "need_phone", message: "Please add your mobile number in your profile to use your free lesson pack." }, 403);
+      await db.from("free_trials").upsert({ edition, phone_key: prof.phone_key, user_id: user.id }, { onConflict: "edition,phone_key", ignoreDuplicates: true });
+      const owner = ((await db.from("free_trials").select("user_id").eq("edition", edition).eq("phone_key", prof.phone_key)).data || [])[0]?.user_id;
+      if (owner && owner !== user.id)
+        return json({ code: "no_subscription", message: "The free lesson pack for this mobile number has already been used. Choose a plan to keep creating lessons." }, 402);
+    }
     if (!paid) {
       const used = (await db.from("usage").select("pack_id").eq("user_id", user.id).eq("paid", false).limit(500)).data || [];
       const packs = new Set(used.map((r) => r.pack_id));
